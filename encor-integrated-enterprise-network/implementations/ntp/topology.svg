@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="666" viewBox="0 0 1200 666" role="img" aria-labelledby="title description">
+  <title id="title">12 / NTP</title>
+  <desc id="description">R1-CORE is configured as the internal NTP master at stratum 3 and uses Loopback0 at 1.1.1.1/32. R2-EDGE-A is configured to reach 1.1.1.1 using key 10 and source Loopback0 at 2.2.2.2/32. The physical core-to-edge link joins R1 GigabitEthernet2 at 10.30.12.1/30 to R2 GigabitEthernet0/2 at 10.30.12.2/30. The original CML session reported 5/5 loopback ping replies. NTP authentication and synchronization are pending operational verification.</desc>
+  <style>
+    svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
+    text {fill:#f3f7fa}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    .heading {font-size:31px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:24px;font-weight:700}
+    .label {font-size:21px}
+    .small {font-size:19px;fill:#c0d3df}
+    .note-heading,.logical-label {font-size:21px;font-weight:700;fill:#e5bb6d}
+    .link,.logical,.accent {fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .link,.accent {stroke:#63ceda;stroke-width:3}
+    .logical {stroke:#e5bb6d;stroke-width:2.6;stroke-dasharray:8 6}
+  </style>
+  <rect class="bg" width="1200" height="666"/>
+  <text x="48" y="58" class="heading" text-anchor="start">12 / NTP</text>
+  <text x="48" y="95" class="subtitle" text-anchor="start">Internal time source and a configured loopback-sourced client association</text>
+  <path d="M386 224H814" class="logical" id="ntp-association" data-from="R2-EDGE-A:Loopback0" data-to="R1-CORE:Loopback0"/>
+  <path d="M386 353H814" class="link" id="core-edge-physical" data-from="R1-CORE:Gi2" data-to="R2-EDGE-A:Gi0/2"/>
+  <g id="r1-core">
+    <rect x="48" y="140" width="338" height="268" rx="12" class="card"/>
+    <path d="M66 141H368" class="accent"/>
+    <text x="217" y="180" class="device" text-anchor="middle">R1-CORE</text>
+    <text x="217" y="216" class="small" text-anchor="middle">CSR1000v · Internal time source</text>
+    <text x="217" y="259" class="label" text-anchor="middle">Loopback0 · 1.1.1.1/32</text>
+    <text x="217" y="294" class="small" text-anchor="middle">Configured master stratum 3</text>
+    <text x="217" y="357" class="label" text-anchor="middle">Gi2 · 10.30.12.1/30</text>
+    </g>
+  <g id="r2-edge-a">
+    <rect x="814" y="140" width="338" height="268" rx="12" class="card"/>
+    <path d="M832 141H1134" class="accent"/>
+    <text x="983" y="180" class="device" text-anchor="middle">R2-EDGE-A</text>
+    <text x="983" y="216" class="small" text-anchor="middle">IOSv · NTP client</text>
+    <text x="983" y="259" class="label" text-anchor="middle">Loopback0 · 2.2.2.2/32</text>
+    <text x="983" y="294" class="small" text-anchor="middle">Server 1.1.1.1 · source Loopback0</text>
+    <text x="983" y="357" class="label" text-anchor="middle">Gi0/2 · 10.30.12.2/30</text>
+    </g>
+  <text x="600" y="198" class="logical-label" text-anchor="middle">Configured NTP association</text>
+  <text x="600" y="256" class="small" text-anchor="middle">UDP/123 · trusted key 10</text>
+  <text x="600" y="283" class="small" text-anchor="middle">Legacy IOS MD5 authentication</text>
+  <text x="600" y="331" class="label" text-anchor="middle">Physical transit</text>
+  <text x="600" y="384" class="small" text-anchor="middle">10.30.12.0/30</text>
+  <rect x="48" y="446" width="537" height="159" rx="12" class="note"/>
+    <text x="70" y="482" class="note-heading" text-anchor="start">RECORDED IN CML</text>
+    <text x="70" y="520" class="label" text-anchor="start">Loopback-to-loopback IP ping 5/5</text>
+    <text x="70" y="557" class="small" text-anchor="start">Sourced reachability and return path confirmed</text>
+  <rect x="615" y="446" width="537" height="159" rx="12" class="note"/>
+    <text x="637" y="482" class="note-heading" text-anchor="start">OPERATIONAL CHECKS PENDING</text>
+    <text x="637" y="520" class="small" text-anchor="start">Authenticated NTP exchange</text>
+    <text x="637" y="557" class="small" text-anchor="start">R2 clock synchronization and local stratum</text>
+  <text x="48" y="645" class="small" text-anchor="start">Solid cyan shows a physical link. Gold dashes show the configured association between loopbacks.</text>
+</svg>

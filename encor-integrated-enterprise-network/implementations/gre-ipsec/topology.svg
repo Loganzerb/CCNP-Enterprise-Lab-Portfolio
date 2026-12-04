@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="732" viewBox="0 0 1200 732" role="img" aria-labelledby="title description">
+  <title id="title">11 / GRE AND IPSEC</title>
+  <desc id="description">R2-EDGE-A GigabitEthernet0/1 at 198.51.100.1/30 physically connects to R4-BRANCH GigabitEthernet0/0 at 198.51.100.2/30. A separate gold dashed overlay connects the two Tunnel0 interfaces at 10.255.24.1/30 and 10.255.24.2/30. The routers protect GRE traffic with IKEv2 and ESP transport mode. On the original CML test, the protected tunnel ping returned 5 of 5 replies, with five encapsulations, encryptions, decapsulations, decryptions and integrity verifications and zero crypto send or receive errors.</desc>
+  <style>
+    svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
+    text {fill:#f3f7fa}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    .heading {font-size:31px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:24px;font-weight:700}
+    .label {font-size:21px}
+    .small {font-size:19px;fill:#c0d3df}
+    .note-heading,.logical-label {font-size:21px;font-weight:700;fill:#e5bb6d}
+    .link,.logical,.accent {fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .link,.accent {stroke:#63ceda;stroke-width:3}
+    .logical {stroke:#e5bb6d;stroke-width:2.6;stroke-dasharray:8 6}
+  </style>
+  <rect class="bg" width="1200" height="732"/>
+  <text x="48" y="58" class="heading" text-anchor="start">11 / GRE AND IPSEC</text>
+  <text x="48" y="95" class="subtitle" text-anchor="start">Point-to-point GRE over a directly connected WAN, protected by IKEv2 and ESP</text>
+  <path d="M373 228H827" class="logical" id="gre-overlay" data-from="R2-EDGE-A:Tunnel0" data-to="R4-BRANCH:Tunnel0"/>
+  <path d="M373 372H827" class="link" id="wan-underlay" data-from="R2-EDGE-A:Gi0/1" data-to="R4-BRANCH:Gi0/0"/>
+  <g id="r2-edge-a">
+    <rect x="48" y="142" width="325" height="272" rx="12" class="card"/>
+    <path d="M66 143H355" class="accent"/>
+    <text x="210.5" y="182" class="device" text-anchor="middle">R2-EDGE-A</text>
+    <text x="210.5" y="217" class="small" text-anchor="middle">IOSv · Enterprise edge</text>
+    <text x="210.5" y="261" class="label" text-anchor="middle">Tunnel0 · 10.255.24.1/30</text>
+    <text x="210.5" y="296" class="small" text-anchor="middle">IP MTU 1400 · TCP MSS 1360</text>
+    <text x="210.5" y="372" class="label" text-anchor="middle">Gi0/1 · 198.51.100.1/30</text>
+    </g>
+  <g id="r4-branch">
+    <rect x="827" y="142" width="325" height="272" rx="12" class="card"/>
+    <path d="M845 143H1134" class="accent"/>
+    <text x="989.5" y="182" class="device" text-anchor="middle">R4-BRANCH</text>
+    <text x="989.5" y="217" class="small" text-anchor="middle">IOSv · Branch edge</text>
+    <text x="989.5" y="261" class="label" text-anchor="middle">Tunnel0 · 10.255.24.2/30</text>
+    <text x="989.5" y="296" class="small" text-anchor="middle">IP MTU 1400 · TCP MSS 1360</text>
+    <text x="989.5" y="372" class="label" text-anchor="middle">Gi0/0 · 198.51.100.2/30</text>
+    </g>
+  <text x="600" y="202" class="logical-label" text-anchor="middle">Logical overlay · 10.255.24.0/30</text>
+  <text x="600" y="260" class="small" text-anchor="middle">Point-to-point GRE · protocol 47</text>
+  <text x="600" y="287" class="small" text-anchor="middle">Protected by ESP transport mode</text>
+  <text x="600" y="346" class="label" text-anchor="middle">Physical underlay · 198.51.100.0/30</text>
+  <rect x="48" y="439" width="537" height="239" rx="12" class="note"/>
+    <text x="70" y="475" class="note-heading" text-anchor="start">NEGOTIATION AND PROTECTION</text>
+    <text x="70" y="510" class="small" text-anchor="start">IKEv2 · AES-256-CBC · SHA-256 · DH group 14</text>
+    <text x="70" y="539" class="small" text-anchor="start">Pre-shared authentication on both peers</text>
+    <text x="70" y="568" class="small" text-anchor="start">ESP · AES-256 · SHA256-HMAC</text>
+    <text x="70" y="597" class="small" text-anchor="start">Transport-mode protection on both Tunnel0 interfaces</text>
+    <text x="70" y="627" class="small" text-anchor="start">IPsec PFS omitted</text>
+  <rect x="615" y="439" width="537" height="239" rx="12" class="note"/>
+    <text x="637" y="475" class="note-heading" text-anchor="start">RECORDED PROTECTED FORWARDING</text>
+    <text x="637" y="510" class="small" text-anchor="start">UP-ACTIVE · IKEv2 READY · 2 active IPsec SAs</text>
+    <text x="637" y="539" class="small" text-anchor="start">Protected tunnel ping 5/5</text>
+    <text x="637" y="568" class="small" text-anchor="start">5 encapsulated/encrypted · 5 decapsulated/decrypted</text>
+    <text x="637" y="597" class="small" text-anchor="start">5 integrity verifications · replay protection enabled</text>
+    <text x="637" y="627" class="small" text-anchor="start">Send errors 0 · receive errors 0</text>
+  <text x="48" y="711" class="small" text-anchor="start">Solid cyan identifies the physical WAN. Gold dashes show the protected GRE relationship.</text>
+</svg>

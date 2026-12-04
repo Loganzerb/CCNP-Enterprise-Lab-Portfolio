@@ -10,7 +10,19 @@ I built these labs to understand how networks behave when configurations change 
 
 ## Integrated Enterprise Networking
 
-Start with the campus and WAN flagship projects, then review application traffic management in Lab 20B. Together with the 22 standalone labs, the portfolio covers **25 CML projects**.
+The portfolio covers **26 CML projects** across 22 standalone modules and four integrated environments.
+
+### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](encor-integrated-enterprise-network/README.md)
+
+<a href="encor-integrated-enterprise-network/README.md#lab-design"><img src="encor-integrated-enterprise-network/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a>
+
+I built one reusable enterprise network to configure campus switching and gateway resilience, dual-stack multi-area OSPF, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The environment has **five routers, three switches, two endpoints, and 14 physical links**.
+
+The session record reports **5/5 IPv4 and 5/5 IPv6 replies** between campus and branch during OSPF testing, plus **5/5 protected GRE replies** with matching IPsec counters. This project is in progress. Flexible NetFlow is next.
+
+[Explore the implementation portfolio](encor-integrated-enterprise-network/README.md) · [Open the GRE/IPsec verification summary](encor-integrated-enterprise-network/implementations/gre-ipsec/README.md)
+
+The earlier campus, WAN, and QoS projects follow below.
 
 ### [19A — Integrated Enterprise Network](integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md)
 

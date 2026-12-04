@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1265" viewBox="0 0 1280 1265" role="img" aria-labelledby="title desc">
+<title id="title">ENCOR / Integrated Enterprise Network</title>
+<desc id="desc">Master topology of ten CML devices and fourteen physical links. Three campus switches form a redundant campus with two static Port-channel1 member cables, an Alpine client and three router uplinks. R1 reaches R2 and R3 on dedicated Area 0 links. R2 connects to the branch in Area 10 and R3 connects to the ISP in Area 20. Branch and ISP also share a physical interconnect outside OSPF. An Alpine server connects to R4. A gold dashed line identifies the protected GRE overlay over R2–R4.</desc>
+<style>svg{background:#061e32;font-family:Arial,Helvetica,sans-serif}.bg{fill:#061e32}.card{fill:#102d43;stroke:#527084;stroke-width:1.5}.note{fill:#0c273c;stroke:#456276;stroke-width:1.5}text{fill:#f3f7fa}.heading{font-size:34px;font-weight:700}.subtitle{font-size:22px;fill:#b9cfdf}.device{font-size:25px;font-weight:700}.label{font-size:21px}.small,.port{font-size:19px;fill:#c0d3df}.strong{font-size:19px;font-weight:700;fill:#d8eef4}.gold{font-size:20px;font-weight:700;fill:#e5bb6d}.wire,.accent,.logical{fill:none;stroke-linecap:round;stroke-linejoin:round}.wire,.accent{stroke:#63ceda;stroke-width:3}.logical{stroke:#e5bb6d;stroke-width:2.7;stroke-dasharray:8 6}</style>
+<rect width="1280" height="1265" class="bg"/>
+<text x="48" y="58" class="heading" text-anchor="start">ENCOR / INTEGRATED ENTERPRISE NETWORK</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">Dual-stack campus, branch, and simulated ISP with first-hop resilience and a protected GRE overlay</text>
+<g aria-label="Physical Ethernet links">
+<path class="wire" data-from="SW1-DIST-A:Gi0/0" data-to="SW2-DIST-B:Gi0/0" d="M432 179H848"/>
+<path class="wire" data-from="SW1-DIST-A:Gi0/1" data-to="SW2-DIST-B:Gi0/1" d="M432 219H848"/>
+<path class="wire" data-from="SW1-DIST-A:Gi0/2" data-to="SW3-ACCESS:Gi0/0" d="M360 246V306H550V341"/>
+<path class="wire" data-from="SW2-DIST-B:Gi0/2" data-to="SW3-ACCESS:Gi0/1" d="M920 246V306H730V341"/>
+<path class="wire" data-from="SW1-DIST-A:Gi0/3" data-to="R2-EDGE-A:Gi0/0" d="M138 246V274H58V738H140"/>
+<path class="wire" data-from="SW2-DIST-B:Gi0/3" data-to="R3-EDGE-B:Gi0/0" d="M1142 246V274H1222V738H1140"/>
+<path class="wire" data-from="SW3-ACCESS:Gi0/2" data-to="R1-CORE:Gi1" d="M640 440V506"/>
+<path class="wire" data-from="SW3-ACCESS:Gi0/3" data-to="PC1-CLIENT:eth0" d="M480 395H405"/>
+<path class="wire" data-from="R2-EDGE-A:Gi0/1" data-to="R4-BRANCH:Gi0/0" d="M300 791V921"/>
+<path class="wire" data-from="R3-EDGE-B:Gi0/1" data-to="R5-ISP:Gi0/0" d="M980 791V921"/>
+<path class="wire" data-from="R4-BRANCH:Gi0/1" data-to="R5-ISP:Gi0/1" d="M460 978H820"/>
+<path class="wire" data-from="R4-BRANCH:Gi0/2" data-to="PC2-SERVER:eth0" d="M300 1027V1107"/>
+<path class="wire" data-from="R1-CORE:Gi2" data-to="R2-EDGE-A:Gi0/2" d="M540 607V642H300V697"/>
+<path class="wire" data-from="R1-CORE:Gi3" data-to="R3-EDGE-B:Gi0/2" d="M740 607V642H980V697"/>
+</g>
+<path class="logical" d="M460 770H498V944H460" aria-label="Logical protected GRE between R2 and R4"/>
+<g data-device="SW1-DIST-A" data-platform="iosvl2">
+<rect x="110" y="150" width="322" height="96" rx="12" class="card"/>
+<path class="accent" d="M130 151H412"/>
+<text x="271" y="182" class="device" text-anchor="middle">SW1-DIST-A</text>
+<text x="271" y="209" class="small" text-anchor="middle">IOSvL2 · distribution A</text>
+<text x="271" y="232" class="small" text-anchor="middle">MST0 / MST1 preferred root</text>
+</g>
+<g data-device="SW2-DIST-B" data-platform="iosvl2">
+<rect x="848" y="150" width="322" height="96" rx="12" class="card"/>
+<path class="accent" d="M868 151H1150"/>
+<text x="1009" y="182" class="device" text-anchor="middle">SW2-DIST-B</text>
+<text x="1009" y="209" class="small" text-anchor="middle">IOSvL2 · distribution B</text>
+<text x="1009" y="232" class="small" text-anchor="middle">MST2 preferred root</text>
+</g>
+<g data-device="SW3-ACCESS" data-platform="iosvl2">
+<rect x="480" y="341" width="320" height="99" rx="12" class="card"/>
+<path class="accent" d="M500 342H780"/>
+<text x="640" y="373" class="device" text-anchor="middle">SW3-ACCESS</text>
+<text x="640" y="400" class="small" text-anchor="middle">IOSvL2 · campus access</text>
+<text x="640" y="423" class="small" text-anchor="middle">VLANs 10, 20, 30, 99 on trunks</text>
+</g>
+<g data-device="PC1-CLIENT" data-platform="alpine">
+<rect x="135" y="337" width="270" height="111" rx="12" class="card"/>
+<path class="accent" d="M155 338H385"/>
+<text x="270" y="369" class="device" text-anchor="middle">PC1-CLIENT</text>
+<text x="270" y="396" class="small" text-anchor="middle">Alpine · VLAN 10</text>
+<text x="270" y="419" class="small" text-anchor="middle">eth0 10.30.10.100/24</text>
+<text x="270" y="442" class="small" text-anchor="middle">2001:db8:30:10::100/64</text>
+</g>
+<g data-device="R1-CORE" data-platform="csr1000v">
+<rect x="480" y="506" width="320" height="101" rx="12" class="card"/>
+<path class="accent" d="M500 507H780"/>
+<text x="640" y="538" class="device" text-anchor="middle">R1-CORE</text>
+<text x="640" y="565" class="small" text-anchor="middle">CSR1000v · AS 65000</text>
+<text x="640" y="588" class="small" text-anchor="middle">Gi1 10.30.10.1/24</text>
+</g>
+<g data-device="R2-EDGE-A" data-platform="iosv">
+<rect x="140" y="697" width="320" height="94" rx="12" class="card"/>
+<path class="accent" d="M160 698H440"/>
+<text x="300" y="729" class="device" text-anchor="middle">R2-EDGE-A</text>
+<text x="300" y="756" class="small" text-anchor="middle">IOSv · AS 65000 · Area 10 ABR</text>
+<text x="300" y="779" class="small" text-anchor="middle">Gi0/0 10.30.10.2/24</text>
+</g>
+<g data-device="R3-EDGE-B" data-platform="iosv">
+<rect x="820" y="697" width="320" height="94" rx="12" class="card"/>
+<path class="accent" d="M840 698H1120"/>
+<text x="980" y="729" class="device" text-anchor="middle">R3-EDGE-B</text>
+<text x="980" y="756" class="small" text-anchor="middle">IOSv · AS 65000 · Area 20 ABR</text>
+<text x="980" y="779" class="small" text-anchor="middle">Gi0/0 10.30.10.3/24</text>
+</g>
+<g data-device="R4-BRANCH" data-platform="iosv">
+<rect x="140" y="921" width="320" height="106" rx="12" class="card"/>
+<path class="accent" d="M160 922H440"/>
+<text x="300" y="953" class="device" text-anchor="middle">R4-BRANCH</text>
+<text x="300" y="980" class="small" text-anchor="middle">IOSv · branch AS 65100</text>
+<text x="300" y="1003" class="small" text-anchor="middle">CORPORATE and GUEST VRFs</text>
+</g>
+<g data-device="R5-ISP" data-platform="iosv">
+<rect x="820" y="921" width="320" height="106" rx="12" class="card"/>
+<path class="accent" d="M840 922H1120"/>
+<text x="980" y="953" class="device" text-anchor="middle">R5-ISP</text>
+<text x="980" y="980" class="small" text-anchor="middle">IOSv · simulated AS 65200</text>
+<text x="980" y="1003" class="small" text-anchor="middle">Loopback0 5.5.5.5/32</text>
+</g>
+<g data-device="PC2-SERVER" data-platform="alpine">
+<rect x="135" y="1107" width="330" height="96" rx="12" class="card"/>
+<path class="accent" d="M155 1108H445"/>
+<text x="300" y="1139" class="device" text-anchor="middle">PC2-SERVER</text>
+<text x="300" y="1166" class="small" text-anchor="middle">Alpine · eth0 10.30.40.100/24</text>
+<text x="300" y="1189" class="small" text-anchor="middle">2001:db8:30:40::64/64</text>
+</g>
+<text x="445" y="169" class="port" text-anchor="start">Gi0/0</text>
+<text x="835" y="169" class="port" text-anchor="end">Gi0/0</text>
+<text x="445" y="210" class="port" text-anchor="start">Gi0/1</text>
+<text x="835" y="210" class="port" text-anchor="end">Gi0/1</text>
+<text x="640" y="203" class="gold" text-anchor="middle">Static Port-channel1</text>
+<text x="369" y="271" class="port" text-anchor="start">Gi0/2</text>
+<text x="910" y="271" class="port" text-anchor="end">Gi0/2</text>
+<text x="540" y="330" class="port" text-anchor="end">Gi0/0</text>
+<text x="741" y="330" class="port" text-anchor="start">Gi0/1</text>
+<text x="480" y="292" class="strong" text-anchor="middle">802.1Q trunk</text>
+<text x="803" y="292" class="strong" text-anchor="middle">802.1Q trunk</text>
+<text x="125" y="268" class="port" text-anchor="end">Gi0/3</text>
+<text x="1156" y="268" class="port" text-anchor="start">Gi0/3</text>
+<text x="68" y="725" class="port" text-anchor="start">Gi0/0</text>
+<text x="1211" y="725" class="port" text-anchor="end">Gi0/0</text>
+<text x="83" y="480" class="strong" text-anchor="start">VLAN 10 access</text>
+<text x="1197" y="480" class="strong" text-anchor="end">VLAN 10 access</text>
+<text x="440" y="385" class="port" text-anchor="middle">eth0</text>
+<text x="440" y="420" class="port" text-anchor="middle">Gi0/3</text>
+<text x="654" y="464" class="port" text-anchor="start">Gi0/2</text>
+<text x="654" y="495" class="port" text-anchor="start">Gi1</text>
+<text x="750" y="481" class="strong" text-anchor="start">Campus LAN · 10.30.10.0/24</text>
+<text x="524" y="627" class="port" text-anchor="end">Gi2 · .1</text>
+<text x="756" y="627" class="port" text-anchor="start">Gi3 · .1</text>
+<text x="311" y="688" class="port" text-anchor="start">Gi0/2 · .2</text>
+<text x="969" y="688" class="port" text-anchor="end">Gi0/2 · .2</text>
+<text x="404" y="662" class="strong" text-anchor="middle">10.30.12.0/30</text>
+<text x="877" y="662" class="strong" text-anchor="middle">10.30.13.0/30</text>
+<text x="640" y="680" class="gold" text-anchor="middle">OSPF AREA 0</text>
+<text x="288" y="815" class="port" text-anchor="end">Gi0/1 · .1</text>
+<text x="288" y="908" class="port" text-anchor="end">Gi0/0 · .2</text>
+<text x="316" y="848" class="strong" text-anchor="start">198.51.100.0/30</text>
+<text x="316" y="875" class="small" text-anchor="start">Area 10 · eBGP</text>
+<text x="992" y="815" class="port" text-anchor="start">Gi0/1 · .1</text>
+<text x="992" y="908" class="port" text-anchor="start">Gi0/0 · .2</text>
+<text x="963" y="848" class="strong" text-anchor="end">203.0.113.0/30</text>
+<text x="963" y="875" class="small" text-anchor="end">Area 20 · eBGP</text>
+<text x="519" y="819" class="gold" text-anchor="start">GRE / IPsec overlay</text>
+<text x="519" y="847" class="small" text-anchor="start">10.255.24.0/30 · Tunnel0</text>
+<text x="479" y="968" class="port" text-anchor="start">Gi0/1 · .1</text>
+<text x="801" y="968" class="port" text-anchor="end">Gi0/1 · .2</text>
+<text x="640" y="1007" class="strong" text-anchor="middle">192.0.2.0/30 · outside OSPF</text>
+<text x="288" y="1050" class="port" text-anchor="end">Gi0/2</text>
+<text x="288" y="1096" class="port" text-anchor="end">eth0</text>
+<text x="316" y="1073" class="strong" text-anchor="start">10.30.40.0/24</text>
+<rect x="537" y="1054" width="603" height="148" rx="12" class="note"/>
+<text x="561" y="1087" class="gold" text-anchor="start">CAMPUS FIRST HOP AND WAN DESIGN</text>
+<text x="561" y="1117" class="small" text-anchor="start">VLAN 10 · HSRP 10.30.10.254 · VRRP 10.30.10.253</text>
+<text x="561" y="1146" class="small" text-anchor="start">R1, R2, and R3 form an iBGP mesh in AS 65000.</text>
+<text x="561" y="1175" class="small" text-anchor="start">See addressing tables for IPv6 and all loopbacks.</text>
+<path class="wire" d="M48 1233H100"/><path class="logical" d="M290 1233H342"/>
+<text x="113" y="1239" class="small" text-anchor="start">Physical Ethernet</text>
+<text x="355" y="1239" class="small" text-anchor="start">Logical GRE/IPsec</text>
+<text x="1232" y="1239" class="small" text-anchor="end">Saved checkpoint · 10 devices · 14 physical links</text>
+</svg>

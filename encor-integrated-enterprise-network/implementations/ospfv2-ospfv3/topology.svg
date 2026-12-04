@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="817" viewBox="0 0 1200 817" role="img" aria-labelledby="title desc">
+<title id="title">06 / DUAL-STACK OSPF</title>
+<desc id="desc">Part of the saved OSPF domain. R1 participates in Area 0 with R2 and R3 over two core transit cables and over campus VLAN 10. R2 connects to R4 in Area 10. R3 connects to R5 in Area 20. Dashed lines show logical VLAN participation. The session record reports four FULL neighbors on R1 and five successful pings per address family from PC1 to PC2.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
+.network {font-size:18px;font-weight:700;fill:#63ceda}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="817"/>
+<text x="48" y="60" class="heading" text-anchor="start">06 / DUAL-STACK OSPF</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">OSPFv2 for IPv4 and OSPFv3 for IPv6 across the core, branch, and provider areas</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical VLAN 10 participation</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
+<g class="physical-link" id="l12" data-a="R1-CORE:Gi2" data-b="R2-EDGE-A:Gi0/2">
+<title>R1-CORE:Gi2 to R2-EDGE-A:Gi0/2</title>
+<path d="M498 274V329H205V387" class="link"/>
+</g>
+<g class="physical-link" id="l13" data-a="R1-CORE:Gi3" data-b="R3-EDGE-B:Gi0/2">
+<title>R1-CORE:Gi3 to R3-EDGE-B:Gi0/2</title>
+<path d="M702 274V329H995V387" class="link"/>
+</g>
+<path d="M600 274V378 M362 439H390 M810 439H838" class="logical"/>
+<g class="physical-link" id="l8" data-a="R2-EDGE-A:Gi0/1" data-b="R4-BRANCH:Gi0/0">
+<title>R2-EDGE-A:Gi0/1 to R4-BRANCH:Gi0/0</title>
+<path d="M205 503V600" class="link"/>
+</g>
+<g class="physical-link" id="l9" data-a="R3-EDGE-B:Gi0/1" data-b="R5-ISP:Gi0/0">
+<title>R3-EDGE-B:Gi0/1 to R5-ISP:Gi0/0</title>
+<path d="M995 503V600" class="link"/>
+</g>
+<text x="343" y="300" class="network" text-anchor="middle">10.30.12.0/30</text>
+<text x="343" y="321" class="network" text-anchor="middle">2001:db8:30:12::/64</text>
+<text x="343" y="355" class="small" text-anchor="middle">Area 0 · Gi2 ↔ Gi0/2</text>
+<text x="857" y="300" class="network" text-anchor="middle">10.30.13.0/30</text>
+<text x="857" y="321" class="network" text-anchor="middle">2001:db8:30:13::/64</text>
+<text x="857" y="355" class="small" text-anchor="middle">Area 0 · Gi3 ↔ Gi0/2</text>
+<text x="223" y="530" class="small" text-anchor="start">Area 10 · Gi0/1 ↔ Gi0/0</text>
+<text x="223" y="554" class="network" text-anchor="start">198.51.100.0/30</text>
+<text x="223" y="578" class="network" text-anchor="start">2001:db8:30:24::/64</text>
+<text x="977" y="530" class="small" text-anchor="end">Area 20 · Gi0/1 ↔ Gi0/0</text>
+<text x="977" y="554" class="network" text-anchor="end">203.0.113.0/30</text>
+<text x="977" y="578" class="network" text-anchor="end">2001:db8:30:35::/64</text>
+<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
+<rect x="430" y="171" width="340" height="103" rx="12" class="card"/>
+<path d="M446 172H754" class="accent"/>
+<text x="448" y="205" class="device" text-anchor="start">R1-CORE</text>
+<text x="448" y="234" class="small" text-anchor="start">CSR1000v · Router ID 1.1.1.1</text>
+<text x="448" y="258" class="small" text-anchor="start">Gi1 · Campus VLAN 10 (Area 0)</text>
+</g>
+<g class="device-card" data-cml-id="n1" data-device="R2-EDGE-A">
+<rect x="48" y="387" width="314" height="116" rx="12" class="card"/>
+<path d="M64 388H346" class="accent"/>
+<text x="66" y="421" class="device" text-anchor="start">R2-EDGE-A</text>
+<text x="66" y="450" class="small" text-anchor="start">IOSv · Router ID 2.2.2.2</text>
+<text x="66" y="474" class="small" text-anchor="start">ABR · Areas 0 and 10</text>
+</g>
+<g class="device-card" data-cml-id="n2" data-device="R3-EDGE-B">
+<rect x="838" y="387" width="314" height="116" rx="12" class="card"/>
+<path d="M854 388H1136" class="accent"/>
+<text x="856" y="421" class="device" text-anchor="start">R3-EDGE-B</text>
+<text x="856" y="450" class="small" text-anchor="start">IOSv · Router ID 3.3.3.3</text>
+<text x="856" y="474" class="small" text-anchor="start">ABR · Areas 0 and 20</text>
+</g>
+<rect x="390" y="378" width="420" height="126" rx="12" class="note"/>
+<text x="408" y="410" class="note-title" text-anchor="start">CAMPUS VLAN 10 · AREA 0</text>
+<text x="408" y="438" class="small" text-anchor="start">10.30.10.0/24 · 2001:db8:30:10::/64</text>
+<text x="408" y="462" class="small" text-anchor="start">R1 Gi1 · R2 Gi0/0 · R3 Gi0/0</text>
+<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
+<rect x="48" y="600" width="314" height="111" rx="12" class="card"/>
+<path d="M64 601H346" class="accent"/>
+<text x="66" y="634" class="device" text-anchor="start">R4-BRANCH</text>
+<text x="66" y="663" class="small" text-anchor="start">IOSv · Router ID 4.4.4.4</text>
+<text x="66" y="687" class="small" text-anchor="start">Server LAN · passive Gi0/2</text>
+</g>
+<g class="device-card" data-cml-id="n4" data-device="R5-ISP">
+<rect x="838" y="600" width="314" height="111" rx="12" class="card"/>
+<path d="M854 601H1136" class="accent"/>
+<text x="856" y="634" class="device" text-anchor="start">R5-ISP</text>
+<text x="856" y="663" class="small" text-anchor="start">IOSv · Router ID 5.5.5.5</text>
+<text x="856" y="687" class="small" text-anchor="start">Area 20 loopbacks</text>
+</g>
+<rect x="385" y="609" width="430" height="102" rx="12" class="note"/>
+<text x="403" y="641" class="note-title" text-anchor="start">SHARED PROCESS NUMBER 10</text>
+<text x="403" y="669" class="small" text-anchor="start">OSPFv2 and OSPFv3 use distinct processes</text>
+<text x="403" y="693" class="small" text-anchor="start">and carry their respective routes.</text>
+<rect x="48" y="737" width="1104" height="58" rx="12" class="note"/>
+<text x="66" y="769" class="note-title" text-anchor="start">REPORTED · R1: 4 FULL NEIGHBORS</text>
+<text x="522" y="769" class="label" text-anchor="start">PC1 → PC2: IPv4 5/5 · IPv6 5/5</text>
+<text x="1129" y="769" class="small" text-anchor="end">No ECMP traffic drill</text>
+</svg>
