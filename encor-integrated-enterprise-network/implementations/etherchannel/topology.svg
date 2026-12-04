@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="728" viewBox="0 0 1200 728" role="img" aria-labelledby="title desc">
+  <title id="title">02 / ETHERCHANNEL</title>
+  <desc id="desc">SW1 and SW2 each use Gi0/0 and Gi0/1 as members of Port-channel1. The saved configuration is static mode on. Historical LACP active/passive and PAgP desirable/auto were separate exercises.</desc>
+  <style>
+    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    text {fill:#f3f7fa}
+    .heading {font-size:32px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:25px;font-weight:700}
+    .small {font-size:19px;fill:#c0d3df}
+    .label {font-size:20px}
+    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
+    .note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
+    .link {fill:none;stroke:#63ceda;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .accent {fill:none;stroke:#63ceda;stroke-width:3}
+    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
+    .rule {stroke:#456276;stroke-width:1}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
+  <rect class="bg" width="1200" height="728"/>
+  <text x="48" y="57" class="heading" text-anchor="start">02 / ETHERCHANNEL</text>
+  <text x="48" y="94" class="subtitle" text-anchor="start">One logical distribution trunk formed from two physical member links.</text>
+  <path class="rule" d="M48 118H1152"/>
+  <path class="link" d="M360 275H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/0" data-b="SW2-DIST-B:Gi0/0"/>
+  <path class="link" d="M360 345H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/1" data-b="SW2-DIST-B:Gi0/1"/>
+  <path class="logical" d="M360 310H840"/>
+  <g data-device="SW1-DIST-A" data-node-definition="iosvl2">
+  <rect class="card" x="80" y="229" width="280" height="168" rx="12"/>
+  <path class="accent" d="M98 230H342"/>
+  <text x="220" y="263" class="device" text-anchor="middle">SW1-DIST-A</text>
+  <text x="220" y="291" class="small" text-anchor="middle">IOSvL2 distribution</text>
+  <text x="220" y="315" class="small" text-anchor="middle">Gi0/0 and Gi0/1 in Po1</text>
+  </g>
+  <g data-device="SW2-DIST-B" data-node-definition="iosvl2">
+  <rect class="card" x="840" y="229" width="280" height="168" rx="12"/>
+  <path class="accent" d="M858 230H1102"/>
+  <text x="980" y="263" class="device" text-anchor="middle">SW2-DIST-B</text>
+  <text x="980" y="291" class="small" text-anchor="middle">IOSvL2 distribution</text>
+  <text x="980" y="315" class="small" text-anchor="middle">Gi0/0 and Gi0/1 in Po1</text>
+  </g>
+  <text x="600" y="259" class="small" text-anchor="middle">Physical member 1</text>
+  <text x="380" y="265" class="small" text-anchor="start">Gi0/0</text>
+  <text x="820" y="265" class="small" text-anchor="end">Gi0/0</text>
+  <text x="600" y="301" class="gold" text-anchor="middle">Port-channel1</text>
+  <text x="380" y="369" class="small" text-anchor="start">Gi0/1</text>
+  <text x="820" y="369" class="small" text-anchor="end">Gi0/1</text>
+  <text x="600" y="370" class="small" text-anchor="middle">Physical member 2</text>
+  <text x="600" y="407" class="small" text-anchor="middle">802.1Q · native 99 · allows 10, 20, 30, 99</text>
+  <g>
+  <rect class="note" x="424" y="133" width="352" height="72" rx="10"/>
+  <text x="444" y="166" class="note-heading" text-anchor="start">SAVED MODE · STATIC</text>
+
+  </g>
+  <g>
+  <rect class="note" x="48" y="465" width="354" height="114" rx="10"/>
+  <text x="68" y="498" class="note-heading" text-anchor="start">LACP · HISTORICAL</text>
+  <text x="68" y="526" class="small" text-anchor="start">Active / passive.</text>
+  <text x="68" y="552" class="small" text-anchor="start">One surviving member kept Po1 up.</text>
+  </g>
+  <g>
+  <rect class="note" x="423" y="465" width="354" height="114" rx="10"/>
+  <text x="443" y="498" class="note-heading" text-anchor="start">PAgP · HISTORICAL</text>
+  <text x="443" y="526" class="small" text-anchor="start">Desirable / auto.</text>
+  <text x="443" y="552" class="small" text-anchor="start">Verified in a separate exercise.</text>
+  </g>
+  <g>
+  <rect class="note" x="798" y="465" width="354" height="114" rx="10"/>
+  <text x="818" y="498" class="note-heading" text-anchor="start">STATIC · CHECKPOINT</text>
+  <text x="818" y="526" class="small" text-anchor="start">Mode on at both ends.</text>
+  <text x="818" y="552" class="small" text-anchor="start">No link negotiation protocol.</text>
+  </g>
+  <text x="600" y="632" class="small" text-anchor="middle">Each method was a separate exercise. The recorded loss and restoration test was performed with LACP.</text>
+  <path class="link" d="M48 681H88"/>
+  <text x="103" y="686" class="small" text-anchor="start">Physical link</text>
+  <path class="logical" d="M255 681H295"/>
+  <text x="310" y="686" class="small" text-anchor="start">Logical relationship</text>
+  <text x="1152" y="686" class="small" text-anchor="end">Two IOSvL2 switches · two physical members</text>
+</svg>

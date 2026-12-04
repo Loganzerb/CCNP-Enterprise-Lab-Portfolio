@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1017" viewBox="0 0 1200 1017" role="img" aria-labelledby="title desc">
+  <title id="title">01 / VLANs, TRUNKING, AND DTP</title>
+  <desc id="desc">Campus view of seven devices and eight physical links. VLAN 10 reaches the client and three campus routers. VLANs 10, 20, 30 and 99 are allowed on the trunks and VLAN 99 is native. The SW1 to SW3 link was used for the desirable and auto negotiation exercise.</desc>
+  <style>
+    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    text {fill:#f3f7fa}
+    .heading {font-size:32px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:25px;font-weight:700}
+    .small {font-size:19px;fill:#c0d3df}
+    .label {font-size:20px}
+    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
+    .note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
+    .link {fill:none;stroke:#63ceda;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .accent {fill:none;stroke:#63ceda;stroke-width:3}
+    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
+    .rule {stroke:#456276;stroke-width:1}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
+  <rect class="bg" width="1200" height="1017"/>
+  <text x="48" y="57" class="heading" text-anchor="start">01 / VLANs, TRUNKING, AND DTP</text>
+  <text x="48" y="94" class="subtitle" text-anchor="start">Campus segmentation uses four VLANs and a mix of static and negotiated trunk roles.</text>
+  <path class="rule" d="M48 118H1152"/>
+  <path class="link" d="M225 242V322" data-kind="physical-link" data-a="R2-EDGE-A:Gi0/0" data-b="SW1-DIST-A:Gi0/3"/>
+  <path class="link" d="M975 242V322" data-kind="physical-link" data-a="R3-EDGE-B:Gi0/0" data-b="SW2-DIST-B:Gi0/3"/>
+  <path class="link" d="M360 350H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/0" data-b="SW2-DIST-B:Gi0/0"/>
+  <path class="link" d="M360 382H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/1" data-b="SW2-DIST-B:Gi0/1"/>
+  <path class="link" d="M225 410V491H535V565" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/2" data-b="SW3-ACCESS:Gi0/0"/>
+  <path class="link" d="M975 410V491H665V565" data-kind="physical-link" data-a="SW2-DIST-B:Gi0/2" data-b="SW3-ACCESS:Gi0/1"/>
+  <path class="link" d="M535 653V709H225V758" data-kind="physical-link" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1"/>
+  <path class="link" d="M665 653V709H975V758" data-kind="physical-link" data-a="SW3-ACCESS:Gi0/3" data-b="PC1-CLIENT:eth0"/>
+  <g data-device="R2-EDGE-A" data-node-definition="iosv">
+  <rect class="card" x="90" y="154" width="270" height="88" rx="12"/>
+  <path class="accent" d="M108 155H342"/>
+  <text x="225" y="188" class="device" text-anchor="middle">R2-EDGE-A</text>
+  <text x="225" y="216" class="small" text-anchor="middle">IOSv · VLAN 10 gateway</text>
+  </g>
+  <g data-device="R3-EDGE-B" data-node-definition="iosv">
+  <rect class="card" x="840" y="154" width="270" height="88" rx="12"/>
+  <path class="accent" d="M858 155H1092"/>
+  <text x="975" y="188" class="device" text-anchor="middle">R3-EDGE-B</text>
+  <text x="975" y="216" class="small" text-anchor="middle">IOSv · VLAN 10 gateway</text>
+  </g>
+  <g data-device="SW1-DIST-A" data-node-definition="iosvl2">
+  <rect class="card" x="90" y="322" width="270" height="88" rx="12"/>
+  <path class="accent" d="M108 323H342"/>
+  <text x="225" y="356" class="device" text-anchor="middle">SW1-DIST-A</text>
+  <text x="225" y="384" class="small" text-anchor="middle">IOSvL2 distribution</text>
+  </g>
+  <g data-device="SW2-DIST-B" data-node-definition="iosvl2">
+  <rect class="card" x="840" y="322" width="270" height="88" rx="12"/>
+  <path class="accent" d="M858 323H1092"/>
+  <text x="975" y="356" class="device" text-anchor="middle">SW2-DIST-B</text>
+  <text x="975" y="384" class="small" text-anchor="middle">IOSvL2 distribution</text>
+  </g>
+  <g data-device="SW3-ACCESS" data-node-definition="iosvl2">
+  <rect class="card" x="465" y="565" width="270" height="88" rx="12"/>
+  <path class="accent" d="M483 566H717"/>
+  <text x="600" y="599" class="device" text-anchor="middle">SW3-ACCESS</text>
+  <text x="600" y="627" class="small" text-anchor="middle">IOSvL2 access</text>
+  </g>
+  <g data-device="R1-CORE" data-node-definition="csr1000v">
+  <rect class="card" x="90" y="758" width="270" height="88" rx="12"/>
+  <path class="accent" d="M108 759H342"/>
+  <text x="225" y="792" class="device" text-anchor="middle">R1-CORE</text>
+  <text x="225" y="820" class="small" text-anchor="middle">CSR1000v · VLAN 10</text>
+  </g>
+  <g data-device="PC1-CLIENT" data-node-definition="alpine">
+  <rect class="card" x="840" y="758" width="270" height="88" rx="12"/>
+  <path class="accent" d="M858 759H1092"/>
+  <text x="975" y="792" class="device" text-anchor="middle">PC1-CLIENT</text>
+  <text x="975" y="820" class="small" text-anchor="middle">Alpine · VLAN 10 client</text>
+  </g>
+  <text x="240" y="267" class="small" text-anchor="start">Gi0/0</text>
+  <text x="960" y="267" class="small" text-anchor="end">Gi0/0</text>
+  <text x="240" y="312" class="small" text-anchor="start">Gi0/3</text>
+  <text x="960" y="312" class="small" text-anchor="end">Gi0/3</text>
+  <text x="600" y="337" class="gold" text-anchor="middle">Port-channel1</text>
+  <text x="600" y="373" class="small" text-anchor="middle">VLANs 10, 20, 30, 99</text>
+  <text x="376" y="343" class="small" text-anchor="start">Gi0/0</text>
+  <text x="824" y="343" class="small" text-anchor="end">Gi0/0</text>
+  <text x="376" y="405" class="small" text-anchor="start">Gi0/1</text>
+  <text x="824" y="405" class="small" text-anchor="end">Gi0/1</text>
+  <text x="240" y="436" class="small" text-anchor="start">Gi0/2</text>
+  <text x="960" y="436" class="small" text-anchor="end">Gi0/2</text>
+  <text x="520" y="552" class="small" text-anchor="end">Gi0/0</text>
+  <text x="680" y="552" class="small" text-anchor="start">Gi0/1</text>
+  <text x="520" y="679" class="small" text-anchor="end">Gi0/2</text>
+  <text x="680" y="679" class="small" text-anchor="start">Gi0/3</text>
+  <text x="240" y="747" class="small" text-anchor="start">Gi1</text>
+  <text x="960" y="747" class="small" text-anchor="end">eth0</text>
+  <text x="381" y="470" class="gold" text-anchor="middle">DTP exercise · SW1 desirable</text>
+  <text x="819" y="470" class="gold" text-anchor="middle">Static 802.1Q trunk</text>
+  <text x="381" y="520" class="small" text-anchor="middle">Native VLAN 99</text>
+  <text x="819" y="520" class="small" text-anchor="middle">Native VLAN 99</text>
+  <text x="383" y="701" class="gold" text-anchor="middle">Access VLAN 10</text>
+  <text x="817" y="701" class="gold" text-anchor="middle">Access VLAN 10</text>
+  <text x="210" y="289" class="gold" text-anchor="end">Access VLAN 10</text>
+  <text x="990" y="289" class="gold" text-anchor="start">Access VLAN 10</text>
+  <g>
+  <rect class="note" x="396" y="145" width="408" height="136" rx="10"/>
+  <text x="416" y="178" class="note-heading" text-anchor="start">VLAN PLAN</text>
+  <text x="416" y="206" class="small" text-anchor="start">10 CORPORATE · 20 GUEST</text>
+  <text x="416" y="232" class="small" text-anchor="start">30 MANAGEMENT · 99 NATIVE</text>
+  <text x="416" y="258" class="small" text-anchor="start">Native VLAN 99 on campus trunks</text>
+  </g>
+  <g>
+  <rect class="note" x="48" y="873" width="1104" height="100" rx="10"/>
+  <text x="68" y="906" class="note-heading" text-anchor="start">RECORDED REACHABILITY</text>
+  <text x="68" y="934" class="small" text-anchor="start">PC1 received five ICMP replies from each of the three campus routers over VLAN 10.</text>
+  </g>
+  <path class="link" d="M48 990H88"/>
+  <text x="103" y="995" class="small" text-anchor="start">Physical link</text>
+  <text x="1152" y="995" class="small" text-anchor="end">Saved CML checkpoint · campus paths shown</text>
+</svg>

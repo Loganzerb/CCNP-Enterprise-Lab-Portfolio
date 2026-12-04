@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="678" viewBox="0 0 1200 678" role="img" aria-labelledby="title desc">
+<title id="title">07 / OSPF INTER-AREA SUMMARIZATION</title>
+<desc id="desc">R2 summarizes the Area 10 loopbacks behind R4 as 10.31.40.0/22. R3 summarizes the Area 20 loopbacks behind R5 as 10.31.48.0/21. The two edge-to-router cables are shown in cyan. Dashed arrows represent inter-area advertisements toward R1. IPv6 summarization and route filtering were intentionally skipped.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
+.network {font-size:18px;font-weight:700;fill:#63ceda}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="678"/>
+<text x="48" y="60" class="heading" text-anchor="start">07 / OSPF INTER-AREA SUMMARIZATION</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">IPv4 aggregation on both Area 0 border routers</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical IPv4 summary advertisement</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
+<g class="physical-link" id="l8" data-a="R4-BRANCH:Gi0/0" data-b="R2-EDGE-A:Gi0/1">
+<title>R4-BRANCH:Gi0/0 to R2-EDGE-A:Gi0/1</title>
+<path d="M217 320V422" class="link"/>
+</g>
+<g class="physical-link" id="l9" data-a="R5-ISP:Gi0/0" data-b="R3-EDGE-B:Gi0/1">
+<title>R5-ISP:Gi0/0 to R3-EDGE-B:Gi0/1</title>
+<path d="M983 320V422" class="link"/>
+</g>
+<path d="M385 472H422" class="logical" marker-end="url(#arrow)"/>
+<path d="M815 518H778" class="logical" marker-end="url(#arrow)"/>
+<text x="234" y="355" class="small" text-anchor="start">Gi0/0 ↔ Gi0/1</text>
+<text x="234" y="382" class="network" text-anchor="start">198.51.100.0/30</text>
+<text x="966" y="355" class="small" text-anchor="end">Gi0/0 ↔ Gi0/1</text>
+<text x="966" y="382" class="network" text-anchor="end">203.0.113.0/30</text>
+<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
+<rect x="48" y="170" width="337" height="150" rx="12" class="card"/>
+<path d="M64 171H369" class="accent"/>
+<text x="66" y="204" class="device" text-anchor="start">R4-BRANCH</text>
+<text x="66" y="233" class="small" text-anchor="start">Area 10 · Lo10 10.31.40.1/32</text>
+<text x="66" y="257" class="small" text-anchor="start">Lo11 10.31.41.1/32</text>
+<text x="66" y="281" class="small" text-anchor="start">Lo12 10.31.42.1/32</text>
+</g>
+<g class="device-card" data-cml-id="n4" data-device="R5-ISP">
+<rect x="815" y="170" width="337" height="150" rx="12" class="card"/>
+<path d="M831 171H1136" class="accent"/>
+<text x="833" y="204" class="device" text-anchor="start">R5-ISP</text>
+<text x="833" y="233" class="small" text-anchor="start">Area 20 · Lo10 10.31.50.1/32</text>
+<text x="833" y="257" class="small" text-anchor="start">Lo11 10.31.51.1/32</text>
+<text x="833" y="281" class="small" text-anchor="start">Lo12 10.31.52.1/32</text>
+</g>
+<g class="device-card" data-cml-id="n1" data-device="R2-EDGE-A">
+<rect x="48" y="422" width="337" height="111" rx="12" class="card"/>
+<path d="M64 423H369" class="accent"/>
+<text x="66" y="456" class="device" text-anchor="start">R2-EDGE-A</text>
+<text x="66" y="485" class="small" text-anchor="start">ABR · IPv4 OSPF process 10</text>
+<text x="66" y="509" class="small" text-anchor="start">Area 10 range 10.31.40.0/22</text>
+</g>
+<g class="device-card" data-cml-id="n2" data-device="R3-EDGE-B">
+<rect x="815" y="422" width="337" height="111" rx="12" class="card"/>
+<path d="M831 423H1136" class="accent"/>
+<text x="833" y="456" class="device" text-anchor="start">R3-EDGE-B</text>
+<text x="833" y="485" class="small" text-anchor="start">ABR · IPv4 OSPF process 10</text>
+<text x="833" y="509" class="small" text-anchor="start">Area 20 range 10.31.48.0/21</text>
+</g>
+<rect x="422" y="415" width="356" height="122" rx="12" class="note"/>
+<text x="440" y="447" class="note-title" text-anchor="start">AREA 0 · R1 VIEW</text>
+<text x="440" y="475" class="small" text-anchor="start">Via R2 · 10.31.40.0/22</text>
+<text x="440" y="499" class="small" text-anchor="start">Via R3 · 10.31.48.0/21</text>
+<rect x="48" y="565" width="1104" height="91" rx="12" class="note"/>
+<text x="66" y="597" class="note-title" text-anchor="start">REPORTED ROUTE CHECKS</text>
+<text x="66" y="625" class="small" text-anchor="start">Both IPv4 summaries propagated and covered component routes were suppressed outside their areas.</text>
+<text x="66" y="649" class="small" text-anchor="start">Partial coverage · OSPFv3 summarization and route filtering skipped.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+  <title id="title">10 / VRF-LITE</title>
+  <desc id="description">One R4-BRANCH IOSv router contains three separate IPv4 lookup contexts. CORPORATE RD 65000:10 binds Loopback100 at 172.16.10.1/24 and discards 192.168.100.0/24 through Null0. GUEST RD 65000:20 binds Loopback200 at the same address and discards 192.168.200.0/24 through Null0. Local pings to 172.16.10.1 yielded 5/5 in each VRF and 0/5 in the global context in the original CML session. Inter-router VRF forwarding remains untested.</desc>
+  <style>
+    svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
+    text {fill:#f3f7fa}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    .heading {font-size:31px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:24px;font-weight:700}
+    .label {font-size:21px}
+    .small {font-size:19px;fill:#c0d3df}
+    .note-heading,.logical-label {font-size:21px;font-weight:700;fill:#e5bb6d}
+    .link,.logical,.accent {fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .link,.accent {stroke:#63ceda;stroke-width:3}
+    .logical {stroke:#e5bb6d;stroke-width:2.6;stroke-dasharray:8 6}
+  </style>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="48" y="58" class="heading" text-anchor="start">10 / VRF-LITE</text>
+  <text x="48" y="95" class="subtitle" text-anchor="start">Independent IPv4 routing contexts with overlapping loopback addressing</text>
+  <rect x="48" y="134" width="1104" height="402" rx="12" class="note"/>
+  <text x="72" y="175" class="device" text-anchor="start">R4-BRANCH</text>
+  <text x="72" y="205" class="small" text-anchor="start">IOSv · Three IPv4 lookup contexts on one router</text>
+  <g id="corporate-vrf">
+    <rect x="72" y="231" width="326" height="278" rx="12" class="card"/>
+    <path d="M90 232H380" class="accent"/>
+    <text x="235" y="271" class="device" text-anchor="middle">CORPORATE</text>
+    <text x="235" y="308" class="small" text-anchor="middle">RD 65000:10</text>
+    <text x="235" y="346" class="label" text-anchor="middle">Loopback100 · 172.16.10.1/24</text>
+    <text x="235" y="382" class="small" text-anchor="middle">192.168.100.0/24 → Null0</text>
+    <text x="235" y="447" class="small" text-anchor="middle">VRF-scoped ping</text>
+    <text x="235" y="479" class="label" text-anchor="middle">5/5 replies</text>
+    </g>
+  <g id="guest-vrf">
+    <rect x="437" y="231" width="326" height="278" rx="12" class="card"/>
+    <path d="M455 232H745" class="accent"/>
+    <text x="600" y="271" class="device" text-anchor="middle">GUEST</text>
+    <text x="600" y="308" class="small" text-anchor="middle">RD 65000:20</text>
+    <text x="600" y="346" class="label" text-anchor="middle">Loopback200 · 172.16.10.1/24</text>
+    <text x="600" y="382" class="small" text-anchor="middle">192.168.200.0/24 → Null0</text>
+    <text x="600" y="447" class="small" text-anchor="middle">VRF-scoped ping</text>
+    <text x="600" y="479" class="label" text-anchor="middle">5/5 replies</text>
+    </g>
+  <g id="global-table">
+    <rect x="802" y="231" width="326" height="278" rx="12" class="card"/>
+    <path d="M820 232H1110" class="accent"/>
+    <text x="965" y="271" class="device" text-anchor="middle">GLOBAL</text>
+    <text x="965" y="308" class="small" text-anchor="middle">Default IPv4 lookup context</text>
+    <text x="965" y="346" class="label" text-anchor="middle">Separate routing table</text>
+    <text x="965" y="382" class="small" text-anchor="middle">Probe target 172.16.10.1</text>
+    <text x="965" y="447" class="small" text-anchor="middle">Global-table ping</text>
+    <text x="965" y="479" class="label" text-anchor="middle">0/5 replies</text>
+    </g>
+  <path d="M94 422H376 M459 422H741 M824 422H1106" class="logical"/>
+  <rect x="48" y="557" width="1104" height="99" rx="12" class="note"/>
+    <text x="70" y="593" class="note-heading" text-anchor="start">REPORTED LOCAL ISOLATION</text>
+    <text x="70" y="627" class="small" text-anchor="start">The separate Null0 routes discard traffic. Inter-router VRF forwarding remains untested.</text>
+</svg>

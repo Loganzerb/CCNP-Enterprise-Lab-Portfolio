@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="791" viewBox="0 0 1200 791" role="img" aria-labelledby="title desc">
+  <title id="title">03 / RAPID PVST+ AND MST</title>
+  <desc id="desc">Three switches in region CAMPUS revision 1. SW1 is the reported root for MST 0 and 1 and SW2 for MST 2. Gold lines show expected direct root directions under default path costs, not observed failover traffic. Two physical links form the distribution port channel.</desc>
+  <style>
+    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    text {fill:#f3f7fa}
+    .heading {font-size:32px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:25px;font-weight:700}
+    .small {font-size:19px;fill:#c0d3df}
+    .label {font-size:20px}
+    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
+    .note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
+    .link {fill:none;stroke:#63ceda;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .accent {fill:none;stroke:#63ceda;stroke-width:3}
+    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
+    .rule {stroke:#456276;stroke-width:1}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
+  <rect class="bg" width="1200" height="791"/>
+  <text x="48" y="57" class="heading" text-anchor="start">03 / RAPID PVST+ AND MST</text>
+  <text x="48" y="94" class="subtitle" text-anchor="start">The campus triangle moved from per-VLAN spanning trees to a shared MST region.</text>
+  <path class="rule" d="M48 118H1152"/>
+  <path class="link" d="M386 251H814" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/0" data-b="SW2-DIST-B:Gi0/0"/>
+  <path class="link" d="M386 291H814" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/1" data-b="SW2-DIST-B:Gi0/1"/>
+  <path class="link" d="M246 328V414H532V522" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/2" data-b="SW3-ACCESS:Gi0/0"/>
+  <path class="link" d="M954 328V414H668V522" data-kind="physical-link" data-a="SW2-DIST-B:Gi0/2" data-b="SW3-ACCESS:Gi0/1"/>
+  <path class="logical" marker-end="url(#arrow)" d="M550 499V400H260V337"/>
+  <path class="logical" marker-end="url(#arrow)" d="M650 499V400H940V337"/>
+  <g data-device="SW1-DIST-A" data-node-definition="iosvl2">
+  <rect class="card" x="106" y="220" width="280" height="108" rx="12"/>
+  <path class="accent" d="M124 221H368"/>
+  <text x="246" y="254" class="device" text-anchor="middle">SW1-DIST-A</text>
+  <text x="246" y="282" class="small" text-anchor="middle">IOSvL2 · MST 0/1 root</text>
+  <text x="246" y="306" class="small" text-anchor="middle">Priority 24576 in 0/1</text>
+  </g>
+  <g data-device="SW2-DIST-B" data-node-definition="iosvl2">
+  <rect class="card" x="814" y="220" width="280" height="108" rx="12"/>
+  <path class="accent" d="M832 221H1076"/>
+  <text x="954" y="254" class="device" text-anchor="middle">SW2-DIST-B</text>
+  <text x="954" y="282" class="small" text-anchor="middle">IOSvL2 · MST 2 root</text>
+  <text x="954" y="306" class="small" text-anchor="middle">Priority 24576 in 2</text>
+  </g>
+  <g data-device="SW3-ACCESS" data-node-definition="iosvl2">
+  <rect class="card" x="460" y="522" width="280" height="90" rx="12"/>
+  <path class="accent" d="M478 523H722"/>
+  <text x="600" y="556" class="device" text-anchor="middle">SW3-ACCESS</text>
+  <text x="600" y="584" class="small" text-anchor="middle">IOSvL2 · dual uplinks</text>
+  </g>
+  <g>
+  <rect class="note" x="382" y="130" width="436" height="63" rx="10"/>
+  <text x="402" y="163" class="note-heading" text-anchor="start">CAMPUS REGION · REVISION 1</text>
+
+  </g>
+  <text x="600" y="279" class="gold" text-anchor="middle">Static Po1 interconnect</text>
+  <text x="401" y="243" class="small" text-anchor="start">Gi0/0</text>
+  <text x="799" y="243" class="small" text-anchor="end">Gi0/0</text>
+  <text x="401" y="315" class="small" text-anchor="start">Gi0/1</text>
+  <text x="799" y="315" class="small" text-anchor="end">Gi0/1</text>
+  <text x="230" y="358" class="small" text-anchor="end">Gi0/2</text>
+  <text x="970" y="358" class="small" text-anchor="start">Gi0/2</text>
+  <text x="517" y="505" class="small" text-anchor="end">Gi0/0</text>
+  <text x="683" y="505" class="small" text-anchor="start">Gi0/1</text>
+  <text x="397" y="386" class="gold" text-anchor="middle">MST 0 / 1 root direction</text>
+  <text x="803" y="386" class="gold" text-anchor="middle">MST 2 root direction</text>
+  <text x="397" y="453" class="small" text-anchor="middle">Instance 1 · VLANs 10, 30, 99</text>
+  <text x="803" y="453" class="small" text-anchor="middle">Instance 2 · VLAN 20</text>
+  <g>
+  <rect class="note" x="48" y="640" width="1104" height="102" rx="10"/>
+  <text x="68" y="673" class="note-heading" text-anchor="start">EVIDENCE BOUNDARY</text>
+  <text x="68" y="701" class="small" text-anchor="start">Rapid PVST+ uplink failover was tested. MST root placement and stable forwarding were reported.</text>
+  </g>
+  <path class="link" d="M48 763H88"/>
+  <text x="103" y="768" class="small" text-anchor="start">Physical link</text>
+  <path class="logical" d="M255 763H295"/>
+  <text x="310" y="768" class="small" text-anchor="start">Logical relationship</text>
+  <text x="1152" y="768" class="small" text-anchor="end">Gold shows expected root directions under default link costs</text>
+</svg>
