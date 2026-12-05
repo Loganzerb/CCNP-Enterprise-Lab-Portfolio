@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" role="img" aria-labelledby="title desc">
+<title id="title">16 / REMOTE SPAN</title>
+<desc id="desc">Historical RSPAN exercise. R2-EDGE-A Gi0/0 connects to SW1-DIST-A Gi0/3, the bidirectional mirror source. Copies enter remote-span VLAN 999 and cross the trunk from SW1 Gi0/2 to SW3-ACCESS Gi0/0. SW3 Gi0/3 sends the mirrored copies to PC1 eth0. Five packets and zero kernel drops were reported, including a unicast NTP packet from 2.2.2.2 to 1.1.1.1. The final checkpoint has the sessions removed and the original trunk allowance restored.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="486"/>
+<text x="48" y="60" class="heading" text-anchor="start">16 / REMOTE SPAN</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">A temporary VLAN carries copies between the source and destination switches</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical copied traffic</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · historical test</text>
+<g class="physical-link" id="l4" data-a="R2-EDGE-A:Gi0/0" data-b="SW1-DIST-A:Gi0/3">
+<title>R2-EDGE-A:Gi0/0 to SW1-DIST-A:Gi0/3</title>
+<path d="M242 227H351" class="link"/>
+</g>
+<g class="physical-link" id="l2" data-a="SW1-DIST-A:Gi0/2" data-b="SW3-ACCESS:Gi0/0">
+<title>SW1-DIST-A:Gi0/2 to SW3-ACCESS:Gi0/0</title>
+<path d="M545 227H655" class="link"/>
+</g>
+<g class="physical-link" id="l7" data-a="SW3-ACCESS:Gi0/3" data-b="PC1-CLIENT:eth0">
+<title>SW3-ACCESS:Gi0/3 to PC1-CLIENT:eth0</title>
+<path d="M849 227H958" class="link"/>
+</g>
+<path d="M448 290V349H1055V294" class="logical" marker-end="url(#arrow)"/>
+<text x="252" y="213" class="small" text-anchor="start">Gi0/0</text>
+<text x="341" y="253" class="small" text-anchor="end">Gi0/3</text>
+<text x="555" y="213" class="small" text-anchor="start">Gi0/2</text>
+<text x="645" y="253" class="small" text-anchor="end">Gi0/0</text>
+<text x="859" y="213" class="small" text-anchor="start">Gi0/3</text>
+<text x="948" y="253" class="small" text-anchor="end">eth0</text>
+<text x="597" y="338" class="accent-text" text-anchor="middle">Temporary VLAN 999 on trunk</text>
+<text x="904" y="338" class="accent-text" text-anchor="middle">Copy to analyzer</text>
+<g class="device-card" data-cml-id="n1" data-device="R2-EDGE-A">
+<rect x="48" y="169" width="194" height="121" rx="12" class="card"/>
+<path d="M64 170H226" class="accent"/>
+<text x="66" y="203" class="device" text-anchor="start">R2-EDGE-A</text>
+<text x="66" y="232" class="small" text-anchor="start">IOSv</text>
+<text x="66" y="256" class="small" text-anchor="start">Campus link</text>
+</g>
+<g class="device-card" data-cml-id="n5" data-device="SW1-DIST-A">
+<rect x="351" y="169" width="194" height="121" rx="12" class="card"/>
+<path d="M367 170H529" class="accent"/>
+<text x="369" y="203" class="device" text-anchor="start">SW1-DIST-A</text>
+<text x="369" y="232" class="small" text-anchor="start">Gi0/3 · source both</text>
+<text x="369" y="256" class="small" text-anchor="start">Gi0/2 · trunk</text>
+</g>
+<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
+<rect x="655" y="169" width="194" height="121" rx="12" class="card"/>
+<path d="M671 170H833" class="accent"/>
+<text x="673" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
+<text x="673" y="232" class="small" text-anchor="start">Gi0/0 · trunk</text>
+<text x="673" y="256" class="small" text-anchor="start">Gi0/3 · destination</text>
+</g>
+<g class="device-card" data-cml-id="n8" data-device="PC1-CLIENT">
+<rect x="958" y="169" width="194" height="121" rx="12" class="card"/>
+<path d="M974 170H1136" class="accent"/>
+<text x="976" y="203" class="device" text-anchor="start">PC1-CLIENT</text>
+<text x="976" y="232" class="small" text-anchor="start">Alpine Linux</text>
+<text x="976" y="256" class="small" text-anchor="start">eth0 · tcpdump</text>
+</g>
+<rect x="48" y="375" width="1104" height="89" rx="12" class="note"/>
+<text x="66" y="407" class="note-title" text-anchor="start">REPORTED REMOTE DELIVERY</text>
+<text x="66" y="435" class="small" text-anchor="start">Five packets, zero kernel drops. The PC1 capture included unicast NTP from 2.2.2.2 to 1.1.1.1.</text>
+<text x="66" y="459" class="small" text-anchor="start">Final trunk allow lists: VLANs 10, 20, 30 and 99.</text>
+</svg>

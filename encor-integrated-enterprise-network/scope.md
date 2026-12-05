@@ -2,22 +2,21 @@
 
 | Evidence type | Use |
 |---|---|
-| Saved configuration | The private CML checkpoint was exported December 3, 2026 Eastern, with device configuration timestamps extending into December 4 UTC. The embedded settings take precedence when the original CML notes describe the initial environment. |
-| Recorded session observation | The owner's session record supplies test outcomes and measurements. The first release uses summarized observations because the source package did not include original console transcripts for those results. |
-| Historical exercise | A configuration exercised earlier and replaced or removed before export. Examples reconstructed from the session record are labeled as such. |
-| Pending or skipped verification | A check outside the recorded session or a chapter left for future implementation. No new CML import, boot, or replay was performed for this release. |
+| Final saved configuration | The private December 5, 2026 CML export is the final reference. The earlier December 3 checkpoint supports the original publication pass. The comparison matched 10 device definitions, 14 physical links, and all interface addressing across both exports. |
+| Recorded session observation | Test descriptions and numerical results reproduce the owner's session record. Summaries identify which device and stage produced each finding. |
+| Historical exercise | Earlier stages retain their original configuration scope. Recreated examples are labeled reconstructed. Final absence supports a saved-state finding and provides no new live cleanup transcript. |
+| Pending, skipped or intentionally omitted | Operational limits remain open even when all attempted configuration requirements have been corrected. No fresh CML boot, replay, failover test or API transaction was performed for this publication. |
 
-## Differences that affect replay
+## Replay and checkpoint details
 
-- SW2-DIST-B Gi0/0 is a static Po1 member and carries an additional `spanning-tree portfast edge` statement. Review this against the inter-switch link role before relying on it. The private source was left as supplied. [STP protection](implementations/stp-protection/README.md)
-- Port and trunk stanzas reference VLANs 10, 20, 30, and 99, but the exported switch running configurations omit explicit VLAN creation stanzas. Check `show vlan brief` when restoring the lab. The absence of those stanzas does not establish the VLAN state during the original tests. [Campus VLANs](implementations/vlan-trunking-dtp/README.md)
-- SW1 Gi0/2 explicitly uses DTP desirable. SW3 Gi0/0 carries VLAN settings without an explicit `switchport mode` line, so the current operational negotiation mode needs a live check. [Trunking](implementations/vlan-trunking-dtp/README.md)
-- PC1's export uses R1's physical LAN addresses for its persistent defaults. The first-hop redundancy exercises separately tested the virtual IPv4 gateways. [HSRP and VRRP](implementations/hsrp-vrrp/README.md)
-- The export retains static EtherChannel, MST, and the BGP export filter. Earlier negotiated bundles, Rapid PVST+ exercises, temporary BGP policies, NAT rules, and temporary NAT test routes belonged to separate stages. [Implementation index](README.md#implementation-index)
-- The R4–R5 Ethernet link is addressed for both families and excluded from OSPF in the saved settings. The GRE overlay shares R2–R4's underlay and adds no physical link. [Wiring and addresses](topology.md)
+- The export retains static EtherChannel and MST. Earlier LACP, PAgP and Rapid PVST+ are distinct historical phases. The temporary BGP best-path policies and NAT/PAT rules were removed or replaced. R2's outbound campus filter remains in the export.
+- SW2-DIST-B Gi0/0 is an inter-switch Po1 member and still contains `spanning-tree portfast edge`. Campus ports and trunks reference VLANs 10, 20, 30 and 99 without standalone VLAN creation stanzas in the running-config text. Check the VLAN database before replay. SW1 Gi0/2 explicitly uses DTP desirable. SW3 Gi0/0's operational mode remains a live check because its stanza omits an explicit `switchport mode` command. [Campus VLANs](implementations/vlan-trunking-dtp/README.md) · [STP protection](implementations/stp-protection/README.md)
+- PC1 saves R1's physical campus addresses as its defaults. The FHRP tests used the virtual IPv4 gateways. The R4–R5 Ethernet link remains outside OSPF. GRE uses the R2–R4 Ethernet underlay. [Wiring and addresses](topology.md)
+- R1 retains Flexible NetFlow, IP SLA with tracking and two PC2 host routes, SSH/AAA, and NETCONF/RESTCONF. R2 retains SSH/AAA, its VTY ACL and CoPP. R4 retains the outbound branch filter. NetFlow version 9 and the 15-second inactive timeout were observed in the session; the export does not write those settings as explicit commands.
+- No local SPAN, RSPAN, or ERSPAN monitor session appears in the final export. SW3 Gi0/3 is again a VLAN 10 access port, and the RSPAN trunks list VLANs 10, 20, 30 and 99. ERSPAN removal was unconfirmed during the live session. The saved checkpoint now establishes its absent state. [Mirroring](implementations/span-rspan-erspan/README.md)
 
-## Public material
+## Publication scope
 
-The original CML export and full device configurations are private. The portfolio uses independently authored diagrams, topology tables, and small configuration examples. IKEv2 and NTP key material, credentials, vendor-generated text, and device identifiers were excluded. Future operational evidence should include the command, device, and test stage after a privacy review.
+The original CML files and complete device configurations remain private. The public project uses independently authored diagrams, addressing tables, small feature-specific examples, and sanitized session summaries. The repository excludes the CML exports, vendor banners and software, pre-shared keys, NTP auth values, password hashes, RSA data, certificates, and device licensing metadata from this release.
 
-[Project overview](README.md) · [Progress tracker](progress.md)
+[Project overview](README.md) · [Final verification matrix](verification.md) · [Engineering lessons](lessons-learned.md)

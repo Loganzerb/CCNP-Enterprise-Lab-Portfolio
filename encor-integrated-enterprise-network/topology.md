@@ -4,16 +4,16 @@
 
 [PNG copy](topology.png) · [Project overview](README.md)
 
-The diagram and tables come from the privately retained December 3, 2026 Eastern CML checkpoint. The figure is an engineering illustration. Gold dashes denote the GRE/IPsec overlay. The cyan connections correspond to the fourteen physical Ethernet links.
+The diagram and tables match the private December 5, 2026 final CML checkpoint. The ten device definitions, fourteen Ethernet port pairs and interface addressing match the December 3 checkpoint. Cyan shows physical Ethernet. Gold dashes show the logical GRE/IPsec overlay. The illustration also identifies the PC2 tracked host route and NetFlow export target retained on R1.
 
 ## Device inventory
 
 | Device | Platform | CML image | Role |
 |---|---|---|---|
-| R1-CORE | CSR1000v | csr1000v-170302 | Enterprise core, FHRP and NTP reference |
+| R1-CORE | CSR1000v | csr1000v-170302 | Enterprise core, FHRP and NTP reference, NetFlow exporter and IP SLA source |
 | R2-EDGE-A | IOSv | iosv-159-3-m3 | Area 10 ABR, BGP edge and GRE endpoint |
 | R3-EDGE-B | IOSv | iosv-159-3-m3 | Area 20 ABR and BGP edge |
-| R4-BRANCH | IOSv | iosv-159-3-m3 | Branch router, VRFs and GRE endpoint |
+| R4-BRANCH | IOSv | iosv-159-3-m3 | Branch router, VRFs, GRE endpoint and server-facing outbound ACL |
 | R5-ISP | IOSv | iosv-159-3-m3 | Simulated ISP |
 | SW1-DIST-A | IOSvL2 | iosvl2-2020 | Distribution A, preferred MST0/MST1 root |
 | SW2-DIST-B | IOSvL2 | iosvl2-2020 | Distribution B, preferred MST2 root |
@@ -80,4 +80,4 @@ Po1 uses the two SW1–SW2 wires. The configured Tunnel0 overlay uses the R2–R
 
 PC1 saves defaults via 10.30.10.1 and 2001:db8:30:10::1. PC2 saves defaults via 10.30.40.1 and 2001:db8:30:40::1. The historical first-hop tests used HSRPv2 group 10 at 10.30.10.254 and VRRP group 20 at 10.30.10.253. Both groups appear on the three campus routers.
 
-[Project overview](README.md) · [Implementation index](README.md#implementation-index) · [Evidence scope](scope.md)
+[Project overview](README.md) · [Implementation index](README.md#implementation-index) · [Final verification matrix](verification.md) · [Evidence scope](scope.md)

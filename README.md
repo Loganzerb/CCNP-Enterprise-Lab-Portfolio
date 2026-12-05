@@ -16,11 +16,11 @@ The portfolio covers **26 CML projects** across 22 standalone modules and four i
 
 <a href="encor-integrated-enterprise-network/README.md#lab-design"><img src="encor-integrated-enterprise-network/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a>
 
-I built one reusable enterprise network to configure campus switching and gateway resilience, dual-stack multi-area OSPF, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The environment has **five routers, three switches, two endpoints, and 14 physical links**.
+I built one reusable enterprise network for campus switching and gateway resilience, dual-stack routing, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The final implementation adds telemetry, packet mirroring, tracked route recovery, SSH/AAA, filtering, control-plane policing, and model-driven management setup across **five routers, three switches, two endpoints, and 14 physical links**.
 
-The session record reports **5/5 IPv4 and 5/5 IPv6 replies** between campus and branch during OSPF testing, plus **5/5 protected GRE replies** with matching IPsec counters. This project is in progress. Flexible NetFlow is next.
+The session record reports **15/15 replies** across the IP SLA primary, backup and recovery tests. CoPP matched **50 conforming and 50 dropped requests** while a separate transit probe returned 5/5 replies. The December 5 release closes the executed scope and documents the checks that remain unverified.
 
-[Explore the implementation portfolio](encor-integrated-enterprise-network/README.md) · [Open the GRE/IPsec verification summary](encor-integrated-enterprise-network/implementations/gre-ipsec/README.md)
+[Explore the implementation portfolio](encor-integrated-enterprise-network/README.md) · [IP SLA failover and recovery](encor-integrated-enterprise-network/implementations/ip-sla-object-tracking/README.md) · [Control-plane protection](encor-integrated-enterprise-network/implementations/acls-copp/README.md) · [Final verification matrix](encor-integrated-enterprise-network/verification.md)
 
 The earlier campus, WAN, and QoS projects follow below.
 
