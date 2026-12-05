@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="758" viewBox="0 0 1200 758" role="img" aria-labelledby="title desc">
+  <title id="title">21 / NETCONF AND RESTCONF</title>
+  <desc id="desc">The selected physical campus links run from PC1-CLIENT eth0 to SW3-ACCESS Gi0/3 and from SW3 Gi0/2 to R1-CORE Gi1 at 10.30.10.1/24. PC1 illustrates a possible client location. R1 has NETCONF-YANG configured with default SSH port 830 and RESTCONF with HTTPS on default port 443 and local HTTP authentication. Eight management processes were reported Running. API authentication and client exchanges remain unverified.</desc>
+  <style>
+    svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
+    text {fill:#f3f7fa}
+    .bg {fill:#061e32}
+    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
+    .heading {font-size:31px;font-weight:700}
+    .subtitle {font-size:21px;fill:#b9cfdf}
+    .device {font-size:24px;font-weight:700}
+    .label {font-size:21px}
+    .small {font-size:19px;fill:#c0d3df}
+    .note-heading,.logical-label {font-size:21px;font-weight:700;fill:#e5bb6d}
+    .link,.logical,.accent {fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .link,.accent {stroke:#63ceda;stroke-width:3}
+    .logical {stroke:#e5bb6d;stroke-width:2.6;stroke-dasharray:8 6}
+  </style>
+  <rect class="bg" width="1200" height="758"/>
+  <text x="48" y="58" class="heading" text-anchor="start">21 / NETCONF AND RESTCONF</text>
+  <text x="48" y="95" class="subtitle" text-anchor="start">Configured IOS XE management services with observed process initialization</text>
+  <path d="M346 232H450" class="link" id="pc-access" data-from="PC1-CLIENT:eth0" data-to="SW3-ACCESS:Gi0/3"/>
+  <path d="M750 232H854" class="link" id="access-core" data-from="SW3-ACCESS:Gi0/2" data-to="R1-CORE:Gi1"/>
+  <path d="M1003 313V375H315V404 M1003 375V404" class="logical" id="configured-services" data-from="R1-CORE"/>
+  <g id="pc1-client">
+    <rect x="48" y="148" width="298" height="165" rx="12" class="card"/>
+    <path d="M66 149H328" class="accent"/>
+    <text x="197" y="188" class="device" text-anchor="middle">PC1-CLIENT</text>
+    <text x="197" y="222" class="small" text-anchor="middle">Alpine · Campus endpoint</text>
+    <text x="197" y="256" class="small" text-anchor="middle">eth0 · 10.30.10.100/24</text>
+    <text x="197" y="286" class="small" text-anchor="middle">Illustrative client location</text>
+    </g>
+  <g id="sw3-access">
+    <rect x="450" y="148" width="300" height="165" rx="12" class="card"/>
+    <path d="M468 149H732" class="accent"/>
+    <text x="600" y="188" class="device" text-anchor="middle">SW3-ACCESS</text>
+    <text x="600" y="222" class="small" text-anchor="middle">IOSvL2</text>
+    <text x="600" y="256" class="small" text-anchor="middle">VLAN 10 campus access</text>
+    </g>
+  <g id="r1-core">
+    <rect x="854" y="148" width="298" height="165" rx="12" class="card"/>
+    <path d="M872 149H1134" class="accent"/>
+    <text x="1003" y="188" class="device" text-anchor="middle">R1-CORE</text>
+    <text x="1003" y="222" class="small" text-anchor="middle">CSR1000v · IOS XE</text>
+    <text x="1003" y="256" class="small" text-anchor="middle">Gi1 · 10.30.10.1/24</text>
+    <text x="1003" y="286" class="small" text-anchor="middle">Local AAA · SSH v2</text>
+    </g>
+  <text x="398" y="211" class="small" text-anchor="middle">eth0</text>
+  <text x="398" y="263" class="small" text-anchor="middle">Gi0/3</text>
+  <text x="802" y="211" class="small" text-anchor="middle">Gi0/2</text>
+  <text x="802" y="263" class="small" text-anchor="middle">Gi1</text>
+  <text x="600" y="357" class="logical-label" text-anchor="middle">Configured services on R1</text>
+  <rect x="48" y="404" width="537" height="191" rx="12" class="note"/>
+    <text x="70" y="440" class="note-heading" text-anchor="start">NETCONF-YANG · SSH/TCP 830</text>
+    <text x="70" y="476" class="small" text-anchor="start">Explicit service enablement</text>
+    <text x="70" y="506" class="small" text-anchor="start">ncsshd reported Running</text>
+    <text x="70" y="536" class="small" text-anchor="start">Client authentication incomplete</text>
+    <text x="70" y="566" class="small" text-anchor="start">XML exchange unverified</text>
+  <rect x="615" y="404" width="537" height="191" rx="12" class="note"/>
+    <text x="637" y="440" class="note-heading" text-anchor="start">RESTCONF · HTTPS/TCP 443</text>
+    <text x="637" y="476" class="small" text-anchor="start">HTTPS on · cleartext HTTP disabled</text>
+    <text x="637" y="506" class="small" text-anchor="start">Local HTTP authentication</text>
+    <text x="637" y="536" class="small" text-anchor="start">nginx reported Running</text>
+    <text x="637" y="566" class="small" text-anchor="start">Client exchange untested</text>
+  <rect x="48" y="619" width="1104" height="90" rx="12" class="note"/>
+    <text x="70" y="655" class="note-heading" text-anchor="start">REPORTED YANG PROCESS CHECK</text>
+    <text x="70" y="688" class="small" text-anchor="start">All eight reported processes were Running. End-to-end client API operation remains unverified.</text>
+  <text x="48" y="738" class="small" text-anchor="start">Solid cyan shows physical Ethernet links. Gold dashes identify configured service bindings.</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="671" viewBox="0 0 1200 671" role="img" aria-labelledby="title desc">
+<title id="title">16 / ERSPAN</title>
+<desc id="desc">Historical ERSPAN session 1 on R1-CORE. SW3-ACCESS Gi0/2 connects to R1 Gi1, the bidirectional mirror source. R1 sends GRE with outer source 1.1.1.1 and destination 10.30.40.100. R4-BRANCH Gi0/2 connects to PC2 eth0. PC2 reported five GRE packets, no kernel drops, protocol type 0x88BE and sequences 253 through 257. Inner frames and the embedded ERSPAN ID were not decoded. No ERSPAN session is retained in the finished export.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="671"/>
+<text x="48" y="60" class="heading" text-anchor="start">16 / ERSPAN</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">R1 encapsulates copies in GRE for remote inspection on PC2</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical GRE path</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · historical test</text>
+<g class="physical-link" id="l6" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1">
+<title>SW3-ACCESS:Gi0/2 to R1-CORE:Gi1</title>
+<path d="M302 233H473" class="link"/>
+</g>
+<g class="physical-link" id="l11" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0">
+<title>R4-BRANCH:Gi0/2 to PC2-SERVER:eth0</title>
+<path d="M727 492H898" class="link"/>
+</g>
+<path d="M727 233H1025V434" class="logical" marker-end="url(#arrow)"/>
+<text x="387" y="219" class="small" text-anchor="middle">Gi0/2 ↔ Gi1</text>
+<text x="812" y="478" class="small" text-anchor="middle">Gi0/2 ↔ eth0</text>
+<text x="885" y="220" class="accent-text" text-anchor="middle">GRE across routed lab</text>
+<text x="1008" y="290" class="small" text-anchor="end">Outer source 1.1.1.1</text>
+<text x="1008" y="318" class="small" text-anchor="end">Destination 10.30.40.100</text>
+<text x="1008" y="346" class="small" text-anchor="end">IP protocol 47 · GRE type 0x88BE</text>
+<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
+<rect x="48" y="169" width="254" height="125" rx="12" class="card"/>
+<path d="M64 170H286" class="accent"/>
+<text x="66" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
+<text x="66" y="232" class="small" text-anchor="start">IOSvL2</text>
+<text x="66" y="256" class="small" text-anchor="start">Gi0/2 toward R1</text>
+</g>
+<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
+<rect x="473" y="169" width="254" height="125" rx="12" class="card"/>
+<path d="M489 170H711" class="accent"/>
+<text x="491" y="203" class="device" text-anchor="start">R1-CORE</text>
+<text x="491" y="232" class="small" text-anchor="start">Gi1 · mirror source both</text>
+<text x="491" y="256" class="small" text-anchor="start">Session 1 · ERSPAN source</text>
+</g>
+<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
+<rect x="473" y="436" width="254" height="109" rx="12" class="card"/>
+<path d="M489 437H711" class="accent"/>
+<text x="491" y="470" class="device" text-anchor="start">R4-BRANCH</text>
+<text x="491" y="499" class="small" text-anchor="start">Gi0/2 · 10.30.40.1/24</text>
+<text x="491" y="523" class="small" text-anchor="start">Server LAN</text>
+</g>
+<g class="device-card" data-cml-id="n9" data-device="PC2-SERVER">
+<rect x="898" y="436" width="254" height="109" rx="12" class="card"/>
+<path d="M914 437H1136" class="accent"/>
+<text x="916" y="470" class="device" text-anchor="start">PC2-SERVER</text>
+<text x="916" y="499" class="small" text-anchor="start">eth0 · 10.30.40.100/24</text>
+<text x="916" y="523" class="small" text-anchor="start">GRE capture endpoint</text>
+</g>
+<rect x="48" y="352" width="381" height="193" rx="12" class="note"/>
+<text x="66" y="384" class="note-title" text-anchor="start">HISTORICAL SOURCE SESSION</text>
+<text x="66" y="412" class="small" text-anchor="start">Configured ERSPAN ID 100</text>
+<text x="66" y="436" class="small" text-anchor="start">Observed MTU 1464</text>
+<text x="66" y="460" class="small" text-anchor="start">Enabled after no shutdown</text>
+<text x="66" y="484" class="small" text-anchor="start">Finished export omits the session</text>
+<rect x="48" y="571" width="1104" height="79" rx="12" class="note"/>
+<text x="66" y="603" class="note-title" text-anchor="start">REPORTED ENCAPSULATED DELIVERY</text>
+<text x="66" y="631" class="small" text-anchor="start">Five GRE packets, zero kernel drops, sequences 253–257. The capture left the inner frames undecoded.</text>
+</svg>

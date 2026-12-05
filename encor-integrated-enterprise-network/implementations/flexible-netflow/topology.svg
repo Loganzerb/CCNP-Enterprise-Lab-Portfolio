@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="721" viewBox="0 0 1200 721" role="img" aria-labelledby="title desc">
+<title id="title">15 / FLEXIBLE NETFLOW</title>
+<desc id="desc">PC1 eth0 connects to SW3-ACCESS Gi0/3. SW3 Gi0/2 connects to R1-CORE Gi1, where the IPv4 monitor observes ingress. R1 Loopback0 at 1.1.1.1 sources NetFlow v9 export to PC2 at 10.30.40.100 on UDP 2055. The dashed export path crosses the routed lab. R4-BRANCH Gi0/2 connects to PC2 eth0. Router-side cache, aging and export counters were verified. Collector reception and decoding were not tested.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="721"/>
+<text x="48" y="60" class="heading" text-anchor="start">15 / FLEXIBLE NETFLOW</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">IPv4 flow collection at campus ingress and export toward the branch server</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical export path</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
+<g class="physical-link" id="l7" data-a="PC1-CLIENT:eth0" data-b="SW3-ACCESS:Gi0/3">
+<title>PC1-CLIENT:eth0 to SW3-ACCESS:Gi0/3</title>
+<path d="M302 233H473" class="link"/>
+</g>
+<g class="physical-link" id="l6" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1">
+<title>SW3-ACCESS:Gi0/2 to R1-CORE:Gi1</title>
+<path d="M727 233H898" class="link"/>
+</g>
+<g class="physical-link" id="l11" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0">
+<title>R4-BRANCH:Gi0/2 to PC2-SERVER:eth0</title>
+<path d="M864 545H946" class="link"/>
+</g>
+<path d="M1048 295V487" class="logical" marker-end="url(#arrow)"/>
+<text x="387" y="219" class="small" text-anchor="middle">eth0 ↔ Gi0/3</text>
+<text x="812" y="219" class="small" text-anchor="middle">Gi0/2 ↔ Gi1</text>
+<text x="879" y="530" class="small" text-anchor="start">Gi0/2</text>
+<text x="935" y="570" class="small" text-anchor="end">eth0</text>
+<text x="1030" y="339" class="accent-text" text-anchor="end">Export over routed lab</text>
+<text x="1030" y="367" class="small" text-anchor="end">1.1.1.1 (Lo0) → 10.30.40.100</text>
+<text x="1030" y="394" class="small" text-anchor="end">NetFlow v9 · UDP 2055</text>
+<text x="1030" y="422" class="small" text-anchor="end">Template timeout 60 s</text>
+<g class="device-card" data-cml-id="n8" data-device="PC1-CLIENT">
+<rect x="48" y="169" width="254" height="126" rx="12" class="card"/>
+<path d="M64 170H286" class="accent"/>
+<text x="66" y="203" class="device" text-anchor="start">PC1-CLIENT</text>
+<text x="66" y="232" class="small" text-anchor="start">Alpine · Test host</text>
+<text x="66" y="256" class="small" text-anchor="start">eth0 · 10.30.10.100/24</text>
+</g>
+<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
+<rect x="473" y="169" width="254" height="126" rx="12" class="card"/>
+<path d="M489 170H711" class="accent"/>
+<text x="491" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
+<text x="491" y="232" class="small" text-anchor="start">IOSvL2 · Campus VLAN 10</text>
+<text x="491" y="256" class="small" text-anchor="start">Gi0/2 toward R1</text>
+</g>
+<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
+<rect x="898" y="169" width="254" height="126" rx="12" class="card"/>
+<path d="M914 170H1136" class="accent"/>
+<text x="916" y="203" class="device" text-anchor="start">R1-CORE</text>
+<text x="916" y="232" class="small" text-anchor="start">Gi1 · 10.30.10.1/24</text>
+<text x="916" y="256" class="small" text-anchor="start">IPV4-MONITOR · IPv4 input</text>
+</g>
+<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
+<rect x="673" y="489" width="191" height="112" rx="12" class="card"/>
+<path d="M689 490H848" class="accent"/>
+<text x="691" y="523" class="device" text-anchor="start">R4-BRANCH</text>
+<text x="691" y="552" class="small" text-anchor="start">Gi0/2</text>
+<text x="691" y="576" class="small" text-anchor="start">10.30.40.1/24</text>
+</g>
+<g class="device-card" data-cml-id="n9" data-device="PC2-SERVER">
+<rect x="946" y="489" width="206" height="112" rx="12" class="card"/>
+<path d="M962 490H1136" class="accent"/>
+<text x="964" y="523" class="device" text-anchor="start">PC2-SERVER</text>
+<text x="964" y="552" class="small" text-anchor="start">eth0 · Export target</text>
+<text x="964" y="576" class="small" text-anchor="start">10.30.40.100/24</text>
+</g>
+<rect x="48" y="347" width="592" height="254" rx="12" class="note"/>
+<text x="66" y="379" class="note-title" text-anchor="start">COLLECTION AND EXPORT</text>
+<text x="66" y="407" class="small" text-anchor="start">IPV4-RECORD · IPv4 keys, counters and uptime timestamps</text>
+<text x="66" y="431" class="small" text-anchor="start">Cache · 60 s active, 15 s inactive, 200,000 allocated entries</text>
+<text x="66" y="455" class="small" text-anchor="start">Reported: 54 flows added, 47 aged, 7 current</text>
+<text x="66" y="479" class="small" text-anchor="start">Aging: 13 active and 34 inactive timeout expirations</text>
+<text x="66" y="503" class="small" text-anchor="start">Sent: 51 export packets (1,940 bytes)</text>
+<text x="66" y="527" class="small" text-anchor="start">Records exported: 47 (1,363 bytes)</text>
+<rect x="48" y="624" width="1104" height="75" rx="12" class="note"/>
+<text x="66" y="656" class="note-title" text-anchor="start">REPORTED VERIFICATION</text>
+<text x="66" y="684" class="small" text-anchor="start">PC1 → PC2: 5/5 replies, 11.385 ms average. Collector reception and decoding remain untested.</text>
+</svg>

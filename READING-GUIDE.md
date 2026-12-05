@@ -1,6 +1,6 @@
 # Portfolio reading guide
 
-The portfolio contains **26 projects**. Start with the [ongoing ENCOR Implementation Portfolio](encor-integrated-enterprise-network/README.md) to review switching, routing policy, and protected WAN connectivity in one environment. The earlier integrated projects below cover campus infrastructure, WAN resilience, and application traffic management. The standalone highlights and engineering evidence sections provide a deeper protocol-specific review.
+The portfolio contains **26 projects**. Start with the [final ENCOR Implementation Portfolio](encor-integrated-enterprise-network/README.md) to review switching, protected WAN connectivity, packet visibility, route recovery, and infrastructure security in one environment. The [verification matrix](encor-integrated-enterprise-network/verification.md) follows the evidence for each drill. The earlier integrated projects below cover campus infrastructure, WAN resilience, and application traffic management. The standalone highlights and engineering evidence sections provide a deeper protocol-specific review.
 
 These are independent labs, each with its own topology and test history. The paths connect engineering ideas across the portfolio; they do not represent one combined deployment or test run.
 

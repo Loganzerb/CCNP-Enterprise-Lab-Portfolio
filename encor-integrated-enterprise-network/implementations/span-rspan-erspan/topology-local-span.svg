@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="471" viewBox="0 0 1200 471" role="img" aria-labelledby="title desc">
+<title id="title">16 / LOCAL SPAN</title>
+<desc id="desc">Historical local SPAN session 1 on SW3-ACCESS. R1-CORE Gi1 connects to SW3 Gi0/2, the bidirectional mirror source. SW3 Gi0/3 connects to PC1 eth0, the local mirror destination. The session record reports five captured packets, zero kernel drops, and a BGP unicast destined to R1. The test session was removed and PC1 returned to access VLAN 10.</desc>
+<style>
+svg {font-family:Arial,Helvetica,sans-serif}
+.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
+.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
+text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
+.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
+.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
+.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
+.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect class="bg" width="1200" height="471"/>
+<text x="48" y="60" class="heading" text-anchor="start">16 / LOCAL SPAN</text>
+<text x="48" y="96" class="subtitle" text-anchor="start">Both directions of the R1-facing port copied to a local analyzer</text>
+<path d="M49 129H86" class="link"/>
+<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
+<path d="M247 129H284" class="logical"/>
+<text x="295" y="135" class="small" text-anchor="start">Logical copied traffic</text>
+<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · historical test</text>
+<g class="physical-link" id="l6" data-a="R1-CORE:Gi1" data-b="SW3-ACCESS:Gi0/2">
+<title>R1-CORE:Gi1 to SW3-ACCESS:Gi0/2</title>
+<path d="M302 224H473" class="link"/>
+</g>
+<g class="physical-link" id="l7" data-a="SW3-ACCESS:Gi0/3" data-b="PC1-CLIENT:eth0">
+<title>SW3-ACCESS:Gi0/3 to PC1-CLIENT:eth0</title>
+<path d="M727 224H898" class="link"/>
+</g>
+<path d="M600 293V339H1025V297" class="logical" marker-end="url(#arrow)"/>
+<text x="386" y="211" class="small" text-anchor="middle">Gi1 ↔ Gi0/2</text>
+<text x="812" y="211" class="small" text-anchor="middle">Gi0/3 ↔ eth0</text>
+<text x="811" y="328" class="accent-text" text-anchor="middle">Local copy · session 1</text>
+<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
+<rect x="48" y="169" width="254" height="124" rx="12" class="card"/>
+<path d="M64 170H286" class="accent"/>
+<text x="66" y="203" class="device" text-anchor="start">R1-CORE</text>
+<text x="66" y="232" class="small" text-anchor="start">CSR1000v</text>
+<text x="66" y="256" class="small" text-anchor="start">Gi1 · campus link</text>
+</g>
+<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
+<rect x="473" y="169" width="254" height="124" rx="12" class="card"/>
+<path d="M489 170H711" class="accent"/>
+<text x="491" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
+<text x="491" y="232" class="small" text-anchor="start">Gi0/2 · source RX + TX</text>
+<text x="491" y="256" class="small" text-anchor="start">Gi0/3 · mirror destination</text>
+</g>
+<g class="device-card" data-cml-id="n8" data-device="PC1-CLIENT">
+<rect x="898" y="169" width="254" height="124" rx="12" class="card"/>
+<path d="M914 170H1136" class="accent"/>
+<text x="916" y="203" class="device" text-anchor="start">PC1-CLIENT</text>
+<text x="916" y="232" class="small" text-anchor="start">Alpine Linux</text>
+<text x="916" y="256" class="small" text-anchor="start">eth0 · tcpdump analyzer</text>
+</g>
+<rect x="48" y="374" width="1104" height="74" rx="12" class="note"/>
+<text x="66" y="406" class="note-title" text-anchor="start">REPORTED DELIVERED COPIES</text>
+<text x="66" y="434" class="small" text-anchor="start">Five packets, zero kernel drops. BGP unicast addressed to R1 was observed at PC1.</text>
+</svg>
