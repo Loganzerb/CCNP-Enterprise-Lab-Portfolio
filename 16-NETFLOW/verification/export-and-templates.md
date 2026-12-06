@@ -2,7 +2,7 @@
 
 R1-FNF exported flow telemetry to Alpine over UDP 2055. The lab record contains selected packet excerpts, decoded template/data summaries, and router statistics; [evidence sources](../scope.md#sources) define their capture limits.
 
-**Quick navigation:** [Exporter properties](#exporter-properties) · [Remote delivery](#remote-delivery) · [Template and data decoding](#template-and-data-decoding) · [Template refresh](#template-refresh) · [Exporter statistics](#exporter-statistics) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Exporter properties](#exporter-properties) · [Remote delivery](#remote-delivery) · [Template and data decoding](#template-and-data-decoding) · [Template refresh](#template-refresh) · [Exporter statistics](#exporter-statistics) · [Evidence scope](#evidence-scope)
 
 ## Exporter properties
 

@@ -2,7 +2,7 @@
 
 This October 17, 2026 CML exercise addresses ENCOR 5.1.a and 5.1.b through local device administration and TACACS+ authentication, EXEC authorization, command authorization, and accounting. The supplied record also includes a controlled server outage and Ubuntu reboot validation.
 
-**Quick navigation:** [Sources](#sources) · [Control and test boundaries](#control-and-test-boundaries) · [Topology and reproduction](#topology-and-reproduction) · [Public export](#public-export)
+**Quick navigation** · [Sources](#sources) · [Control and test boundaries](#control-and-test-boundaries) · [Topology and reproduction](#topology-and-reproduction) · [Public export](#public-export)
 
 ## Sources
 

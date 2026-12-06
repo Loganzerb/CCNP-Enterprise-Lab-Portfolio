@@ -2,7 +2,7 @@
 
 These Cisco Modeling Labs tests connect an event detector to its actions and result. Selected syslog/debug excerpts, commands, temporary policies, and reported results form the October 9, 2026 lab record.
 
-**Quick navigation:** [Verification guides](#verification-guides) · [Read the evidence](#read-the-evidence) · [Troubleshooting cases](../troubleshooting/README.md)
+**Quick navigation** · [Verification guides](#verification-guides) · [Read the evidence](#read-the-evidence) · [Troubleshooting cases](../troubleshooting/README.md)
 
 ## Verification guides
 

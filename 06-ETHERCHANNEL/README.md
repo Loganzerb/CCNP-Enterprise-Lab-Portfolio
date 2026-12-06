@@ -6,7 +6,7 @@ The work connects three checks: whether links bundle, whether a VLAN forwards, a
 
 **Four switches · Three bundle types · Two detailed cases · 42 evidence captures**
 
-**Quick navigation:** [Results](#results-at-a-glance) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#results-at-a-glance) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [Follow the forwarding checks](verification/README.md#follow-the-forwarding-checks)
 

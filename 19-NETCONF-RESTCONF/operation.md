@@ -2,7 +2,7 @@
 
 The client used two protocols to manage the same configuration on R1. The diagrams connect the recorded requests to their readbacks and independent CLI checks; they explain the lab sequence rather than representing new packet captures.
 
-**Quick navigation:** [NETCONF sequence](#netconf-read-edit-and-readback) · [RESTCONF sequence](#restconf-get-patch-and-get) · [Shared model](#identify-the-same-configuration-through-two-protocols)
+**Quick navigation** · [NETCONF sequence](#netconf-read-edit-and-readback) · [RESTCONF sequence](#restconf-get-patch-and-get) · [Shared model](#identify-the-same-configuration-through-two-protocols)
 
 ## NETCONF read, edit, and readback
 

@@ -2,7 +2,7 @@
 
 These diagrams explain the saved policy and reported experiments. They are design illustrations, not packet captures or newly executed tests.
 
-**Quick navigation:** [Classification](#separate-classification-from-action) · [SSH rate](#interpret-the-ssh-rate-experiment) · [OSPF dependency](#connect-routing-control-to-endpoint-reachability)
+**Quick navigation** · [Classification](#separate-classification-from-action) · [SSH rate](#interpret-the-ssh-rate-experiment) · [OSPF dependency](#connect-routing-control-to-endpoint-reachability)
 
 ## Separate classification from action
 

@@ -2,7 +2,7 @@
 
 These two setup cases connect a rejected schedule and a failed directly connected ping to their corrections. The later outage experiment is documented in the [verification guide](../verification/README.md).
 
-**Quick navigation:** [Cases](#case-index) · [Evidence boundary](#read-the-evidence-boundary)
+**Quick navigation** · [Cases](#case-index) · [Evidence boundary](#read-the-evidence-boundary)
 
 ## Case index
 

@@ -2,7 +2,7 @@
 
 The final design restores both classes to **conform transmit / exceed drop** and attaches CP-PROTECT inbound under R1's control plane. Saved configuration evidence and reported runtime observations support different parts of that conclusion.
 
-**Quick navigation:** [Saved final configuration](#saved-final-configuration) · [Reported final checks](#reported-final-checks) · [Remaining limits](#remaining-limits)
+**Quick navigation** · [Saved final configuration](#saved-final-configuration) · [Reported final checks](#reported-final-checks) · [Remaining limits](#remaining-limits)
 
 ## Saved final configuration
 

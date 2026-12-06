@@ -2,7 +2,7 @@
 
 This October 12, 2026 CML exercise covers **ENCOR v1.2 4.4 — Configure and verify IP SLA** through ICMP Echo monitoring, object tracking, a tracked primary default, and a floating backup default. It records an upstream failure while the branch's primary interface remains up/up, followed by backup forwarding and return to the primary path.
 
-**Quick navigation:** [Sources](#sources) · [Experiment boundaries](#experiment-boundaries) · [Measurement limits](#measurement-limits) · [Public export and portability](#public-export-and-portability)
+**Quick navigation** · [Sources](#sources) · [Experiment boundaries](#experiment-boundaries) · [Measurement limits](#measurement-limits) · [Public export and portability](#public-export-and-portability)
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 The October 20, 2026 lab record reports successful SSH access, an OSPF FULL adjacency, two controlled policy faults, and recovery of both management access and routed connectivity. The CML export supplies the final saved configuration; it does not contain historical packet counters or failure and recovery transcripts.
 
-**Quick navigation:** [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
 
 ## Task-to-evidence matrix
 

@@ -2,7 +2,7 @@
 
 This October 14, 2026 two-node CML exercise covers NETCONF and RESTCONF reads and description changes on R1-AUTOMATION. Protocol replies/readbacks and independent CLI checks establish the observed running configuration.
 
-**Quick navigation:** [Sources](#sources) · [Exercised scope](#exercised-scope) · [Evidence limits](#evidence-limits) · [Export and persistence](#export-and-persistence)
+**Quick navigation** · [Sources](#sources) · [Exercised scope](#exercised-scope) · [Evidence limits](#evidence-limits) · [Export and persistence](#export-and-persistence)
 
 ## Sources
 

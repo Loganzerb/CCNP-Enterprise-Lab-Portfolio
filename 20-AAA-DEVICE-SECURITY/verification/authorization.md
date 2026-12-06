@@ -2,7 +2,7 @@
 
 Selected sessions compare netadmin entering configuration mode with nocuser receiving a configure-terminal denial. Both reach privilege 15; the difference is the specific server-side command rule.
 
-**Quick navigation:** [Block 07](#block-07) · [Block 08](#block-08)
+**Quick navigation** · [Block 07](#block-07) · [Block 08](#block-08)
 
 **Policy described in the handoff:** NETADMINS permits services by default, while NOC-RESTRICTED adds `cmd = configure { deny .* }`. Both groups receive EXEC privilege 15. The public server file is a reconstructed template from those supplied policy details; a comprehensive production read-only policy was not tested.
 

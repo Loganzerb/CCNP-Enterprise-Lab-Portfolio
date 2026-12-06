@@ -2,7 +2,7 @@
 
 The successful protocol checks followed two earlier results retained in the source: one lost Linux ping probe and an unauthorized hostname GET. This page records those observations without creating a new fault scenario or assigning an unproven cause.
 
-**Quick navigation:** [Earlier results](#earlier-results) · [What the comparison establishes](#what-the-comparison-establishes)
+**Quick navigation** · [Earlier results](#earlier-results) · [What the comparison establishes](#what-the-comparison-establishes)
 
 ## Earlier results
 

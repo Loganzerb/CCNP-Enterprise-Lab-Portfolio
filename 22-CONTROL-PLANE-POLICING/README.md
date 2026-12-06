@@ -4,7 +4,7 @@ I configured separate traffic policers for SSH access to R1 and OSPF messages fr
 
 This Cisco Modeling Labs exercise covers **CCNP ENCOR 350-401 v1.2, 5.2.b — Control plane policing** at the configure-and-verify level. The aim was to connect classification, policing actions, and service outcomes rather than judge the policy by its configuration alone.
 
-**Quick navigation:** [Results](#lab-results) · [Topology](#lab-design) · [How CoPP works](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#lab-results) · [Topology](#lab-design) · [How CoPP works](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Evidence scope](scope.md)
 
 ## Lab results
 
@@ -24,7 +24,7 @@ The **original CML export establishes the saved configuration**. Historical coun
 
 ![CLIENT-A connects through R1-CoPP and R2-PEER to APP-TEST; R1 protects local SSH and peer OSPF traffic](topology.svg)
 
-[Addresses and wiring](topology.md) · [PNG copy](topology.png) · [Sanitized CML export](CML-LAB.yaml)
+[Addresses and wiring](topology.md) · [Topology PNG](topology.png) · [Sanitized CML export](CML-LAB.yaml)
 
 Two **CSR1000v / IOS XE 17.3.2** routers join two Alpine Desktop networks. OSPF process **10**, Area **0**, runs on the inter-router link; both edge LANs are advertised through passive interfaces.
 

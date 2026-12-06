@@ -2,7 +2,7 @@
 
 The client constructed HTTP/1.1 requests manually and carried them over TLS using OpenSSL. RESTCONF first read the description written through NETCONF, then changed it to `RESTCONF-EDIT-VERIFIED`; GET readback and router CLI confirm the resulting state.
 
-**Quick navigation:** [Manual HTTPS transport](#manual-https-transport) · [Read the resources](#read-the-resources) · [Patch and read back](#patch-and-read-back) · [Independent CLI](#independent-cli)
+**Quick navigation** · [Manual HTTPS transport](#manual-https-transport) · [Read the resources](#read-the-resources) · [Patch and read back](#patch-and-read-back) · [Independent CLI](#independent-cli)
 
 ## Manual HTTPS transport
 

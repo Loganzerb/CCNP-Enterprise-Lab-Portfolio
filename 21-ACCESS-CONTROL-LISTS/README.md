@@ -4,7 +4,7 @@ I configured an extended IPv4 access list to block SSH and selected UDP traffic 
 
 This Cisco Modeling Labs exercise covers **CCNP ENCOR 350-401 v1.2, 5.2.a — Access control lists (ACLs)** at the configure-and-verify level. The goal was to connect each filtering decision to the packet's fields, its path through the router, and an independent test.
 
-**Quick navigation:** [Results](#lab-results) · [Topology](#lab-design) · [Packet flow](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Troubleshooting cases](troubleshooting/README.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#lab-results) · [Topology](#lab-design) · [Packet flow](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Troubleshooting cases](troubleshooting/README.md) · [Evidence scope](scope.md)
 
 ## Lab results
 
@@ -23,7 +23,7 @@ The supplied **CML export provides the saved configuration**. Test outcomes and 
 
 ![Two client networks connect through R1-ACL to an application server; filtering is outbound on Gi3](topology.svg)
 
-[Addresses and wiring](topology.md) · [PNG copy](topology.png) · [Sanitized CML export](CML-LAB.yaml)
+[Addresses and wiring](topology.md) · [Topology PNG](topology.png) · [Sanitized CML export](CML-LAB.yaml)
 
 R1-ACL runs **CSR1000v / IOS XE 17.3.2**. Three Alpine Desktop nodes provide two traffic sources and one destination. Client traffic enters Gi1 or Gi2, is routed toward APP-SERVER, and meets `USERS-TO-SERVER` as it leaves **Gi3**.
 

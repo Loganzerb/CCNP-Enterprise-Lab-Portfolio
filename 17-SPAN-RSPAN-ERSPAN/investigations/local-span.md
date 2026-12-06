@@ -4,7 +4,7 @@
 
 This investigation used **Gi4 in a separate CML test copy**. The saved ERSPAN topology connects the collector through **Gi3**; its Gi4 is unused, shut down, and unconnected.
 
-**Quick navigation:** [Configuration](#recorded-local-session) · [Observations](#compare-state-with-received-traffic) · [Interpretation](#interpret-the-result)
+**Quick navigation** · [Configuration](#recorded-local-session) · [Observations](#compare-state-with-received-traffic) · [Interpretation](#interpret-the-result)
 
 ## Recorded local session
 

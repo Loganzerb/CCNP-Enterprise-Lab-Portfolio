@@ -4,7 +4,7 @@ These labs trace how a network discovers receivers, selects multicast paths and 
 
 **Completion status: October 8, 2026.** The Multicast work is complete; the topic table identifies the lab evidence published here.
 
-**Quick navigation:** [Topics](#explore-the-topics) · [Cases](#choose-a-case) · [PIM-SM phases](#pim-sm-phases) · [Assessment](#validation--post-assessment) · [Completion and scope](progress.md)
+**Quick navigation** · [Topics](#explore-the-topics) · [Cases](#choose-a-case) · [PIM-SM phases](#pim-sm-phases) · [Assessment](#validation--post-assessment) · [Completion and scope](progress.md)
 
 **Process diagram:** [Follow the RP discovery stages](PIM-SM/README.md#follow-the-rp-discovery-stages)
 

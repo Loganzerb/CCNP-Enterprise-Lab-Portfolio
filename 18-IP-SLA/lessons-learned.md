@@ -1,6 +1,6 @@
 # IP SLA lessons learned
 
-**Quick navigation:** [Engineering distinctions](#engineering-distinctions) · [Probe path](#keep-the-probe-on-the-intended-path) · [Result limits](#interpret-the-results-at-their-captured-scope)
+**Quick navigation** · [Engineering distinctions](#engineering-distinctions) · [Probe path](#keep-the-probe-on-the-intended-path) · [Result limits](#interpret-the-results-at-their-captured-scope)
 
 ## Engineering distinctions
 

@@ -2,7 +2,7 @@
 
 After the reported restoration of R2's target-facing link, Track 10 returned Up. The route and traceroute excerpts show R1 selecting ISP-A again. Final operation statistics retain the cumulative results from the interactive session.
 
-**Quick navigation:** [Tracking recovery](#tracking-recovery) · [Primary route and path](#primary-route-and-path) · [Final measurements](#final-measurements) · [Interpretation](#interpret-final-measurements)
+**Quick navigation** · [Tracking recovery](#tracking-recovery) · [Primary route and path](#primary-route-and-path) · [Final measurements](#final-measurements) · [Interpretation](#interpret-final-measurements)
 
 ## Tracking recovery
 

@@ -2,7 +2,7 @@
 
 The October 12, 2026 lab record documents successful endpoint traffic, local flow collection and inactive expiration, NetFlow v9 delivery to Alpine, and interpretation of template and data fields.
 
-**Quick navigation:** [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
 
 ## Verification guides
 

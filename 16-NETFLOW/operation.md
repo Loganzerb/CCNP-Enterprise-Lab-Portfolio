@@ -40,4 +40,4 @@ Compare these exported flow fields and counters with [ERSPAN's inspection of ori
 
 Identical numerical settings do not give timers the same role. An empty cache after aging is expected; repeated template traffic describes the record structure rather than a new endpoint traffic burst.
 
-[Flow configuration](configs/flow-components.md) · [Verification index](verification/README.md) · [Overview](README.md) · [Reading guide](../READING-GUIDE.md#compare-the-inspection-tools)
+[Flow configuration](configs/flow-components.md) · [Verification index](verification/README.md) · [Overview](README.md) · [Reading guide](../reading-guide.md#compare-the-inspection-tools)

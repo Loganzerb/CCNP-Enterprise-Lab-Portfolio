@@ -4,7 +4,7 @@ I configured a transit router to send copies of selected traffic to a separate L
 
 This Cisco Modeling Labs exercise aligns with **CCNP ENCOR 350-401 v1.2, objective 4.3 — Configure SPAN/RSPAN/ERSPAN**. The completed hands-on result is **ERSPAN Type II**, as identified in the lab record's packet decoding. Local SPAN and RSPAN were investigated separately; neither produced a verified working mirroring implementation.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations and reproduction](configs/README.md) · [Verification](verification/README.md) · [SPAN/RSPAN findings](investigations/README.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations and reproduction](configs/README.md) · [Verification](verification/README.md) · [SPAN/RSPAN findings](investigations/README.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 

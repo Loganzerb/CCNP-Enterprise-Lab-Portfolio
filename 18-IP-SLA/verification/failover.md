@@ -2,7 +2,7 @@
 
 The lab record describes shutting R2-ISP-A GigabitEthernet0/1 toward R4, leaving R1's primary ISP-facing link active. The supplied excerpts then show Track 10 Down, the floating backup default installed, and successful traffic to the separate application target.
 
-**Quick navigation:** [Tracking and route change](#tracking-and-route-change) · [Local interface state](#local-interface-state) · [Backup forwarding](#backup-forwarding) · [Test boundary](#test-boundary)
+**Quick navigation** · [Tracking and route change](#tracking-and-route-change) · [Local interface state](#local-interface-state) · [Backup forwarding](#backup-forwarding) · [Test boundary](#test-boundary)
 
 ## Tracking and route change
 

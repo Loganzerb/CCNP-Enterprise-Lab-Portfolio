@@ -2,7 +2,7 @@
 
 Post-reboot excerpts check Ubuntu addresses, routes, service state, TCP 49, router reachability, and subsequent centralized authentication. This reboot test applies to Ubuntu; router startup configuration is assessed separately.
 
-**Quick navigation:** [Block 17](#block-17) · [Block 18](#block-18)
+**Quick navigation** · [Block 17](#block-17) · [Block 18](#block-18)
 
 <a id="block-17"></a>
 

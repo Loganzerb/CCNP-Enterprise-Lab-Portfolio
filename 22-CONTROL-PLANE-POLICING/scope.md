@@ -2,7 +2,7 @@
 
 This October 20, 2026 CML lab used two CSR1000v IOS XE 17.3.2 routers and two Alpine Desktop endpoints. Four nodes and three links connect CLIENT-A through R1-CoPP and R2-PEER to APP-TEST.
 
-**Quick navigation:** [Sources](#sources) · [Exercised scope](#exercised-scope) · [Measurement limits](#measurement-limits) · [Saved state and publication](#saved-state-and-publication)
+**Quick navigation** · [Sources](#sources) · [Exercised scope](#exercised-scope) · [Measurement limits](#measurement-limits) · [Saved state and publication](#saved-state-and-publication)
 
 ## Sources
 

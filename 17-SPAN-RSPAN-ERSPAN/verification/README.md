@@ -2,7 +2,7 @@
 
 The October 12, 2026 lab record reports successful endpoint traffic, RX-only mirroring, decoded original payloads, and a Both-direction request/reply pair. Alpine received and inspected the GRE traffic directly; an ERSPAN destination session was not built.
 
-**Quick navigation:** [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
 
 ## Verification guides
 

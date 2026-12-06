@@ -2,7 +2,7 @@
 
 Both exercises began with a registered detector that did not respond as expected. The repairs follow the actual message or debug result instead of treating registration as proof that an event will match.
 
-**Quick navigation:** [Case index](#case-index) · [Diagnostic approach](#diagnostic-approach) · [Verification](../verification/README.md)
+**Quick navigation** · [Case index](#case-index) · [Diagnostic approach](#diagnostic-approach) · [Verification](../verification/README.md)
 
 ## Case index
 

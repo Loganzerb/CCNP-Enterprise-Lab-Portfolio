@@ -2,7 +2,7 @@
 
 Three controlled experiments separated first-match order, interface direction, and transport/return-path matching. The source is a narrative lab record, so symptoms, repairs, and validations below remain reported results rather than reconstructed CLI captures.
 
-**Quick navigation:** [Case index](#case-index) · [Read the mechanisms](#read-the-mechanisms)
+**Quick navigation** · [Case index](#case-index) · [Read the mechanisms](#read-the-mechanisms)
 
 ## Case index
 

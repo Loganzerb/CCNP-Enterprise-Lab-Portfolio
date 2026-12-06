@@ -2,7 +2,7 @@
 
 The final runtime check reported Gi1 as a Both-direction source. The collector observations then identified an original Echo Request and its reply inside separate GRE packets.
 
-**Quick navigation:** [Runtime direction](#runtime-direction) · [Reported request and reply](#reported-request-and-reply) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Runtime direction](#runtime-direction) · [Reported request and reply](#reported-request-and-reply) · [Evidence scope](#evidence-scope)
 
 ## Runtime direction
 

@@ -14,7 +14,7 @@ The HSRP, VRRP, and GLBP exercises connect gateway selection to upstream routing
 | VRRP | 5/5 replies after each converged failure test; a delay placed OSPF FULL before gateway reclamation | [Tracking and recovery ordering](verification/vrrp.md#recovery-ordering) |
 | GLBP | R2 became AVG while R3 took AVF1; the associated host runs retained 7, 4, and 0 losses | [Independent gateway and forwarder takeover](verification/glbp.md#7-avg-failure-and-independent-avf-takeover) |
 
-**Quick navigation:** [HSRP cases](#troubleshooting-results) · [VRRP recovery](verification/vrrp.md) · [GLBP roles and failover](verification/glbp.md) · [Addressing and stages](topology.md) · [Capture indexes](verification/README.md)
+**Quick navigation** · [HSRP cases](#troubleshooting-results) · [VRRP recovery](verification/vrrp.md) · [GLBP roles and failover](verification/glbp.md) · [Addressing and stages](topology.md) · [Capture indexes](verification/README.md)
 
 **Process diagram:** [How tracking moves gateway service](troubleshooting/scenario-1-hsrp-upstream-black-hole.md#how-tracking-moves-gateway-service)
 

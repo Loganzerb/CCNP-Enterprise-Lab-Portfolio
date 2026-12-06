@@ -2,7 +2,7 @@
 
 The supplied export retains the final USERS-TO-SERVER policy and its outbound Gi3 attachment. The engineer separately reported final traffic checks, cleanup, saving the configuration, and startup inspection.
 
-**Quick navigation:** [Saved configuration](#saved-configuration) · [Reported final checks](#reported-final-checks) · [Evidence boundary](#evidence-boundary)
+**Quick navigation** · [Saved configuration](#saved-configuration) · [Reported final checks](#reported-final-checks) · [Evidence boundary](#evidence-boundary)
 
 ## Saved configuration
 

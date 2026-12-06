@@ -2,7 +2,7 @@
 
 The lab record reports successful connectivity before applying the server-facing policy. CLIENT-A uses `10.10.10.25/24`, CLIENT-B uses `10.20.20.25/24`, and APP-SERVER uses `172.16.40.10/24`, each through R1-ACL's corresponding .1 gateway.
 
-**Quick navigation:** [Reported baseline](#reported-baseline) · [Interpretation](#what-the-baseline-establishes)
+**Quick navigation** · [Reported baseline](#reported-baseline) · [Interpretation](#what-the-baseline-establishes)
 
 ## Reported baseline
 

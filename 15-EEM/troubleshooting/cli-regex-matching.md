@@ -2,7 +2,7 @@
 
 The registered asynchronous detector reportedly missed `show clock`. The selected debug excerpt showed the command string and zero matches. Removing the end-of-line anchor repaired the observed behavior, while the underlying reason for the original failure remained unproven.
 
-**Quick navigation:** [Investigate the symptom](#investigate-the-symptom) · [Repair and result](#repair-and-result) · [Synchronous follow-up](#synchronous-follow-up) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Investigate the symptom](#investigate-the-symptom) · [Repair and result](#repair-and-result) · [Synchronous follow-up](#synchronous-follow-up) · [Evidence scope](#evidence-scope)
 
 ## Investigate the symptom
 

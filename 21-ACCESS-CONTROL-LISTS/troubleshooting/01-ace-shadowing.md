@@ -2,7 +2,7 @@
 
 The lab reports that CLIENT-A could connect to APP-SERVER on TCP/22 after a broader permit was inserted ahead of its deny entry. CLIENT-B remained denied. Removing the earlier permit restored the intended result.
 
-**Quick navigation:** [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
 
 ## Symptom
 

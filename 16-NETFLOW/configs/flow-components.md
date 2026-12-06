@@ -2,7 +2,7 @@
 
 These selected configuration blocks come from the saved R1-FNF configuration. Read them alongside the [operational evidence](../verification/README.md), which establishes what the lab actually observed.
 
-**Quick navigation:** [Record](#record--identify-and-measure-a-flow) · [Monitor](#monitor--apply-the-record-to-incoming-traffic) · [Exporter](#exporter--deliver-the-measurements)
+**Quick navigation** · [Record](#record--identify-and-measure-a-flow) · [Monitor](#monitor--apply-the-record-to-incoming-traffic) · [Exporter](#exporter--deliver-the-measurements)
 
 ## Record — identify and measure a flow
 

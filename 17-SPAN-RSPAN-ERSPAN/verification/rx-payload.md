@@ -2,7 +2,7 @@
 
 The RX-only stage monitored traffic entering R1 GigabitEthernet1 from R2. Alpine inspected the separate GRE copies sent from `10.30.30.1` to `10.30.30.2`.
 
-**Quick navigation:** [RX capture](#rx-capture) · [Original payload](#original-payload) · [Interpretation boundary](#interpretation-boundary)
+**Quick navigation** · [RX capture](#rx-capture) · [Original payload](#original-payload) · [Interpretation boundary](#interpretation-boundary)
 
 ## RX capture
 

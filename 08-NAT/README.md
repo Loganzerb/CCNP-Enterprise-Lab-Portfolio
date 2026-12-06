@@ -6,7 +6,7 @@ Guided exercises compare static NAT, dynamic NAT, and shared-address PAT. Two in
 
 **Two clients · Four translation modes · Two integrated incidents · 14 evidence captures**
 
-**Quick navigation:** [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [Follow the NAT service dependencies](troubleshooting/incident-01-external-connectivity-outage.md#follow-the-service-dependencies)
 

@@ -2,7 +2,7 @@
 
 The October 14, 2026 CML record connects structured configuration reads, two description edits, protocol readback, and independent router CLI checks. GigabitEthernet1 progressed from `NETCONF-RESTCONF-LAB` to `NETCONF-EDIT-VERIFIED`, then `RESTCONF-EDIT-VERIFIED`, while retaining `192.0.2.10/24` and up/up state.
 
-**Quick navigation:** [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence) · [Setup observations](setup-observations.md)
+**Quick navigation** · [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence) · [Setup observations](setup-observations.md)
 
 ## Task-to-evidence matrix
 

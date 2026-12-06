@@ -2,7 +2,7 @@
 
 The temporary applet registered successfully but reportedly did not respond when GigabitEthernet1 was shut down. Comparing its detector with the emitted syslog exposed a message-identifier mismatch.
 
-**Quick navigation:** [Investigate the symptom](#investigate-the-symptom) · [Repair and result](#repair-and-result) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Investigate the symptom](#investigate-the-symptom) · [Repair and result](#repair-and-result) · [Evidence scope](#evidence-scope)
 
 ## Investigate the symptom
 

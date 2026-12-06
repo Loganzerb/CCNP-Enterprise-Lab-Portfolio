@@ -6,7 +6,7 @@ In this five-router lab, I investigated both problems: an IP MTU mismatch that s
 
 **Five routers · Two OSPF areas · Three troubleshooting cases**
 
-**Quick navigation:** [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [Follow the MTU diagnosis](troubleshooting/scenario-1-ospf-mtu-exstart-exchange.md#follow-the-mtu-diagnosis)
 

@@ -2,7 +2,7 @@
 
 The supplied package retains source-check, shared-library, parser, and systemd observations from the original setup. These are selected historical excerpts, not a fresh installation or reproduction run.
 
-**Quick navigation:** [Block 15](#block-15) · [Block 16](#block-16)
+**Quick navigation** · [Block 15](#block-15) · [Block 16](#block-16)
 
 <a id="block-15"></a>
 

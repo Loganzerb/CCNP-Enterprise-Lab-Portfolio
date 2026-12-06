@@ -2,7 +2,7 @@
 
 The saved configuration attaches USERS-TO-SERVER outbound on R1-ACL GigabitEthernet3 toward APP-SERVER. The lab record describes the traffic outcomes and supplies final match totals separately from that configuration.
 
-**Quick navigation:** [Filtering results](#reported-filtering-results) · [Counter snapshot](#reported-counter-snapshot) · [Interpretation](#interpret-the-totals)
+**Quick navigation** · [Filtering results](#reported-filtering-results) · [Counter snapshot](#reported-counter-snapshot) · [Interpretation](#interpret-the-totals)
 
 ## Reported filtering results
 

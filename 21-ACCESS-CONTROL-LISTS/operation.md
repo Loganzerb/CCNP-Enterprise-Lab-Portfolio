@@ -2,7 +2,7 @@
 
 These diagrams explain the saved configuration and reported experiments. They are design illustrations, not packet captures or additional test results.
 
-**Quick navigation:** [Forward path](#follow-client-traffic-to-the-server) · [Rule decisions](#read-the-acl-in-order) · [Return path](#separate-forward-and-return-port-fields) · [Evidence](verification/README.md)
+**Quick navigation** · [Forward path](#follow-client-traffic-to-the-server) · [Rule decisions](#read-the-acl-in-order) · [Return path](#separate-forward-and-return-port-fields) · [Evidence](verification/README.md)
 
 ## Follow client traffic to the server
 

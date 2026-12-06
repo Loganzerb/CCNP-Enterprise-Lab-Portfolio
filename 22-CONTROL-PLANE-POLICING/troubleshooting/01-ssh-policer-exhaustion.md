@@ -2,7 +2,7 @@
 
 An intentionally restrictive CP-SSH policer produced exceeded packets and a later failed SSH attempt. Restoring the original rate recovered authenticated administrative access without additional exceeded packets in the reported recovery comparison.
 
-**Quick navigation:** [Starting state](#starting-state) · [Failure symptoms](#failure-symptoms) · [Investigation and mechanism](#investigation-and-mechanism) · [Correction](#correction) · [Post-fix validation](#post-fix-validation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Starting state](#starting-state) · [Failure symptoms](#failure-symptoms) · [Investigation and mechanism](#investigation-and-mechanism) · [Correction](#correction) · [Post-fix validation](#post-fix-validation) · [Evidence limit](#evidence-limit)
 
 ## Starting state
 

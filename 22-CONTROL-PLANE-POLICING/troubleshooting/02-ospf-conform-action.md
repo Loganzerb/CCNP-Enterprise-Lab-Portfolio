@@ -2,7 +2,7 @@
 
 A one-word policing-action change interrupted OSPF even though its CIR remained at 1 Mbps. Restoring transmission of conforming traffic recovered the adjacency, the learned route, and the endpoint path.
 
-**Quick navigation:** [Starting state](#starting-state) · [Failure symptoms](#failure-symptoms) · [Investigation and mechanism](#investigation-and-mechanism) · [Correction](#correction) · [Post-fix validation](#post-fix-validation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Starting state](#starting-state) · [Failure symptoms](#failure-symptoms) · [Investigation and mechanism](#investigation-and-mechanism) · [Correction](#correction) · [Post-fix validation](#post-fix-validation) · [Evidence limit](#evidence-limit)
 
 ## Starting state
 

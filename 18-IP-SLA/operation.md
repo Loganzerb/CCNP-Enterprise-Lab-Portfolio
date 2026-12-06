@@ -2,7 +2,7 @@
 
 R1 uses an ICMP Echo probe to monitor a target beyond ISP-A. Track 10 consumes that reachability result and controls the primary default. A floating default through ISP-B provides the alternate path for a separate application test address.
 
-**Quick navigation:** [Route decision](#turn-probe-reachability-into-a-route-decision) · [Separate target paths](#keep-the-probe-and-application-test-distinct) · [Failure and recovery](#interpret-the-controlled-failure-and-recovery)
+**Quick navigation** · [Route decision](#turn-probe-reachability-into-a-route-decision) · [Separate target paths](#keep-the-probe-and-application-test-distinct) · [Failure and recovery](#interpret-the-controlled-failure-and-recovery)
 
 ## Turn probe reachability into a route decision
 

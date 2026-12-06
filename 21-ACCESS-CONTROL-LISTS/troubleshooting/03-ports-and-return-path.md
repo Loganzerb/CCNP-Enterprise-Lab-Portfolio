@@ -2,7 +2,7 @@
 
 The lab reports UDP/5300 denied while TCP payloads to the same port reached APP-SERVER. Separate experiments blocked a previously permitted TCP connection and a return-path handshake through incorrect port matching. Correcting the matches restored the reported behavior; the temporary return ACL was removed.
 
-**Quick navigation:** [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
 
 ## Symptom
 
