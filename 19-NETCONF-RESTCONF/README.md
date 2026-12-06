@@ -4,7 +4,7 @@ I enabled NETCONF and RESTCONF on a router, retrieved its configuration, and use
 
 This Cisco Modeling Labs exercise aligns with **CCNP ENCOR 350-401 v1.2, objective 4.6 — Configure and verify NETCONF and RESTCONF**. The objective was to connect management-service configuration, model-based requests, and verification of the resulting running configuration.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [NETCONF evidence](verification/netconf.md) · [RESTCONF evidence](verification/restconf.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [NETCONF evidence](verification/netconf.md) · [RESTCONF evidence](verification/restconf.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 
@@ -24,7 +24,7 @@ The [verification matrix](verification/README.md) links each task to the origina
 
 ![Direct management link between the automation client and CSR1000v router](topology.svg)
 
-[PNG copy](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
+[Topology PNG](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
 
 R1-AUTOMATION runs CSR1000v / IOS XE 17.3.2. Its Gi1 address, `192.0.2.10/24`, connects directly to LINUX-AUTOMATION eth0 at `192.0.2.20/24`. The saved client image is CML's `desktop-3-13-2-xfce`; the lab terminal identifies Alpine tooling.
 
@@ -55,4 +55,4 @@ The public export removes saved credentials, certificate material, and device-sp
 
 **Still unverified:** a separate router-to-Linux ping summary, executed save/reboot persistence, and a fresh import/boot/run of the sanitized CML file. The NETCONF readback request and PATCH body assignment have prescribed portions that remain explicitly labeled alongside their captured replies. [Evidence scope](scope.md)
 
-[Lessons learned](lessons-learned.md) · [Back to portfolio](../README.md) · [Portfolio reading guide](../READING-GUIDE.md)
+[Lessons learned](lessons-learned.md) · [Back to portfolio](../README.md) · [Portfolio reading guide](../reading-guide.md)

@@ -2,7 +2,7 @@
 
 ERSPAN-CAPTURE uses Alpine Linux on the link to R1 GigabitEthernet3. The collector's `10.30.30.2/30` address was added interactively during the lab and is absent from the saved CML startup configuration.
 
-**Quick navigation:** [Address after restart or import](#address-after-restart-or-import) · [Recorded address command](#block-01) · [Inspect mirrored traffic](#inspect-mirrored-traffic)
+**Quick navigation** · [Address after restart or import](#address-after-restart-or-import) · [Recorded address command](#block-01) · [Inspect mirrored traffic](#inspect-mirrored-traffic)
 
 ## Address after restart or import
 

@@ -2,7 +2,7 @@
 
 The CLI exercise first repaired a detector that did not match `show clock`, then compared asynchronous execution with synchronous interception that permitted the original command.
 
-**Quick navigation:** [Recorded results](#recorded-results) · [Asynchronous detector](#asynchronous-detector) · [Synchronous interception](#synchronous-interception) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Recorded results](#recorded-results) · [Asynchronous detector](#asynchronous-detector) · [Synchronous interception](#synchronous-interception) · [Evidence scope](#evidence-scope)
 
 ## Recorded results
 

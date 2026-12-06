@@ -2,7 +2,7 @@
 
 The lab tested SSH access to R1-CoPP at **10.10.10.1** while changing the CP-SSH policer. The saved final configuration classifies TCP destination port 22 to that address and applies an **80,000-bps** policer with conform transmit and exceed drop.
 
-**Quick navigation:** [Initial test](#reported-initial-test) · [Restricted-rate test](#reported-restricted-rate-test) · [Recovery comparison](#reported-recovery-comparison) · [Interpretation](#interpretation)
+**Quick navigation** · [Initial test](#reported-initial-test) · [Restricted-rate test](#reported-restricted-rate-test) · [Recovery comparison](#reported-recovery-comparison) · [Interpretation](#interpretation)
 
 ## Reported initial test
 

@@ -4,7 +4,7 @@ I configured centralized router administration using Cisco IOS XE and an Ubuntu 
 
 The lab also tested local recovery access during a TACACS+ outage, restoration of centralized authentication, and Ubuntu service persistence after reboot. This Cisco Modeling Labs exercise covers **CCNP ENCOR 350-401 v1.2, 5.1 — Configure and verify device access control**, with **5.1.a — Lines and local user authentication** and **5.1.b — Authentication and authorization using AAA** at the scope exercised.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [AAA diagrams](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Outage and recovery](verification/failure-recovery.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [AAA diagrams](operation.md) · [Configurations](configs/README.md) · [Verification matrix](verification/README.md) · [Outage and recovery](verification/failure-recovery.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 
@@ -24,7 +24,7 @@ The [verification guide](verification/README.md) retains the supplied selected e
 
 ![CML NAT connector, Ubuntu TACACS+ server, and CSR1000v management link](topology.svg)
 
-[PNG copy](topology.png) · [Original CML screenshot](verification/cml-workbench-capture.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
+[Topology PNG](topology.png) · [Original CML screenshot](verification/cml-workbench-capture.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
 
 R1-SEC uses CSR1000v / IOS XE **17.3.2** and Gi1 **192.0.2.10/24**. AAA-SERVER runs Ubuntu **20.04.2 LTS** with Shrubbery `tac_plus` **F4.0.4.32**, listening at **192.0.2.20:49**. The separate NAT connection supplied Ubuntu package access.
 

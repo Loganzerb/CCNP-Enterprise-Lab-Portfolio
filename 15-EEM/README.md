@@ -4,7 +4,7 @@ I built automation on a Cisco Modeling Labs router to capture interface diagnost
 
 The objective was to turn a device event into useful diagnostic evidence and verify each step: the trigger matched, the applet ran, and its actions produced the intended result. This is a CML exercise aligned with **CCNP ENCOR 350-401 v1.2, objective 6.6 — construct an EEM applet to automate configuration, troubleshooting, or data collection**.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 
@@ -22,7 +22,7 @@ The final saved applets are **GI1-DOWN-ALERT** and **MANUAL-DIAG**; watchdog, fa
 
 ![Two-router EEM lab with automation running locally on EEM-R1](topology.svg)
 
-[PNG copy](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
+[Topology PNG](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
 
 EEM-R1 uses a CSR1000v running IOS XE 17.3.2. Its Gi1 interface, `10.66.12.1/30`, connects directly to R2-PEER's Gi0/0, `10.66.12.2/30`. The peer provides the test link; EEM executes locally on R1.
 

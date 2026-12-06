@@ -2,7 +2,7 @@
 
 The record compares an online rescue rejection, a verified server outage, successful local access during that outage, and restored centralized authentication. The exact VTY slot was not captured, so the named-list path remains bounded.
 
-**Quick navigation:** [Block 11](#block-11) · [Block 12](#block-12) · [Block 13](#block-13) · [Block 14](#block-14)
+**Quick navigation** · [Block 11](#block-11) · [Block 12](#block-12) · [Block 13](#block-13) · [Block 14](#block-14)
 
 The test VTY 0–4 method lists were:
 

@@ -2,7 +2,7 @@
 
 **Outcome:** the initial schedule was rejected because threshold 5000 ms exceeded timeout 2000 ms. The final configuration used threshold 1000 ms and timeout 2000 ms; the lab record reports that scheduling was then accepted.
 
-**Quick navigation:** [Rejection](#recorded-schedule-rejection) · [Correction](#reported-correction) · [Evidence boundary](#evidence-boundary)
+**Quick navigation** · [Rejection](#recorded-schedule-rejection) · [Correction](#reported-correction) · [Evidence boundary](#evidence-boundary)
 
 ## Recorded schedule rejection
 

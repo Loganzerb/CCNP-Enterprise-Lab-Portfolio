@@ -33,6 +33,6 @@ YAML parsing, saved topology relationships, and router configuration consistency
 
 ## Technical cross-checks
 
-Source titles: *Implementing Cisco Enterprise Network Core Technologies v1.2 (350-401) Exam Topics*; *Network Services Configuration Guide, Cisco IOS XE 17.x — Flexible Netflow Overview*; *Cisco IOS Flexible NetFlow Command Reference — cache through match flow*; *Configuring Data Export for Flexible NetFlow with Flow Exporters*; and *RFC 3954 — Cisco Systems NetFlow Services Export Version 9*. These support the objective mapping, component/timer semantics, and template/data format.
+Source titles: *Implementing Cisco Enterprise Network Core Technologies v1.2 (350-401) Exam Topics*; *Network Services Configuration Guide, Cisco IOS XE 17.x — Flexible NetFlow Overview*; *Cisco IOS Flexible NetFlow Command Reference — cache through match flow*; *Configuring Data Export for Flexible NetFlow with Flow Exporters*; and *RFC 3954 — Cisco Systems NetFlow Services Export Version 9*. These support the objective mapping, component/timer semantics, and template/data format.
 
 [Verification guide](verification/README.md) · [Configurations](configs/README.md) · [Collector setup](configs/collector.md) · [Overview](README.md)

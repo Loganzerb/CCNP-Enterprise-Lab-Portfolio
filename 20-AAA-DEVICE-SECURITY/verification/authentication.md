@@ -2,7 +2,7 @@
 
 The record separates local SSH recovery, local EXEC authorization, a direct TACACS+ test, and a real netadmin SSH session. Successful login and the resulting privilege are checked separately.
 
-**Quick navigation:** [Block 03](#block-03) · [Block 04](#block-04) · [Block 05](#block-05) · [Block 06](#block-06)
+**Quick navigation** · [Block 03](#block-03) · [Block 04](#block-04) · [Block 05](#block-05) · [Block 06](#block-06)
 
 <a id="block-03"></a>
 

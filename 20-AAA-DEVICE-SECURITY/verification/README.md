@@ -2,7 +2,7 @@
 
 The October 17, 2026 CML record connects authentication, EXEC privilege, command authorization, server-side accounting, server-outage access, and Ubuntu persistence. The pages preserve the recovered package's selected excerpts and original Block IDs, with stable short anchors.
 
-**Quick navigation:** [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
 
 ## Task-to-evidence matrix
 

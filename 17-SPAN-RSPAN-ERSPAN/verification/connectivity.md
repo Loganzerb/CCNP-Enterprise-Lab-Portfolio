@@ -2,7 +2,7 @@
 
 The recorded reachability tests checked the endpoint path through R1 and the separate collector link. Their results establish connectivity before interpreting mirrored traffic.
 
-**Quick navigation:** [Recorded tests](#recorded-tests) · [What the tests establish](#what-the-tests-establish) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Recorded tests](#recorded-tests) · [What the tests establish](#what-the-tests-establish) · [Evidence scope](#evidence-scope)
 
 ## Recorded tests
 

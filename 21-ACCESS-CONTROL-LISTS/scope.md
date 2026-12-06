@@ -2,7 +2,7 @@
 
 This October 18, 2026 CML lab used one CSR1000v IOS XE 17.3.2 router and three Alpine Desktop endpoints. Four nodes and three links connect the two client networks to a separate application-server subnet.
 
-**Quick navigation:** [Sources](#sources) · [Exercised scope](#exercised-scope) · [Measurement limits](#measurement-limits) · [Saved state and reproduction](#saved-state-and-reproduction)
+**Quick navigation** · [Sources](#sources) · [Exercised scope](#exercised-scope) · [Measurement limits](#measurement-limits) · [Saved state and reproduction](#saved-state-and-reproduction)
 
 ## Sources
 

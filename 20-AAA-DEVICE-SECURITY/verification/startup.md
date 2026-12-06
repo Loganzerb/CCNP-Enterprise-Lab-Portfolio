@@ -2,7 +2,7 @@
 
 The startup-configuration excerpts retain the saved method lists and VTY assignments. Platform output identifies IOS XE 17.3.2. These checks do not establish a router reboot test.
 
-**Quick navigation:** [Block 19](#block-19) · [Block 20](#block-20)
+**Quick navigation** · [Block 19](#block-19) · [Block 20](#block-20)
 
 <a id="block-19"></a>
 

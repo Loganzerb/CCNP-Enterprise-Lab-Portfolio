@@ -6,7 +6,7 @@ The work demonstrates how I separate a connection problem from a route-selection
 
 **Six routers · Four autonomous systems · Three troubleshooting cases**
 
-**Quick navigation:** [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [From advertisement to a usable path](troubleshooting/scenario-2-ibgp-next-hop-reachability.md#from-advertisement-to-a-usable-path)
 

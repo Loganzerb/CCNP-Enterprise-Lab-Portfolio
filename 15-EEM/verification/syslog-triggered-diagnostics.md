@@ -2,7 +2,7 @@
 
 The final GI1-DOWN-ALERT applet detects GigabitEthernet1 line-protocol failure, runs an interface check, and logs its result. A separate temporary LINK-FAULT-TEST exercise shows why a registered detector still needs a pattern that matches the device's actual message.
 
-**Quick navigation:** [Final saved policy](#final-saved-policy) · [Temporary pattern test](#temporary-pattern-test) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Final saved policy](#final-saved-policy) · [Temporary pattern test](#temporary-pattern-test) · [Evidence scope](#evidence-scope)
 
 ## Final saved policy
 

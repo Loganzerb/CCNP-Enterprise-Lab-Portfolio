@@ -4,7 +4,7 @@ I configured a router to measure traffic crossing a test network, export the mea
 
 The engineering objective was to follow the evidence through three stages: successful forwarding, accurate local measurement, and remote export. This completed Cisco Modeling Labs exercise aligns with **CCNP ENCOR 350-401 v1.2, objective 4.2 — Configure and verify Flexible NetFlow**.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Collector setup](configs/collector.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Collector setup](configs/collector.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 
@@ -23,7 +23,7 @@ The [verification guide](verification/README.md) preserves recorded commands, se
 
 ![Flexible NetFlow test network with a separate collector link](topology.svg)
 
-[PNG copy](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
+[Topology PNG](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
 
 R2-SOURCE generates ICMP traffic toward R3-DEST through R1-FNF. R1 monitors packets entering **Gi1**, then sends separate NetFlow export datagrams through **Gi3** to the Alpine collector. The collector receives traffic measurements; it is outside the endpoint forwarding path.
 

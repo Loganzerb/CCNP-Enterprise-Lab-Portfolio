@@ -2,7 +2,7 @@
 
 Operation 10 probes `10.40.40.40` from R1's Loopback0 address, `10.100.1.1`. The baseline excerpts show a successful operation, an Up tracking object, and the preferred default route through ISP-A.
 
-**Quick navigation:** [Probe result](#probe-result) · [Tracking state](#tracking-state) · [Primary default](#primary-default) · [Interpretation](#what-the-baseline-establishes)
+**Quick navigation** · [Probe result](#probe-result) · [Tracking state](#tracking-state) · [Primary default](#primary-default) · [Interpretation](#what-the-baseline-establishes)
 
 ## Probe result
 

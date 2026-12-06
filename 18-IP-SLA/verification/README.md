@@ -2,7 +2,7 @@
 
 The October 12, 2026 CML excerpts connect a successful ICMP Echo probe, object tracking, route selection, and an application test through the backup provider. During the upstream outage, R1's primary interface remained up/up. Recovery restored the primary default and the recorded traceroute path.
 
-**Quick navigation:** [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Verification guides](#verification-guides) · [Evidence block index](#evidence-block-index) · [Read the evidence](#read-the-evidence)
 
 ## Verification guides
 

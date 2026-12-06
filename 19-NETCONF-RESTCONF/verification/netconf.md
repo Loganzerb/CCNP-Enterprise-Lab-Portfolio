@@ -2,7 +2,7 @@
 
 The client used SSH's NETCONF subsystem to read the Cisco native model and change one interface description. RPC message IDs connect the requests to replies; protocol readback and router CLI then verify the resulting running state.
 
-**Quick navigation:** [Session and hostname](#session-and-hostname) · [Read and edit Gi1](#read-and-edit-gi1) · [Readback and CLI](#readback-and-cli)
+**Quick navigation** · [Session and hostname](#session-and-hostname) · [Read and edit Gi1](#read-and-edit-gi1) · [Readback and CLI](#readback-and-cli)
 
 ## Session and hostname
 

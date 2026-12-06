@@ -2,7 +2,7 @@
 
 The lab reports that both clients could connect to APP-SERVER on TCP/22 after the existing ACL was moved to the inbound direction on Gi3. Restoring the outbound attachment denied both clients again.
 
-**Quick navigation:** [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Symptom](#symptom) · [Mechanism](#mechanism) · [Reported repair](#reported-repair) · [Validation](#validation) · [Evidence limit](#evidence-limit)
 
 ## Symptom
 

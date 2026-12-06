@@ -2,7 +2,7 @@
 
 **Reported outcome:** a directly connected ping failed during setup. CDP was used to identify the actual R4 interface connections, and R4's interface addressing was corrected to match them.
 
-**Quick navigation:** [Diagnosis](#reported-diagnosis) · [Correct mapping](#correct-interface-mapping) · [Evidence boundary](#evidence-boundary)
+**Quick navigation** · [Diagnosis](#reported-diagnosis) · [Correct mapping](#correct-interface-mapping) · [Evidence boundary](#evidence-boundary)
 
 ## Reported diagnosis
 

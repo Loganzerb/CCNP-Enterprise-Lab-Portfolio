@@ -2,7 +2,7 @@
 
 TIMER-HEARTBEAT tested recurring EEM execution without a manual trigger. It was a temporary exercise applet and was removed afterward.
 
-**Quick navigation:** [Recorded result](#recorded-result) · [Temporary policy](#temporary-policy) · [Trigger times](#trigger-times) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Recorded result](#recorded-result) · [Temporary policy](#temporary-policy) · [Trigger times](#trigger-times) · [Evidence scope](#evidence-scope)
 
 ## Recorded result
 

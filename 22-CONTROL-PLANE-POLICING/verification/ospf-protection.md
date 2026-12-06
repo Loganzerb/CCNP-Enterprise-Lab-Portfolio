@@ -2,7 +2,7 @@
 
 OSPF process **10**, Area **0**, connects R1-CoPP and R2-PEER across **10.1.12.0/30**. The final R1 policy classifies OSPF sourced from R2 at **10.1.12.2** and applies a **1,000,000-bps** policer with conform transmit and exceed drop.
 
-**Quick navigation:** [Reported state changes](#reported-state-changes) · [Routing and service validation](#routing-and-service-validation) · [Counter interpretation](#counter-interpretation) · [Evidence limit](#evidence-limit)
+**Quick navigation** · [Reported state changes](#reported-state-changes) · [Routing and service validation](#routing-and-service-validation) · [Counter interpretation](#counter-interpretation) · [Evidence limit](#evidence-limit)
 
 ## Reported state changes
 

@@ -2,7 +2,7 @@
 
 The selected excerpts establish R1 interface state, Ubuntu addressing, internal reachability, and NAT access used for server setup. Exported Ubuntu interface labels differ from the guest names: the export uses ens3/ens4, while the guest observed NAT on ens2 and the internal network on ens3. Preserve the exported graph and verify guest mapping separately.
 
-**Quick navigation:** [Block 01](#block-01) · [Block 02](#block-02)
+**Quick navigation** · [Block 01](#block-01) · [Block 02](#block-02)
 
 <a id="block-01"></a>
 

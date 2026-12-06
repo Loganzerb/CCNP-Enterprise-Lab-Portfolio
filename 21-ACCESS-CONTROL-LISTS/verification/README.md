@@ -2,7 +2,7 @@
 
 The October 18, 2026 lab record reports a working baseline, selective filtering, three controlled policy experiments, and final regression checks. The supplied CML export provides actual saved configuration evidence; it does not contain runtime test output or ACL match counters.
 
-**Quick navigation:** [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
+**Quick navigation** · [Task-to-evidence matrix](#task-to-evidence-matrix) · [Read the evidence](#read-the-evidence)
 
 ## Task-to-evidence matrix
 

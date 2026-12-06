@@ -2,7 +2,7 @@
 
 The client transcript and four selected Ubuntu accounting lines connect session activity to records received by the TACACS+ server. The accounting records are supplied excerpts, not newly generated logs.
 
-**Quick navigation:** [Block 09](#block-09) · [Block 10](#block-10)
+**Quick navigation** · [Block 09](#block-09) · [Block 10](#block-10)
 
 R1-SEC configured:
 

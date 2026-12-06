@@ -2,7 +2,7 @@
 
 These diagrams explain the configured policy and connect it to the supplied verification. They are design illustrations, not packet captures or newly executed tests.
 
-**Quick navigation:** [VTY policy](#follow-the-configured-vty-policy) · [Role decisions](#separate-privilege-from-command-permission) · [Recovery](#interpret-the-outage-and-recovery) · [Accounting and persistence](#connect-accounting-and-persistence-to-evidence)
+**Quick navigation** · [VTY policy](#follow-the-configured-vty-policy) · [Role decisions](#separate-privilege-from-command-permission) · [Recovery](#interpret-the-outage-and-recovery) · [Accounting and persistence](#connect-accounting-and-persistence-to-evidence)
 
 ## Follow the configured VTY policy
 

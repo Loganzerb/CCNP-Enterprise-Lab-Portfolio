@@ -2,7 +2,7 @@
 
 R2-SOURCE generated ICMP traffic from its Loopback0 to R3-DEST's Loopback0 through R1-FNF. The selected results connect successful forwarding to the ingress monitor's local counters and later inactive expiration.
 
-**Quick navigation:** [Traffic result](#traffic-result) · [Flow identity and counters](#flow-identity-and-counters) · [Cache timers and expiration](#cache-timers-and-expiration) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Traffic result](#traffic-result) · [Flow identity and counters](#flow-identity-and-counters) · [Cache timers and expiration](#cache-timers-and-expiration) · [Evidence scope](#evidence-scope)
 
 ## Traffic result
 

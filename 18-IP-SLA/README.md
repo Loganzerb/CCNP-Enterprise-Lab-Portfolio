@@ -4,7 +4,7 @@ I configured a branch router to test reachability beyond its directly connected 
 
 This Cisco Modeling Labs exercise aligns with **CCNP ENCOR 350-401 v1.2, objective 4.4 — Configure and verify IP SLA**. The engineering objective was to distinguish local link status from remote reachability and verify the route change with traffic evidence.
 
-**Quick navigation:** [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Lessons learned](lessons-learned.md) · [Evidence scope](scope.md)
+**Quick navigation** · [Results](#recorded-results) · [Topology](#lab-design) · [Process diagrams](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md) · [Troubleshooting](troubleshooting/README.md) · [Lessons learned](lessons-learned.md) · [Evidence scope](scope.md)
 
 ## Recorded results
 
@@ -22,7 +22,7 @@ These are supplied, transcribed excerpts from the original October 12, 2026 lab.
 
 ![Four-router dual-provider IP SLA lab, with distinct probe and application targets](topology.svg)
 
-[PNG copy](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
+[Topology PNG](topology.png) · [Addresses and wiring](topology.md) · [Sanitized CML export](CML-LAB.yaml)
 
 R1-BRANCH uses CSR1000v / IOS XE 17.3.2. R2-ISP-A, R3-ISP-B, and R4-TARGET use IOSv 15.9(3)M3. R1's source loopback is `10.100.1.1`; R4 hosts the probe target `10.40.40.40` and the separate application test address `10.40.40.41`.
 
@@ -52,4 +52,4 @@ The supplied sanitized reconstruction preserves four nodes, four links, the prob
 
 TCP Connect, UDP Jitter, an SLA responder, reaction alerts, and tracking delays were not configured in this lab. [Evidence and testing scope](scope.md) separates the completed exercise from remaining reproduction checks.
 
-[Back to portfolio](../README.md) · [Portfolio reading guide](../READING-GUIDE.md)
+[Back to portfolio](../README.md) · [Portfolio reading guide](../reading-guide.md)

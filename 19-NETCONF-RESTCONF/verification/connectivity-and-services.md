@@ -2,7 +2,7 @@
 
 R1-AUTOMATION and the Alpine client share the management subnet. These excerpts establish the client address, one-direction reachability, management-service state, and the TLS session used for the HTTPS exchanges.
 
-**Quick navigation:** [Client and connectivity](#client-and-connectivity) · [NETCONF service](#netconf-service) · [HTTPS and TLS](#https-and-tls)
+**Quick navigation** · [Client and connectivity](#client-and-connectivity) · [NETCONF service](#netconf-service) · [HTTPS and TLS](#https-and-tls)
 
 ## Client and connectivity
 

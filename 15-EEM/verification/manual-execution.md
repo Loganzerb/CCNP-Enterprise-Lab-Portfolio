@@ -2,7 +2,7 @@
 
 MANUAL-DIAG gives an administrator a repeatable interface check without waiting for an automatic event. Its `event none` detector requires an explicit invocation.
 
-**Quick navigation:** [Recorded result](#recorded-result) · [Supplied command](#supplied-command) · [Interpret the actions](#interpret-the-actions) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Recorded result](#recorded-result) · [Supplied command](#supplied-command) · [Interpret the actions](#interpret-the-actions) · [Evidence scope](#evidence-scope)
 
 ## Recorded result
 

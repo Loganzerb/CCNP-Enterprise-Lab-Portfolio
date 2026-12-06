@@ -2,7 +2,7 @@
 
 R1 forwards traffic between R2-SOURCE and R3-DEST, while its ERSPAN source session sends copies of monitored Gi1 traffic to Alpine. The lab record identifies the encapsulation as **ERSPAN Type II**; the diagrams explain that reported decode rather than reproduce a capture.
 
-**Quick navigation:** [Traffic paths](#forward-the-original-traffic-and-send-a-copy) · [Packet interpretation](#read-the-inner-and-outer-headers) · [Direction and capture limits](#interpret-direction-and-capture-counts)
+**Quick navigation** · [Traffic paths](#forward-the-original-traffic-and-send-a-copy) · [Packet interpretation](#read-the-inner-and-outer-headers) · [Direction and capture limits](#interpret-direction-and-capture-counts)
 
 ## Forward the original traffic and send a copy
 
@@ -47,4 +47,4 @@ RX-only monitoring of Gi1 captured incoming traffic. The later session output re
 
 The RX-only capture reported **101 GRE packets**, including a separate packet; the record does not identify all 101 as ICMP. Payload inspection also found a mirrored CDP advertisement. The later **12-packet** GRE capture demonstrates both directions, without establishing a complete capture of every request and reply in the **10/10** ping test. Reported zero capture-kernel drops are a collector observation, not a completeness guarantee.
 
-[Verification](verification/README.md) · [Lessons learned](lessons-learned.md) · [Evidence scope](scope.md) · [Overview](README.md) · [Reading guide](../READING-GUIDE.md#compare-the-inspection-tools)
+[Verification](verification/README.md) · [Lessons learned](lessons-learned.md) · [Evidence scope](scope.md) · [Overview](README.md) · [Reading guide](../reading-guide.md#compare-the-inspection-tools)

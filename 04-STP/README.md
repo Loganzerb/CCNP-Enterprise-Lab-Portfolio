@@ -6,7 +6,7 @@ I built a five-switch Cisco Modeling Labs environment, assigned preferred roots 
 
 **Five switches · Two lab endpoints · Eleven documented exercises · Nine retained captures**
 
-**Quick navigation:** [Results](#results-at-a-glance) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#results-at-a-glance) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [Follow the port-state checks](troubleshooting/README.md#follow-the-port-state-checks)
 

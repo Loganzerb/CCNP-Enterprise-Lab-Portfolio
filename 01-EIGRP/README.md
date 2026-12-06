@@ -6,7 +6,7 @@ A third case examines inconsistent summarization: removing one setting on a bran
 
 **Five routers · EIGRP AS 100 · Three troubleshooting cases**
 
-**Quick navigation:** [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [Results](#troubleshooting-results) · [Lab design](#lab-design) · [Files](#explore-the-files) · [Evidence scope](#evidence-scope)
 
 **Process diagram:** [Backup eligibility and route replacement](troubleshooting/README.md#follow-backup-eligibility-and-the-observed-result)
 

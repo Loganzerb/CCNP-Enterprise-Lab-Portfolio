@@ -6,51 +6,58 @@ Hands-on enterprise networking in **Cisco Modeling Labs (CML)**: routing, VRF se
 
 I built these labs to understand how networks behave when configurations change and components fail. Each section connects the intended design to recorded configuration and verification results, with troubleshooting decisions and targeted repairs where tested.
 
-**Quick navigation** · [Flagship projects](#integrated-enterprise-networking) · [Standalone featured cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](READING-GUIDE.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [ENCOR integrated projects](#integrated-enterprise-networking) · [Featured standalone cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](reading-guide.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
+
+## Certification tracks
+
+| Track | Portfolio |
+|---|---|
+| **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
+
 
 ## Integrated Enterprise Networking
 
 The portfolio covers **26 CML projects** across 22 standalone modules and four integrated environments.
 
-### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](encor-integrated-enterprise-network/README.md)
+### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](encor-implementation-portfolio/README.md)
 
-<a href="encor-integrated-enterprise-network/README.md#lab-design"><img src="encor-integrated-enterprise-network/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a>
+<a href="encor-implementation-portfolio/README.md#lab-design"><img src="encor-implementation-portfolio/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a>
 
 I built one reusable enterprise network for campus switching and gateway resilience, dual-stack routing, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The final implementation adds telemetry, packet mirroring, tracked route recovery, SSH/AAA, filtering, control-plane policing, and model-driven management setup across **five routers, three switches, two endpoints, and 14 physical links**.
 
 The session record reports **15/15 replies** across the IP SLA primary, backup and recovery tests. CoPP matched **50 conforming and 50 dropped requests** while a separate transit probe returned 5/5 replies. The December 5 release closes the executed scope and documents the checks that remain unverified.
 
-[Explore the implementation portfolio](encor-integrated-enterprise-network/README.md) · [IP SLA failover and recovery](encor-integrated-enterprise-network/implementations/ip-sla-object-tracking/README.md) · [Control-plane protection](encor-integrated-enterprise-network/implementations/acls-copp/README.md) · [Final verification matrix](encor-integrated-enterprise-network/verification.md)
+[Explore the implementation portfolio](encor-implementation-portfolio/README.md) · [IP SLA failover and recovery](encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md) · [Control-plane protection](encor-implementation-portfolio/implementations/acls-copp/README.md) · [Final verification matrix](encor-implementation-portfolio/verification.md)
 
 The earlier campus, WAN, and QoS projects follow below.
 
-### [19A — Integrated Enterprise Network](integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md)
+### [19A — Integrated Enterprise Network](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md)
 
-<a href="integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design"><img src="integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg" width="460" alt="Lab 19A topology preview showing the client and campus switches above two redundant gateways connected to a simulated ISP"></a>
+<a href="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design"><img src="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg" width="460" alt="Lab 19A topology preview showing the client and campus switches above two redundant gateways connected to a simulated ISP"></a>
 
 I built a two-VLAN campus with **802.1Q, LACP, Rapid PVST+, HSRP, OSPF, NAT/PAT, and IPv4 ACLs**. The lab tested whether an alternate gateway could translate new traffic to a simulated external service and enforce the same VLAN 10 policy.
 
 The lab record reports that R3 took the HSRP group 10 active role and translated new traffic using its own PAT state. In separate policy tests, the VLAN 10 ACL counted **five denies on each gateway**.
 
-[Open the complete 19A project](integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md) · [Reported verification](integrated-enterprise-networking/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md)
+[Open the complete 19A project](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md) · [Reported verification](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md)
 
-### [20A — Dual-ISP Enterprise WAN](integrated-enterprise-networking/20A-DUAL-ISP-WAN/README.md)
+### [20A — Dual-ISP Enterprise WAN](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md)
 
-<a href="integrated-enterprise-networking/20A-DUAL-ISP-WAN/README.md#lab-design"><img src="integrated-enterprise-networking/20A-DUAL-ISP-WAN/topology.svg" width="460" alt="Lab 20A topology preview showing the enterprise core, two WAN edges, and the primary and backup ISP paths"></a>
+<a href="encor-integrated-labs/20A-DUAL-ISP-WAN/README.md#lab-design"><img src="encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg" width="460" alt="Lab 20A topology preview showing the enterprise core, two WAN edges, and the primary and backup ISP paths"></a>
 
 I combined **OSPF, eBGP, iBGP, IP SLA, object tracking, and floating static routing** to change the core’s default next hop when the primary provider probe failed and the core-facing link stayed up.
 
 Captured CLI shows the default route and CEF selection moving to **ISP-B after the probe timed out**, then returning to **ISP-A after recovery**. Packet delivery over the backup default remains unverified.
 
-[Open the complete 20A project](integrated-enterprise-networking/20A-DUAL-ISP-WAN/README.md) · [Captured failover and recovery](integrated-enterprise-networking/20A-DUAL-ISP-WAN/verification/tracked-default.md)
+[Open the complete 20A project](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md) · [Captured failover and recovery](encor-integrated-labs/20A-DUAL-ISP-WAN/verification/tracked-default.md)
 
-### [20B — Enterprise WAN QoS](integrated-enterprise-networking/20B-ENTERPRISE-WAN-QOS/README.md)
+### [20B — Enterprise WAN QoS](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/README.md)
 
 I used ACL classification, DSCP marking, and hierarchical QoS to manage application flows at the WAN edge. In a temporary ingress policing test, captured router and iPerf output matched **932 policer drops to 932 lost datagrams**. After I restored AF21, ingress and egress business classification each increased by **2,391 packets**.
 
-[Inspect the policing evidence](integrated-enterprise-networking/20B-ENTERPRISE-WAN-QOS/verification/policing.md) · [Follow the DSCP troubleshooting case](integrated-enterprise-networking/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md)
+[Inspect the policing evidence](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/policing.md) · [Follow the DSCP troubleshooting case](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md)
 
-[Browse all integrated projects](integrated-enterprise-networking/README.md) · [Follow the reading guide](READING-GUIDE.md#integrated-projects)
+[Browse all integrated projects](encor-integrated-labs/README.md) · [Follow the reading guide](reading-guide.md#integrated-projects)
 
 ## Start with these three cases
 
@@ -112,7 +119,7 @@ I used ACL classification, DSCP marking, and hierarchical QoS to manage applicat
 | Module | Engineering focus | Suggested case |
 |---|---|---|
 | [13 — VRF](13-VRF/README.md) | Overlapping networks, separate forwarding state, and selective shared access | [An installed route with an unresolved next hop](13-VRF/troubleshooting/01-bad-next-hop.md) |
-| [14 — GRE/IPsec and IKEv2 VTI](14-GRE-IPsec-Tunneling/README.md) | Policy-based protection, route-based tunneling, and OSPF across both designs | [Direct OSPF and 10/10 private replies over VTI](14-GRE-IPsec-Tunneling/verification/07-vti.md) |
+| [14 — GRE/IPsec and IKEv2 VTI](14-GRE-IPSEC-TUNNELING/README.md) | Policy-based protection, route-based tunneling, and OSPF across both designs | [Direct OSPF and 10/10 private replies over VTI](14-GRE-IPSEC-TUNNELING/verification/07-vti.md) |
 
 ### Device automation
 
@@ -139,7 +146,7 @@ I used ACL classification, DSCP marking, and hierarchical QoS to manage applicat
 
 ## How to review the work
 
-Choose a short introduction or a deeper evidence review in the [portfolio reading guide](READING-GUIDE.md).
+Choose a short introduction or a deeper evidence review in the [portfolio reading guide](reading-guide.md).
 
 **Predict → configure → verify → explain → capture evidence**
 
@@ -166,7 +173,7 @@ The cases distinguish configured intent, observed device state, and tested servi
 | NAT: [Incident 01](08-NAT/configs/incident-01-original.yaml) / [Incident 02](08-NAT/configs/incident-02-original.yaml) | Original fault states | [Repairs and final configurations](08-NAT/configs/README.md) |
 | [Multicast BSR](12-MULTICAST/PIM-SM/configs/PIM-SM_BSR_September_24th.yaml) | Intermediate seven-node checkpoint | [Completion steps](12-MULTICAST/PIM-SM/configs/bsr.md) |
 | [VRF](13-VRF/configs/CCNP_VRF_Sept_27th-baseline.yaml) | Original three-router isolation stage | [Shared-service additions](13-VRF/configs/README.md) |
-| [Section 14 VTI](14-GRE-IPsec-Tunneling/configs/IKEv2-VTI-CML-sanitized.yaml) | Saved three-router IKEv2 VTI and OSPF checkpoint; key sanitized | [VTI settings and provenance](14-GRE-IPsec-Tunneling/configs/vti.md) |
+| [Section 14 VTI](14-GRE-IPSEC-TUNNELING/configs/IKEv2-VTI-CML-sanitized.yaml) | Saved three-router IKEv2 VTI and OSPF checkpoint; key sanitized | [VTI settings and provenance](14-GRE-IPSEC-TUNNELING/configs/vti.md) |
 | [EEM](15-EEM/CML-LAB.yaml) | Completed two-router lab with two retained applets; device-specific material sanitized | [Retained and temporary applets](15-EEM/configs/README.md) |
 | [Flexible NetFlow](16-NETFLOW/CML-LAB.yaml) | Completed four-node lab; public configuration sanitized, collector IPv4 address applied interactively | [Flow settings and collector setup](16-NETFLOW/configs/README.md) |
 | [ERSPAN](17-SPAN-RSPAN-ERSPAN/CML-LAB.yaml) | Final four-node ERSPAN source lab; public configuration sanitized, collector IPv4 address applied interactively | [Session settings and reproduction](17-SPAN-RSPAN-ERSPAN/configs/README.md) |
@@ -176,7 +183,7 @@ The cases distinguish configured intent, observed device state, and tested servi
 
 Exports preserve different lab stages. Read the linked guide for configuration provenance and import requirements. Other modules provide extracts or reconstructed configurations with their source explained in the guides.
 
-For the integrated projects, use the [topology and configuration guides](integrated-enterprise-networking/README.md). Their complete CML checkpoints are retained privately pending redistribution clearance.
+For the integrated projects, use the [topology and configuration guides](encor-integrated-labs/README.md). Their complete CML checkpoints are retained privately pending redistribution clearance.
 
 ## Evidence scope
 
