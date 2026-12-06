@@ -4,7 +4,7 @@ The portfolio contains **26 projects**. Start with the [final ENCOR Implementati
 
 These are independent labs, each with its own topology and test history. The paths connect engineering ideas across the portfolio; they do not represent one combined deployment or test run.
 
-**Quick navigation** · [Recommended review order](#integrated-projects) · [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) · [Compare the inspection tools](#compare-the-inspection-tools) · [Read the evidence labels](#read-the-evidence-labels)
+**Quick navigation** · [ENARSI troubleshooting](enarsi/README.md) · [Recommended review order](#integrated-projects) · [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) · [Compare the inspection tools](#compare-the-inspection-tools) · [Read the evidence labels](#read-the-evidence-labels)
 
 ## Integrated projects
 

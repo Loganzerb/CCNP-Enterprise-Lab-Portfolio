@@ -6,13 +6,14 @@ Hands-on enterprise networking in **Cisco Modeling Labs (CML)**: routing, VRF se
 
 I built these labs to understand how networks behave when configurations change and components fail. Each section connects the intended design to recorded configuration and verification results, with troubleshooting decisions and targeted repairs where tested.
 
-**Quick navigation** · [ENCOR integrated projects](#integrated-enterprise-networking) · [Featured standalone cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](reading-guide.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [ENCOR integrated projects](#integrated-enterprise-networking) · [ENARSI](enarsi/README.md) · [Featured standalone cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](reading-guide.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
 
 ## Certification tracks
 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
+| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) |
 
 
 ## Integrated Enterprise Networking
