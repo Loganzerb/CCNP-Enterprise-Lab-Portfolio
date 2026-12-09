@@ -13,8 +13,15 @@ I built these labs to understand how networks behave when configurations change 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
-| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) |
+| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
 
+### ENARSI performance dashboard
+
+| Completed section | Drills | First attempt | After guided review |
+|---|---:|---:|---:|
+| [01 — Routing Fundamentals](enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
+| [02 — Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
+| **Overall** | **13** | **236/260 (90.8%)** | **260/260 (100%)** |
 
 ## Integrated Enterprise Networking
 
