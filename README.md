@@ -13,15 +13,18 @@ I built these labs to understand how networks behave when configurations change 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
-| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
+| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
 
 ### ENARSI performance dashboard
 
-| Completed section | Drills | First attempt | After guided review |
+| Section | Drills completed | Graded points | After guided review |
 |---|---:|---:|---:|
 | [01 — Routing Fundamentals](enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
 | [02 — Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
-| **Overall** | **13** | **236/260 (90.8%)** | **260/260 (100%)** |
+| [03 — Redistribution](enarsi/03-redistribution/performance.md) | 3 of 9 | 45/45 | — |
+| **Overall** | **16** | **281/305 (92.1%)** | — |
+
+The cumulative score combines the first attempts from Sections 01 and 02 (236/260) with the three graded redistribution drills (45/45). Sections 01 and 02 reached 260/260 after guided review. [Section 03](enarsi/03-redistribution/README.md) uses a 15-point rubric. RD-04 through RD-09 are pending.
 
 ## Integrated Enterprise Networking
 

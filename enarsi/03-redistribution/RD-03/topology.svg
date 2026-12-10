@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">RD-03 | OSPF E1 metrics</title><desc id="diagram-desc">R1 reaches R4’s loopback through two OSPF AS boundary routers. R2 and R3 import EIGRP into OSPF. R1 installs the E1 route via R2.</desc>
+<rect x="0" y="0" width="1120" height="720" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI   /   03   REDISTRIBUTION</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">CORRECTED TOPOLOGY</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">RD-03  |  OSPF E1 metrics</text>
+<text x="33" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R2 and R3 advertise R4’s 172.16.20.0/24 into OSPF. R1 compares the total E1 cost.</text>
+<path d="M235 282 H254 V209 H449" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 313 H254 V391 H449" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671 209 H866 V282 H885" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671 391 H866 V313 H885" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351" y="196" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.12.0/30</text>
+<text x="351" y="235" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="middle">R1 cost 10</text>
+<text x="351" y="378" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.13.13.0/30</text>
+<text x="351" y="417" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="middle">R1 cost 100</text>
+<text x="769" y="196" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.24.24.0/30</text>
+<text x="769" y="235" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="middle">EIGRP 100</text>
+<text x="769" y="378" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.34.34.0/30</text>
+<text x="769" y="417" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="middle">EIGRP 100</text>
+<rect x="32" y="231" width="203" height="134" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="33" y="244" width="4" height="108" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="49" y="268" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="50" y="294" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF 10 · Area 0</text>
+<text x="50" y="322" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/0   10.12.12.1</text>
+<text x="50" y="345" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/1   10.13.13.1</text>
+<rect x="449" y="143" width="222" height="134" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="450" y="156" width="4" height="108" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="466" y="180" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R2</text>
+<text x="467" y="206" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">ASBR · E1 seed 30</text>
+<text x="467" y="234" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/0   10.12.12.2</text>
+<text x="467" y="257" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/1   10.24.24.1</text>
+<rect x="449" y="325" width="222" height="134" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="450" y="338" width="4" height="108" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="466" y="362" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R3</text>
+<text x="467" y="388" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">ASBR · E1 seed 20</text>
+<text x="467" y="416" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/0   10.13.13.2</text>
+<text x="467" y="439" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/1   10.34.34.1</text>
+<rect x="885" y="219" width="203" height="157" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="886" y="232" width="4" height="131" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="902" y="256" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R4</text>
+<text x="903" y="282" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP route origin</text>
+<text x="903" y="310" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/0   10.24.24.2</text>
+<text x="903" y="333" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/1   10.34.34.2</text>
+<text x="903" y="356" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Lo20   172.16.20.1/24</text>
+<text x="32" y="507" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">R1’s E1 path calculation</text>
+<rect x="32" y="527" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="49" y="550" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">ASBR</text>
+<text x="230" y="550" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Internal cost (design)</text>
+<text x="500" y="550" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">External metric (LSA)</text>
+<text x="774" y="550" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Total</text>
+<text x="856" y="550" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">R1 outcome</text>
+<rect x="32" y="563" width="1056" height="38" rx="0" fill="#182c41" stroke="none"/>
+<text x="49" y="588" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">R2 · 2.2.2.2</text>
+<text x="230" y="588" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">10</text>
+<text x="500" y="588" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">30</text>
+<text x="774" y="588" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">40</text>
+<text x="856" y="588" font-size="17" font-weight="600" fill="#8bdeb9" text-anchor="start">Via 10.12.12.2</text>
+<text x="49" y="627" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">R3 · 3.3.3.3</text>
+<text x="230" y="627" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">100</text>
+<text x="500" y="627" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">20</text>
+<text x="774" y="627" font-size="17" font-weight="400" fill="#f3f7fb" text-anchor="start">120</text>
+<text x="856" y="627" font-size="17" font-weight="600" fill="#8bdeb9" text-anchor="start">Alternate calculation</text>
+<text x="33" y="685" font-size="17" font-weight="400" fill="#d4e7f8" text-anchor="start">R1 installed O E1 [110/40]. The alternate total is calculated from the design and the second Type 5 LSA.</text>
+</g></svg>

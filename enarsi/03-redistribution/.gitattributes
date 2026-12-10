@@ -1,0 +1,2 @@
+# Preserve the exact bytes of CML source and reconstructed snapshots on checkout.
+*.yaml -text
