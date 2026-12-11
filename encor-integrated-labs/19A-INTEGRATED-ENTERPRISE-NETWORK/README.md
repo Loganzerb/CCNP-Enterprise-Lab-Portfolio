@@ -26,36 +26,7 @@ A campus LAN with separate user and server segments needs a stable default gatew
 
 ![Lab 19A campus topology showing dual LACP members, two HSRPv2 and PAT gateways, and two routed OSPF links to a simulated ISP](topology.svg)
 
-![Blue, amber and green portfolio palette](../../assets/topology-palette.svg)
-
-Independently authored engineering diagram based on the saved CML topology. [Addresses and wiring](topology.md) · [Topology PNG](topology.png)
-
-### Logical overview
-
-```mermaid
-flowchart LR
-    CLIENT["R1-CLIENT<br/>VLAN 10 and VLAN 20 endpoints"]
-    ACCESS["SW1-ACCESS"]
-    DIST["SW2-DIST<br/>Rapid PVST+ root"]
-    GWA["R2-GW-A<br/>Preferred active"]
-    GWB["R3-GW-B<br/>Standby"]
-    ISP["R4-ISP<br/>Lo0 203.0.113.100/32"]
-    CLIENT ---|802.1Q| ACCESS
-    ACCESS ---|LACP Po1, two links| DIST
-    DIST ---|802.1Q| GWA
-    DIST ---|802.1Q| GWB
-    GWA ---|172.16.24.0/30| ISP
-    GWB ---|172.16.34.0/30| ISP
-```
-
-| Devices | Role | Addressing |
-|---|---|---|
-| R1-CLIENT | IOSv endpoint simulator | VLAN 10 `10.10.10.10/24`, VLAN 20 `10.10.20.20/24` |
-| SW1-ACCESS and SW2-DIST | Layer 2 trunking and aggregation | VLAN 10 USERS and VLAN 20 SERVERS carried through Port-channel1 |
-| R2-GW-A and R3-GW-B | IOSv first-hop redundancy, PAT, and filtering | VLAN 10 VIP `10.10.10.1`, VLAN 20 VIP `10.10.20.1`. WAN/PAT addresses `172.16.24.1` and `172.16.34.1` respectively. |
-| R4-ISP | IOSv simulated ISP and external endpoint | `172.16.24.2/30`, `172.16.34.2/30`, loopback `203.0.113.100/32` |
-
-[Detailed interface and link map](topology.md) · [Implementation examples](configs/README.md)
+The diagram follows the saved CML topology. Both physical LACP members are shown separately. The verification panel summarizes observations reported in the lab handoff. [Addressing, wiring and saved policies](topology.md) · [Topology PNG](topology.png) · [Verification matrix](verification/README.md) · [Evidence scope](scope.md)
 
 ## Implementation decisions
 

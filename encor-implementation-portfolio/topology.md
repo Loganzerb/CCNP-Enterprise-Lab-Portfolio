@@ -2,11 +2,9 @@
 
 ![Campus distribution switches and access switch connect the campus client and enterprise routers to a dual-stack branch and simulated ISP](topology.svg)
 
-![Blue, amber and green portfolio palette](../assets/topology-palette.svg)
+[Topology PNG](topology.png) · [Saved policies and evidence](engineering-details.md) · [Project overview](README.md)
 
-[Topology PNG](topology.png) · [Project overview](README.md)
-
-The diagram and tables match the private December 5, 2026 final CML checkpoint. The ten device definitions, fourteen Ethernet port pairs and interface addressing match the December 3 checkpoint. Solid links show physical Ethernet. The dashed amber link shows the logical GRE/IPsec overlay. The illustration also identifies the PC2 tracked host route and NetFlow export target retained on R1.
+The diagram and tables match the private December 5, 2026 final CML checkpoint. The ten device definitions, fourteen Ethernet port pairs and interface addressing match the December 3 checkpoint. Solid links show physical Ethernet. The dashed amber link shows the logical GRE/IPsec overlay. The engineering companion documents the tracked PC2 host route and NetFlow export retained on R1.
 
 ## Device inventory
 

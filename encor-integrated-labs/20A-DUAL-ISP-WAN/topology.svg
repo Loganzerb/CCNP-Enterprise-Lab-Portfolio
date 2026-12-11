@@ -1,234 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="2216" viewBox="0 0 1120 2216" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">Dual-ISP enterprise WAN</title>
-<desc id="diagram-desc">OSPF and BGP connect the two providers. IP SLA tracks the primary static default and a floating route provides the alternate. The verification panel summarizes recorded evidence.</desc>
-<rect x="0" y="0" width="1120" height="2216" rx="0" fill="#101e30" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="926" viewBox="0 0 1120 926" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Dual-ISP Enterprise WAN</title>
+<desc id="diagram-desc">OSPF and BGP connect the two providers. IP SLA tracks the primary static default and a floating route provides the alternate. See the companion for evidence scope.</desc>
+<rect x="0" y="0" width="1120" height="926" rx="0" fill="#101e30" stroke="none"/>
 <g font-family="Segoe UI, Arial, sans-serif">
-<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  INTEGRATED LAB 20A</text>
-<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
-<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Dual-ISP enterprise WAN</text>
-<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">OSPF and BGP connect the two providers. IP SLA tracks the primary static default and a floating route provides the alternate.</text>
-<rect x="32" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="43" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus access and 802.1Q</text>
-<rect x="246" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="257" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Routed WAN · OSPF and BGP</text>
-<rect x="477" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="488" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Primary fault link and logical sessions</text>
-<path d="M765 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="792" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
-<polyline points="288,282 442,282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="288,282 442,282" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="288" cy="282" r="3.5" fill="#8bdeb9"/>
-<circle cx="442" cy="282" r="3.5" fill="#8bdeb9"/>
-<polyline points="832,282 678,282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="832,282 678,282" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="832" cy="282" r="3.5" fill="#8bdeb9"/>
-<circle cx="678" cy="282" r="3.5" fill="#8bdeb9"/>
-<polyline points="560,375 560,495" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="560,375 560,495" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="560" cy="375" r="3.5" fill="#8bdeb9"/>
-<circle cx="560" cy="495" r="3.5" fill="#8bdeb9"/>
-<polyline points="538,769 538,873 170,873 170,889" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="538,769 538,873 170,873 170,889" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="538" cy="769" r="3.5" fill="#9ccbfa"/>
-<circle cx="170" cy="889" r="3.5" fill="#9ccbfa"/>
-<polyline points="582,769 582,873 950,873 950,889" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="582,769 582,873 950,873 950,889" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="582" cy="769" r="3.5" fill="#9ccbfa"/>
-<circle cx="950" cy="889" r="3.5" fill="#9ccbfa"/>
-<polyline points="170,1071 170,1191" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="170,1071 170,1191" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="170" cy="1071" r="3.5" fill="#f5bc75"/>
-<circle cx="170" cy="1191" r="3.5" fill="#f5bc75"/>
-<polyline points="950,1071 950,1191" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="950,1071 950,1191" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="950" cy="1071" r="3.5" fill="#9ccbfa"/>
-<circle cx="950" cy="1191" r="3.5" fill="#9ccbfa"/>
-<polyline points="288,1282 832,1282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="288,1282 832,1282" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="288" cy="1282" r="3.5" fill="#9ccbfa"/>
-<circle cx="832" cy="1282" r="3.5" fill="#9ccbfa"/>
-<polyline points="288,980 832,980" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="288,980 832,980" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
-<circle cx="288" cy="980" r="3.5" fill="#f5bc75"/>
-<circle cx="832" cy="980" r="3.5" fill="#f5bc75"/>
-<polyline points="442,632 36,632 36,1282 52,1282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="442,632 36,632 36,1282 52,1282" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
-<circle cx="442" cy="632" r="3.5" fill="#f5bc75"/>
-<circle cx="52" cy="1282" r="3.5" fill="#f5bc75"/>
-<rect x="310.5" y="270" width="109" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="365" y="287" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">eth0 ↔ Gi0/1</text>
-<rect x="699.5" y="270" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="755" y="287" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">eth0 ↔ Gi0/2</text>
-<rect x="569.0" y="423" width="180" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="659" y="440" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/0 ↔ Gi0/0 · 802.1Q</text>
-<rect x="306.0" y="861" width="222" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="417" y="878" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 10.20.12.0/30</text>
-<rect x="591.0" y="861" width="224" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="703" y="878" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/2 ↔ Gi0/0 · 10.20.13.0/30</text>
-<rect x="178.5" y="1119" width="237" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="297" y="1136" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 198.51.100.0/30</text>
-<rect x="709.5" y="1119" width="231" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="825" y="1136" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 203.0.113.0/30</text>
-<rect x="453.5" y="1270" width="213" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="560" y="1287" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/1 · 192.0.2.0/30</text>
-<rect x="456.5" y="968" width="207" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="560" y="985" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Loopback iBGP · AS 65000</text>
-<rect x="45.0" y="834" width="206" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="148" y="851" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">IP SLA 10 · ICMP to 4.4.4.4</text>
-<g transform="translate(52 190)">
-<rect x="0" y="0" width="236" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-USERS</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Desktop · VLAN 10 users</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
-<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.10/24</text>
-<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gateway</text>
-<text x="87" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.1</text>
+<text x="32" y="39" font-size="16" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  INTEGRATED LAB 20A</text>
+<text x="1088" y="39" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="end">SAVED CML TOPOLOGY</text>
+<text x="32" y="82" font-size="38" font-weight="700" fill="#f3f7fb" text-anchor="start">Dual-ISP Enterprise WAN</text>
+<text x="32" y="115" font-size="21" font-weight="400" fill="#d4e7f8" text-anchor="start">OSPF and BGP connect two provider paths. IP SLA tracks the preferred default.</text>
+<rect x="32" y="143" width="1056" height="147" rx="14" fill="#101e30" stroke="#344b61"/>
+<rect x="32" y="299" width="1056" height="233" rx="14" fill="#101e30" stroke="#344b61"/>
+<rect x="32" y="541" width="1056" height="162" rx="14" fill="#101e30" stroke="#344b61"/>
+<text x="52" y="170" font-size="19" font-weight="700" fill="#8bdeb9" text-anchor="start">CAMPUS ACCESS</text>
+<text x="1068" y="170" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="end">VLAN 10 users · VLAN 20 servers</text>
+<text x="52" y="322" font-size="19" font-weight="700" fill="#9ccbfa" text-anchor="start">ENTERPRISE ROUTING · AS 65000</text>
+<text x="1068" y="322" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="end">OSPF Area 0</text>
+<text x="560" y="566" font-size="19" font-weight="700" fill="#9ccbfa" text-anchor="middle">SIMULATED ISP NETWORKS</text>
+<g data-link="physical" data-from="PC-USERS eth0" data-to="SW1-ACCESS Gi0/1">
+<title>PC-USERS eth0 ↔ SW1-ACCESS Gi0/1 · eth0 ↔ Gi0/1</title>
+<path d="M288 221 H461" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(442 190)">
-<rect x="0" y="0" width="236" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-ACCESS</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">IOSvL2 · campus access</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="18" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">802.1Q · VLANs 10 and 20</text>
-<text x="18" y="140" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="140" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN 10 access</text>
-<text x="18" y="162" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
-<text x="76" y="162" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN 20 access</text>
+<g data-link="physical" data-from="PC-SERVERS eth0" data-to="SW1-ACCESS Gi0/2">
+<title>PC-SERVERS eth0 ↔ SW1-ACCESS Gi0/2 · eth0 ↔ Gi0/2</title>
+<path d="M832 221 H659" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(832 190)">
-<rect x="0" y="0" width="236" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-SERVERS</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Desktop · VLAN 20 servers</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
-<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.20/24</text>
-<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gateway</text>
-<text x="87" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.1</text>
+<g data-link="physical" data-from="SW1-ACCESS Gi0/0" data-to="R1-CORE Gi0/0">
+<title>SW1-ACCESS Gi0/0 ↔ R1-CORE Gi0/0 · Gi0/0 ↔ Gi0/0 · 802.1Q</title>
+<path d="M560 254 V345" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(442 495)">
-<rect x="0" y="0" width="236" height="274" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="248" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · VLAN gateways and</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">WAN core</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.10</text>
-<text x="84" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.1/24</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.20</text>
-<text x="86" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.1/24</text>
-<text x="18" y="181" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="181" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.12.1/30</text>
-<text x="18" y="203" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
-<text x="76" y="203" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.13.1/30</text>
-<text x="18" y="225" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Track 10</text>
-<text x="18" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">IP SLA 10 reachability</text>
+<g data-link="physical" data-from="R1-CORE Gi0/1" data-to="R2-EDGE-A Gi0/0">
+<title>R1-CORE Gi0/1 ↔ R2-EDGE-A Gi0/0 · Gi0/1 ↔ Gi0/0 · 10.20.12.0/30</title>
+<path d="M461 373 H189 V437" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(52 889)">
-<rect x="0" y="0" width="236" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="156" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · AS 65000 primary</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">edge</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.12.2/30</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
+<g data-link="physical" data-from="R1-CORE Gi0/2" data-to="R3-EDGE-B Gi0/0">
+<title>R1-CORE Gi0/2 ↔ R3-EDGE-B Gi0/0 · Gi0/2 ↔ Gi0/0 · 10.20.13.0/30</title>
+<path d="M659 373 H931 V437" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(832 889)">
-<rect x="0" y="0" width="236" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="156" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-EDGE-B</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · AS 65000 alternate</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">edge</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3/32</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.13.2/30</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.1/30</text>
+<g data-link="physical" data-from="R2-EDGE-A Gi0/1" data-to="R4-ISP-A Gi0/0">
+<title>R2-EDGE-A Gi0/1 ↔ R4-ISP-A Gi0/0 · Gi0/1 ↔ Gi0/0 · 198.51.100.0/30</title>
+<path d="M189 503 V623" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(52 1191)">
-<rect x="0" y="0" width="236" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="156" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-ISP-A</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">IOSv · AS 65100 primary</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">ISP</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="53" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4.4.4.4/32 · SLA target</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.1/30</text>
+<g data-link="physical" data-from="R3-EDGE-B Gi0/1" data-to="R5-ISP-B Gi0/0">
+<title>R3-EDGE-B Gi0/1 ↔ R5-ISP-B Gi0/0 · Gi0/1 ↔ Gi0/0 · 203.0.113.0/30</title>
+<path d="M931 503 V623" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(832 1191)">
-<rect x="0" y="0" width="236" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="156" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-ISP-B</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · AS 65200 alternate</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">ISP</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">5.5.5.5/32</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.2/30</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.2/30</text>
+<g data-link="physical" data-from="R4-ISP-A Gi0/1" data-to="R5-ISP-B Gi0/1">
+<title>R4-ISP-A Gi0/1 ↔ R5-ISP-B Gi0/1 · Gi0/1 ↔ Gi0/1 · 192.0.2.0/30</title>
+<path d="M288 656 H832" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="32" y="1445" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
-<text x="1088" y="1445" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
-<rect x="32" y="1463" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
-<text x="48" y="1486" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
-<text x="344" y="1486" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
-<rect x="32" y="1500" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1523" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Provider return paths</text>
-<text x="344" y="1523" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">After the ISP return-route repair, R1 received 5/5 replies from each loopback using the respective</text>
-<text x="344" y="1547" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">pinned host route.</text>
-<rect x="32" y="1563" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1586" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Primary baseline</text>
-<text x="344" y="1586" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Captured SLA OK and Track 10 Up. R1 installed the AD 1 default via 10.20.12.2.</text>
-<rect x="32" y="1602" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1625" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Primary handoff outage</text>
-<text x="344" y="1625" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R2 lost its R4 eBGP adjacency and the route to 4.4.4.4. SLA timed out, Track 10 went Down, and R1</text>
-<text x="344" y="1649" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">selected 10.20.13.2 (AD 10) with CEF egress Gi0/2.</text>
-<rect x="32" y="1665" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1688" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Primary restored</text>
-<text x="344" y="1688" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Captured SLA OK and Track 10 Up. R1 selected 10.20.12.2 (AD 1) again with CEF egress Gi0/1.</text>
-<text x="44" y="1728" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The CEF snapshots cover only R1’s selected egress. End-to-end backup delivery, desktop delivery, Internet connectivity, and convergence duration</text>
-<text x="44" y="1751" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">remain unverified. Fresh CML import, boot, and runtime replay remain pending.</text>
-<text x="32" y="1799" font-size="22" font-weight="600" fill="#f3f7fb" text-anchor="start">Saved WAN routing and tracking</text>
-<rect x="32" y="1816" width="1056" height="37" rx="4" fill="#243b50" stroke="none"/>
-<text x="48" y="1839" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Function</text>
-<text x="232.24" y="1839" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Saved configuration</text>
-<rect x="32" y="1855" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1878" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VLAN routing</text>
-<text x="232.24" y="1878" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">VLAN 10 uses 10.20.10.0/24 and VLAN 20 uses 10.20.20.0/24. Their gateways are passive in OSPF 10 Area 0.</text>
-<rect x="32" y="1894" width="1056" height="61" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1917" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">OSPF underlay</text>
-<text x="232.24" y="1917" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1–R2 (10.20.12.0/30) and R1–R3 (10.20.13.0/30) run OSPF 10 Area 0. OSPF supplies reachability to the edge</text>
-<text x="232.24" y="1941" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">loopbacks.</text>
-<rect x="32" y="1957" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1980" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">BGP sessions</text>
-<text x="232.24" y="1980" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R2 and R3 peer from Lo0 in AS 65000. R2 sets next-hop-self toward R3. R2–R4, R3–R5, and R4–R5 use direct eBGP. The</text>
-<text x="232.24" y="2004" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">historical outage targeted the R2–R4 handoff.</text>
-<rect x="32" y="2020" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="2043" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Tracked default</text>
-<text x="232.24" y="2043" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Track 10 controls the default via 10.20.12.2 (AD 1). The floating default via 10.20.13.2 uses AD 10.</text>
-<rect x="32" y="2059" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="2082" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">IP SLA and pinned</text>
-<text x="48" y="2106" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">targets</text>
-<text x="232.24" y="2082" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">IP SLA 10 sends ICMP echo from 10.20.12.1 to 4.4.4.4 every 5 seconds. R1 pins 4.4.4.4/32 via 10.20.12.2 and 5.5.5.5/32</text>
-<text x="232.24" y="2106" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">via 10.20.13.2.</text>
-<rect x="32" y="2122" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="2145" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">ISP return routes</text>
-<text x="232.24" y="2145" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 routes 10.20.12.0/30 and 10.20.13.0/30 via 198.51.100.1. R5 routes 10.20.13.0/30 via 203.0.113.1.</text>
-<text x="32" y="2186" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
-<a href="topology.md"><text x="172" y="2186" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
-<a href="configs/README.md"><text x="283" y="2186" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">configs/README.md</text></a>
-<a href="verification/README.md"><text x="446" y="2186" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
-<a href="scope.md"><text x="634" y="2186" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">scope.md</text></a>
+<g data-link="logical" data-from="R2-EDGE-A Lo0" data-to="R3-EDGE-B Lo0">
+<title>R2-EDGE-A Lo0 ↔ R3-EDGE-B Lo0 · Loopback iBGP · AS 65000</title>
+<path d="M288 470 H832" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+</g>
+<g data-link="logical" data-from="R1-CORE IP SLA 10" data-to="R4-ISP-A Lo0">
+<title>R1-CORE IP SLA 10 ↔ R4-ISP-A Lo0 · IP SLA 10 · ICMP to 4.4.4.4</title>
+<path d="M512 345 V332 H60 V651 H90" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+</g>
+<text x="374" y="210" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="middle">10.20.10.0/24</text>
+<text x="746" y="210" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="middle">10.20.20.0/24</text>
+<text x="578" y="283" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">802.1Q trunk</text>
+<text x="325" y="361" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="middle">10.20.12.0/30</text>
+<text x="795" y="361" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="middle">10.20.13.0/30</text>
+<text x="208" y="582" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">eBGP · primary handoff</text>
+<text x="208" y="605" font-size="18" font-weight="600" fill="#d4e7f8" text-anchor="start">198.51.100.0/30</text>
+<text x="912" y="582" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="end">eBGP · alternate handoff</text>
+<text x="912" y="605" font-size="18" font-weight="600" fill="#d4e7f8" text-anchor="end">203.0.113.0/30</text>
+<text x="560" y="645" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="middle">eBGP · 192.0.2.0/30</text>
+<text x="560" y="457" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="middle">Loopback iBGP · AS 65000</text>
+<text x="77" y="575" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">IP SLA 10</text>
+<text x="77" y="598" font-size="18" font-weight="600" fill="#d4e7f8" text-anchor="start">to 4.4.4.4</text>
+<g data-device="PC-USERS">
+<rect x="90" y="188" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="91" y="198" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="106" y="217" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-USERS</text>
+<text x="106" y="241" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 10 users</text>
+</g>
+<g data-device="SW1-ACCESS">
+<rect x="461" y="188" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="462" y="198" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="477" y="217" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-ACCESS</text>
+<text x="477" y="241" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus access</text>
+</g>
+<g data-device="PC-SERVERS">
+<rect x="832" y="188" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="833" y="198" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="848" y="217" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-SERVERS</text>
+<text x="848" y="241" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 20 servers</text>
+</g>
+<g data-device="R1-CORE">
+<rect x="461" y="345" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="462" y="355" width="4" height="46" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="477" y="374" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="477" y="398" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">WAN core · Track 10</text>
+</g>
+<g data-device="R2-EDGE-A">
+<rect x="90" y="437" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="91" y="447" width="4" height="46" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="106" y="466" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="106" y="490" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">Primary WAN edge</text>
+</g>
+<g data-device="R3-EDGE-B">
+<rect x="832" y="437" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="833" y="447" width="4" height="46" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="848" y="466" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-EDGE-B</text>
+<text x="848" y="490" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">Alternate WAN edge</text>
+</g>
+<g data-device="R4-ISP-A">
+<rect x="90" y="623" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="91" y="633" width="4" height="46" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="106" y="652" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-ISP-A</text>
+<text x="106" y="676" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Primary · AS 65100</text>
+</g>
+<g data-device="R5-ISP-B">
+<rect x="832" y="623" width="198" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="833" y="633" width="4" height="46" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="848" y="652" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-ISP-B</text>
+<text x="848" y="676" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">Alternate · AS 65200</text>
+</g>
+<path d="M52 727 H90" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="733" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus Ethernet</text>
+<path d="M287 727 H325" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337" y="733" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF / BGP Ethernet</text>
+<path d="M557 727 H595" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="607" y="733" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Primary handoff</text>
+<path d="M791 727 H829" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<text x="841" y="733" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Logical session or probe</text>
+<rect x="32" y="757" width="1056" height="146" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="33" y="758" width="1054" height="35" rx="10" fill="#243b50" stroke="none"/>
+<text x="51" y="782" font-size="22" font-weight="700" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1069" y="781" font-size="16" font-weight="700" fill="#aec4d6" text-anchor="end">CAPTURED RESULTS · BACKUP DELIVERY UNVERIFIED</text>
+<rect x="33" y="844" width="1054" height="50" rx="0" fill="#1d3247" stroke="none"/>
+<path d="M560 794 V901" fill="none" stroke="#344b61" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="815" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Provider return paths</text>
+<text x="51" y="837" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">5/5 replies from each pinned ISP loopback</text>
+<text x="578" y="815" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Primary default</text>
+<text x="578" y="837" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Track 10 Up · AD 1 via 10.20.12.2</text>
+<text x="51" y="865" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Backup route selected</text>
+<text x="51" y="887" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Track 10 Down · AD 10 via 10.20.13.2 · Gi0/2</text>
+<text x="578" y="865" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Primary recovered</text>
+<text x="578" y="887" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Track 10 Up · AD 1 via 10.20.12.2 · Gi0/1</text>
 </g>
 </svg>

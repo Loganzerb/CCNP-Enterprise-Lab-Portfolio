@@ -36,21 +36,19 @@ The portfolio covers **26 CML projects** across 22 standalone modules and four i
 
 ### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](encor-implementation-portfolio/README.md)
 
-<a href="encor-implementation-portfolio/README.md#lab-design"><img src="encor-implementation-portfolio/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a><br>
-<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
+[![Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay](encor-implementation-portfolio/topology.svg)](encor-implementation-portfolio/README.md#lab-design)
 
 I built one reusable enterprise network for campus switching and gateway resilience, dual-stack routing, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The final implementation adds telemetry, packet mirroring, tracked route recovery, SSH/AAA, filtering, control-plane policing, and model-driven management setup across **five routers, three switches, two endpoints, and 14 physical links**.
 
 The session record reports **15/15 replies** across the IP SLA primary, backup and recovery tests. CoPP matched **50 conforming and 50 dropped requests** while a separate transit probe returned 5/5 replies. The December 5 release closes the executed scope and documents the checks that remain unverified.
 
-[Explore the implementation portfolio](encor-implementation-portfolio/README.md) · [IP SLA failover and recovery](encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md) · [Control-plane protection](encor-implementation-portfolio/implementations/acls-copp/README.md) · [Final verification matrix](encor-implementation-portfolio/verification.md)
+[Explore the implementation portfolio](encor-implementation-portfolio/README.md) · [Topology engineering details](encor-implementation-portfolio/engineering-details.md) · [IP SLA failover and recovery](encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md) · [Control-plane protection](encor-implementation-portfolio/implementations/acls-copp/README.md) · [Final verification matrix](encor-implementation-portfolio/verification.md)
 
 The earlier campus, WAN, and QoS projects follow below.
 
 ### [19A — Integrated Enterprise Network](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md)
 
-<a href="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design"><img src="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg" width="460" alt="Lab 19A topology preview showing the client and campus switches above two redundant gateways connected to a simulated ISP"></a><br>
-<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
+[![Lab 19A campus topology with two VLANs, redundant HSRP and PAT gateways, and a simulated ISP](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg)](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design)
 
 I built a two-VLAN campus with **802.1Q, LACP, Rapid PVST+, HSRP, OSPF, NAT/PAT, and IPv4 ACLs**. The lab tested whether an alternate gateway could translate new traffic to a simulated external service and enforce the same VLAN 10 policy.
 
@@ -60,8 +58,7 @@ The lab record reports that R3 took the HSRP group 10 active role and translated
 
 ### [20A — Dual-ISP Enterprise WAN](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md)
 
-<a href="encor-integrated-labs/20A-DUAL-ISP-WAN/README.md#lab-design"><img src="encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg" width="460" alt="Lab 20A topology preview showing the enterprise core, two WAN edges, and the primary and backup ISP paths"></a><br>
-<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
+[![Lab 20A dual-ISP topology with campus VLANs, OSPF and BGP routing, and an IP SLA-tracked default route](encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg)](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md#lab-design)
 
 I combined **OSPF, eBGP, iBGP, IP SLA, object tracking, and floating static routing** to change the core’s default next hop when the primary provider probe failed and the core-facing link stayed up.
 

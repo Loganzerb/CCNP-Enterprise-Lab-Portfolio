@@ -8,9 +8,7 @@ The original 31-lab ENCOR Masterclass used separate exercises. This project uses
 
 ![Ten-node CML enterprise network with dual campus distribution, routed edges, branch and ISP links, and an IPsec-protected GRE overlay](topology.svg)
 
-![Blue, amber and green portfolio palette](../assets/topology-palette.svg)
-
-[Topology PNG](topology.png) · [Inventory, wiring and addressing](topology.md) · [Final verification matrix](verification.md) · [Progress tracker](progress.md)
+[Topology PNG](topology.png) · [Inventory, wiring and addressing](topology.md) · [Saved policies and evidence](engineering-details.md) · [Final verification matrix](verification.md) · [Progress tracker](progress.md)
 
 The December 5 checkpoint contains **five routers, three Layer 2 switches, two Alpine endpoints, and 14 physical links**. The independently drawn topology separates Ethernet wiring from the protected GRE overlay.
 

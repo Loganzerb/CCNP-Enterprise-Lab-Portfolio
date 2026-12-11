@@ -1,0 +1,122 @@
+{
+  "title": "Dual-ISP Enterprise WAN",
+  "subtitle": "OSPF and BGP connect two provider paths. IP SLA tracks the preferred default.",
+  "kicker": "SAVED CML TOPOLOGY",
+  "domains": [
+    {
+      "box": [32, 143, 1056, 147],
+      "labels": [
+        [52, 170, "CAMPUS ACCESS", "start", "green"],
+        [1068, 170, "VLAN 10 users · VLAN 20 servers", "end", "green"]
+      ]
+    },
+    {
+      "box": [32, 299, 1056, 233],
+      "labels": [
+        [52, 322, "ENTERPRISE ROUTING · AS 65000", "start", "blue"],
+        [1068, 322, "OSPF Area 0", "end", "blue"]
+      ]
+    },
+    {
+      "box": [32, 541, 1056, 162],
+      "labels": [
+        [560, 566, "SIMULATED ISP NETWORKS", "middle", "blue"]
+      ]
+    }
+  ],
+  "devices": {
+    "PC-USERS": [90, 188, 198, "VLAN 10 users"],
+    "SW1-ACCESS": [461, 188, 198, "Campus access"],
+    "PC-SERVERS": [832, 188, 198, "VLAN 20 servers"],
+    "R1-CORE": [461, 345, 198, "WAN core · Track 10"],
+    "R2-EDGE-A": [90, 437, 198, "Primary WAN edge"],
+    "R3-EDGE-B": [832, 437, 198, "Alternate WAN edge"],
+    "R4-ISP-A": [90, 623, 198, "Primary · AS 65100"],
+    "R5-ISP-B": [832, 623, 198, "Alternate · AS 65200"]
+  },
+  "routes": [
+    {
+      "from": "PC-USERS eth0",
+      "to": "SW1-ACCESS Gi0/1",
+      "path": "M288 221 H461",
+      "labels": [[374, 210, "10.20.10.0/24", "middle", "green"]]
+    },
+    {
+      "from": "PC-SERVERS eth0",
+      "to": "SW1-ACCESS Gi0/2",
+      "path": "M832 221 H659",
+      "labels": [[746, 210, "10.20.20.0/24", "middle", "green"]]
+    },
+    {
+      "from": "SW1-ACCESS Gi0/0",
+      "to": "R1-CORE Gi0/0",
+      "path": "M560 254 V345",
+      "labels": [[578, 283, "802.1Q trunk", "start", "green"]]
+    },
+    {
+      "from": "R1-CORE Gi0/1",
+      "to": "R2-EDGE-A Gi0/0",
+      "path": "M461 373 H189 V437",
+      "labels": [[325, 361, "10.20.12.0/30", "middle", "blue"]]
+    },
+    {
+      "from": "R1-CORE Gi0/2",
+      "to": "R3-EDGE-B Gi0/0",
+      "path": "M659 373 H931 V437",
+      "labels": [[795, 361, "10.20.13.0/30", "middle", "blue"]]
+    },
+    {
+      "from": "R2-EDGE-A Gi0/1",
+      "to": "R4-ISP-A Gi0/0",
+      "path": "M189 503 V623",
+      "labels": [
+        [208, 582, "eBGP · primary handoff", "start", "amber"],
+        [208, 605, "198.51.100.0/30", "start", "text"]
+      ]
+    },
+    {
+      "from": "R3-EDGE-B Gi0/1",
+      "to": "R5-ISP-B Gi0/0",
+      "path": "M931 503 V623",
+      "labels": [
+        [912, 582, "eBGP · alternate handoff", "end", "blue"],
+        [912, 605, "203.0.113.0/30", "end", "text"]
+      ]
+    },
+    {
+      "from": "R4-ISP-A Gi0/1",
+      "to": "R5-ISP-B Gi0/1",
+      "path": "M288 656 H832",
+      "labels": [[560, 645, "eBGP · 192.0.2.0/30", "middle", "blue"]]
+    },
+    {
+      "from": "R2-EDGE-A Lo0",
+      "to": "R3-EDGE-B Lo0",
+      "path": "M288 470 H832",
+      "labels": [[560, 457, "Loopback iBGP · AS 65000", "middle", "amber"]]
+    },
+    {
+      "from": "R1-CORE IP SLA 10",
+      "to": "R4-ISP-A Lo0",
+      "path": "M512 345 V332 H60 V651 H90",
+      "labels": [
+        [77, 575, "IP SLA 10", "start", "amber"],
+        [77, 598, "to 4.4.4.4", "start", "text"]
+      ]
+    }
+  ],
+  "legend_y": 733,
+  "legend": [
+    [52, "green", "Campus Ethernet", false],
+    [287, "blue", "OSPF / BGP Ethernet", false],
+    [557, "amber", "Primary handoff", false],
+    [791, "amber", "Logical session or probe", true]
+  ],
+  "verification": [
+    ["Provider return paths", "5/5 replies from each pinned ISP loopback"],
+    ["Primary default", "Track 10 Up · AD 1 via 10.20.12.2"],
+    ["Backup route selected", "Track 10 Down · AD 10 via 10.20.13.2 · Gi0/2"],
+    ["Primary recovered", "Track 10 Up · AD 1 via 10.20.12.2 · Gi0/1"]
+  ],
+  "verification_kicker": "CAPTURED RESULTS · BACKUP DELIVERY UNVERIFIED"
+}
