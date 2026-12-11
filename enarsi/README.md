@@ -6,9 +6,9 @@ Focused Cisco Modeling Labs (CML) scenarios that document fault isolation, corre
 |---|---|---|
 | [01 — Routing Fundamentals](01-routing-fundamentals/README.md) | Administrative distance, longest prefix match, recursive next-hop resolution, floating statics, RIB/FIB, and integrated troubleshooting | [Section performance dashboard](01-routing-fundamentals/performance.md) |
 | [02 — Route Filtering and Route Maps](02-route-filtering-and-route-maps/README.md) | EIGRP inbound filtering and eBGP import policy, including selective local preference and prefix rejection | [Section performance dashboard](02-route-filtering-and-route-maps/performance.md) |
-| [03 — Redistribution](03-redistribution/README.md) | OSPF and EIGRP redistribution in both directions, EIGRP seed delay, and OSPF E1 path selection | [Section performance dashboard · 3 of 9 complete](03-redistribution/performance.md) |
+| [03 — Redistribution](03-redistribution/README.md) | OSPF and EIGRP redistribution, seed metrics, E1/E2 path selection, RIB eligibility, selective policy and route tagging | [Section performance dashboard · 9 of 9 complete](03-redistribution/performance.md) |
 
-Across 16 completed drills, the cumulative score is **281/305 (92.1%)**. Sections 01 and 02 contributed **236/260** on first attempt and reached **260/260** after guided review. Section 03 contributed **45/45** under its revised 15-point rubric. RD-04 through RD-09 are pending.
+Across 22 completed drills, the cumulative lab score is **366/395 (92.7%)**. Sections 01 and 02 contributed **236/260** on first attempt and reached **260/260** after guided review. Section 03 contributed **130/135**.
 
 ## Coverage matrix
 
@@ -24,6 +24,12 @@ Across 16 completed drills, the cumulative score is **281/305 (92.1%)**. Section
 | Mutual redistribution | [RD-01](03-redistribution/RD-01/verification.md) | OSPF E2 and EIGRP external routes on opposite sides of R2, with sourced pings in both directions |
 | EIGRP external metric | [RD-02](03-redistribution/RD-02/verification.md) | R3’s reported distance and local metric after R2 changed the seed delay |
 | OSPF E1 path selection | [RD-03](03-redistribution/RD-03/verification.md) | Two Type 5 LSAs for the same prefix and R1’s installed route through R2 |
+| OSPF E2 tie-breaking | [RD-04](03-redistribution/RD-04/verification.md) | R1 selected R2 by forwarding cost after both ASBRs advertised external metric 20 |
+| Redistribution and RIB eligibility | [RD-05](03-redistribution/RD-05/verification.md) | Removing the competing static reinstated the OSPF route on R2 and restored redistribution |
+| Selective prefix admission | [RD-06](03-redistribution/RD-06/verification.md) | The restricted OSPF prefix stayed out of the EIGRP RIB and topology table |
+| Bidirectional redistribution | [RD-07](03-redistribution/RD-07/verification.md) | Both routing domains installed the reciprocal external routes after restoring the reverse direction |
+| Origin tags at two ASBRs | [RD-08](03-redistribution/RD-08/verification.md) | Both advertisements in each direction carried the correct origin tag |
+| Combined redistribution policy | [RD-09](03-redistribution/RD-09/verification.md) | Matching metrics, origin tags, two EIGRP successors, and an intentional restricted-prefix failure |
 
 Start with the initial YAML and the investigation brief in each drill. The corrected YAMLs are reconstructed from verified configuration changes and **have not been independently boot-tested**. Use the drill verification pages for the recorded live evidence.
 

@@ -21,10 +21,12 @@ I built these labs to understand how networks behave when configurations change 
 |---|---:|---:|---:|
 | [01 — Routing Fundamentals](enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
 | [02 — Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
-| [03 — Redistribution](enarsi/03-redistribution/performance.md) | 3 of 9 | 45/45 | — |
-| **Overall** | **16** | **281/305 (92.1%)** | — |
+| [03 — Redistribution](enarsi/03-redistribution/performance.md) | 9 | 130/135 | — |
+| **Overall** | **22** | **366/395 (92.7%)** | — |
 
-The cumulative score combines the first attempts from Sections 01 and 02 (236/260) with the three graded redistribution drills (45/45). Sections 01 and 02 reached 260/260 after guided review. [Section 03](enarsi/03-redistribution/README.md) uses a 15-point rubric. RD-04 through RD-09 are pending.
+The cumulative lab score combines the first attempts from Sections 01 and 02 (236/260) and the nine graded redistribution drills (130/135). Sections 01 and 02 reached 260/260 after guided review. The [Section 03 dashboard](enarsi/03-redistribution/performance.md) records the standalone theory assessment separately.
+
+[Download the full Section 03 package](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip)
 
 ## Integrated Enterprise Networking
 
