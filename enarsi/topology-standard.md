@@ -42,4 +42,18 @@ The automatic layouts cover two- and three-device chains and the four-device dua
 
 The genuine AAA workbench screenshot and four enterprise overviews keep their original files. A companion strip shows the three colors beside those originals on their GitHub pages. The portfolio banner and QoS measurements chart are outside the topology count. [AAA capture and evidence](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements chart](../encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)
 
-The 47 updated ENCOR figures carry a blue, amber and green footer. Their device and link styling, headings, supporting evidence panels and visual density vary by lab. The 19 earlier standalone PNG compositions from EIGRP through GRE/IPsec retain their original artwork above the footer. The other 28 ENCOR PNGs are 2× exports of their SVGs. [EtherChannel historical PNG](../06-ETHERCHANNEL/topology.png) · [EtherChannel final-export SVG](../06-ETHERCHANNEL/topology.svg)
+All 47 ENCOR explanatory figures use the RD-01 visual style. Each PNG is a 2× export of its current SVG, including the 19 standalone pairs whose earlier versions used different compositions. [EtherChannel SVG](../06-ETHERCHANNEL/topology.svg) · [EtherChannel PNG](../06-ETHERCHANNEL/topology.png)
+
+## Generate an ENCOR figure
+
+The ENCOR renderer reuses the ENARSI palette, typography and SVG primitives. Its device grid grows to fit campus and WAN layouts. Solid lines show physical connections or bundles, and dashed lines identify logical connections. Each figure gives the colors meanings specific to the lab. The verification table summarizes recorded results and identifies evidence limitations relevant to the figure.
+
+Update [ENCOR figure data](tools/encor-topology-data.json) against the saved configuration and evidence before regenerating a figure. Preserve the existing SVG and PNG paths, including the campus FHRP pair. The same dependencies and browser requirements apply as for ENARSI.
+
+```powershell
+python enarsi/tools/render_encor_topologies.py 06-ETHERCHANNEL/topology.svg
+python enarsi/tools/render_encor_topologies.py --check
+python enarsi/tools/render_encor_topologies.py --preview "$env:TEMP\encor-topology-preview"
+```
+
+Supply one or more repository-relative SVG paths to limit a run. An unrestricted check compares all 47 pairs with freshly rendered exports. Use the same browser build and font installation for byte-for-byte PNG checks. Previews use the width of a typical GitHub README content column.

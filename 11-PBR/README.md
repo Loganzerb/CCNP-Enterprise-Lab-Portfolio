@@ -29,7 +29,7 @@ Read [Case 03 — A deny match with zero policy-routing packets](troubleshooting
 
 ![PBR topology: R1 feeds R2, which can forward directly through R4 or through R3 and R4 to R5](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 | Device | Responsibility |
 |---|---|

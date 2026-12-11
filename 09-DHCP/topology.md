@@ -4,7 +4,7 @@ Two client networks share one DHCP server. DIST-SW provides the gateway for each
 
 ![DHCP topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 ## Devices and networks
 

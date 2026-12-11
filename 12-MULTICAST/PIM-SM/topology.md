@@ -4,7 +4,7 @@ The diamond separates the path toward the Rendezvous Point from the baseline pat
 
 ![Static-RP multicast topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG](topology.png)
 
 ## Auto-RP phase
 

@@ -2,7 +2,7 @@
 
 ![Completed VRF lab topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG](topology.png)
 
 ## Physical links
 

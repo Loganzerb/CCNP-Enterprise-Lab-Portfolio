@@ -1,25 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1572" role="img" aria-labelledby="title desc" width="1200" height="1572"><title id="title">BIDIR-PIM · Two possible forwarders on one source LAN</title><desc id="desc">Dedicated BIDIR topology with corrected physical roles: source Gi0/0 and R1 Gi0/1 and R2 Gi0/0 share an unmanaged switch on 10.10.10.0/24. R1 Gi0/0 connects to R3 Gi0/0 on 10.13.0.0/30; R2 Gi0/1 connects to R3 Gi0/1 on 10.23.0.0/30; R3 Gi0/2 connects to R4 Gi0/0 on 10.34.0.0/30; R3 Gi0/3 connects to receiver Gi0/0 on 10.30.30.0/24. R4 loopback 4.4.4.4/32 is the RPA for final group selector 239.100.100.0/24 and test group 239.100.100.100. Original source-LAN DF is R1 with total RPA metric 12; R1 uplink OSPF cost changes from 10 to 50 and total metric becomes 52, while R2 stays at 32 and becomes DF. R2 is PIM DR in both captured states. Green identifies the original R1 DF branch, cyan R2’s later DF branch and receiver LAN, and gold the RPA direction. Both branches are physical wiring; role highlights combine separate observations. The later post-change test recorded 29/30 replies, not transition loss. A rollback to R1 cost 10 was proposed but not captured. R1 retained descriptions lag behind the corrected wiring; the addresses and adjacency evidence determine the actual ports.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-.green {stroke:#74d9b0} .violet {stroke:#b7a3db}
-</style><rect class="bg" width="1200" height="1510"/><text x="48" y="59" class="heading">BIDIR-PIM · Two possible forwarders on one source LAN</text><text x="48" y="94" class="subtitle">Six IOSv nodes and an unmanaged switch · Two captured DF stages</text><polyline points="600,290 600,350" class="link cyan"/><polyline points="480,465 210,620" class="link green"/><polyline points="720,465 990,620" class="link cyan"/><polyline points="210,760 470,950" class="link green"/><polyline points="990,760 730,950" class="link cyan"/><polyline points="500,1090 260,1170" class="link gold"/><polyline points="700,1090 960,1170" class="link cyan"/><rect x="450" y="150" width="300" height="140" rx="12" class="card"/><path d="M468 151H732" class="accent cyan"/><rect x="450" y="350" width="300" height="115" rx="12" class="card"/><path d="M468 351H732" class="accent cyan"/><rect x="60" y="620" width="300" height="140" rx="12" class="card"/><path d="M78 621H342" class="accent green"/><rect x="840" y="620" width="300" height="140" rx="12" class="card"/><path d="M858 621H1122" class="accent cyan"/><rect x="450" y="950" width="300" height="140" rx="12" class="card"/><path d="M468 951H732" class="accent cyan"/><rect x="80" y="1170" width="300" height="140" rx="12" class="card"/><path d="M98 1171H362" class="accent gold"/><rect x="820" y="1170" width="300" height="140" rx="12" class="card"/><path d="M838 1171H1102" class="accent cyan"/><rect x="430" y="580" width="340" height="245" rx="10" class="note"/><rect x="48" y="1371" width="1104" height="114" rx="8" class="note"/><rect x="627.15" y="301" width="65.7" height="28" rx="3" fill="#061e32"/><text x="660" y="322" class="port" text-anchor="middle">Gi0/0</text><rect x="177.15" y="584" width="65.7" height="28" rx="3" fill="#061e32"/><text x="210" y="605" class="port" text-anchor="middle">Gi0/1</text><rect x="957.15" y="584" width="65.7" height="28" rx="3" fill="#061e32"/><text x="990" y="605" class="port" text-anchor="middle">Gi0/0</text><rect x="207.15" y="784" width="65.7" height="28" rx="3" fill="#061e32"/><text x="240" y="805" class="port" text-anchor="middle">Gi0/0</text><rect x="397.15" y="914" width="65.7" height="28" rx="3" fill="#061e32"/><text x="430" y="935" class="port" text-anchor="middle">Gi0/0</text><rect x="927.15" y="784" width="65.7" height="28" rx="3" fill="#061e32"/><text x="960" y="805" class="port" text-anchor="middle">Gi0/1</text><rect x="737.15" y="914" width="65.7" height="28" rx="3" fill="#061e32"/><text x="770" y="935" class="port" text-anchor="middle">Gi0/1</text><rect x="387.15" y="1096" width="65.7" height="28" rx="3" fill="#061e32"/><text x="420" y="1117" class="port" text-anchor="middle">Gi0/2</text><rect x="297.15" y="1137" width="65.7" height="28" rx="3" fill="#061e32"/><text x="330" y="1158" class="port" text-anchor="middle">Gi0/0</text><rect x="747.15" y="1096" width="65.7" height="28" rx="3" fill="#061e32"/><text x="780" y="1117" class="port" text-anchor="middle">Gi0/3</text><rect x="837.15" y="1137" width="65.7" height="28" rx="3" fill="#061e32"/><text x="870" y="1158" class="port" text-anchor="middle">Gi0/0</text><rect x="100.58" y="856" width="138.84" height="29" rx="3" fill="#061e32"/><text x="170" y="878" class="small" text-anchor="middle">10.13.0.0/30</text><rect x="960.58" y="856" width="138.84" height="29" rx="3" fill="#061e32"/><text x="1030" y="878" class="small" text-anchor="middle">10.23.0.0/30</text><rect x="115.58" y="1096" width="138.84" height="29" rx="3" fill="#061e32"/><text x="185" y="1118" class="small" text-anchor="middle">10.34.0.0/30</text><rect x="940.545" y="1096" width="148.91" height="29" rx="3" fill="#061e32"/><text x="1015" y="1118" class="small" text-anchor="middle">10.30.30.0/24</text><text x="600.0" y="186" class="device" text-anchor="middle" style="font-size:24px">SRC-HOST</text><text x="600.0" y="216" class="label" text-anchor="middle">10.10.10.100/24</text><text x="600.0" y="243" class="label" text-anchor="middle">IOSv endpoint · Gi0/0</text><text x="600.0" y="270" class="label" text-anchor="middle">Gateway · 10.10.10.1</text><text x="600.0" y="386" class="device" text-anchor="middle" style="font-size:24px">Unmanaged switch</text><text x="600.0" y="416" class="label" text-anchor="middle">Shared source LAN</text><text x="600.0" y="443" class="label" text-anchor="middle">10.10.10.0/24</text><text x="210.0" y="656" class="device" text-anchor="middle" style="font-size:24px">R1-DF-A</text><text x="210.0" y="686" class="label" text-anchor="middle">Source LAN · 10.10.10.1</text><text x="210.0" y="713" class="label" text-anchor="middle">Original source-LAN DF</text><text x="210.0" y="740" class="label" text-anchor="middle">Corrected LAN port · Gi0/1</text><text x="990.0" y="656" class="device" text-anchor="middle" style="font-size:24px">R2-DF-B</text><text x="990.0" y="686" class="label" text-anchor="middle">Source LAN · 10.10.10.2</text><text x="990.0" y="713" class="label" text-anchor="middle">PIM DR; later source-LAN DF</text><text x="990.0" y="740" class="label" text-anchor="middle">Source LAN port · Gi0/0</text><text x="600.0" y="986" class="device" text-anchor="middle" style="font-size:24px">R3-BRANCH</text><text x="600.0" y="1016" class="label" text-anchor="middle">Receiver branch</text><text x="600.0" y="1043" class="label" text-anchor="middle">Bidir-Upstream · Gi0/2</text><text x="600.0" y="1070" class="label" text-anchor="middle">Receiver gateway · 10.30.30.1</text><text x="230.0" y="1206" class="device" text-anchor="middle" style="font-size:24px">R4-RPA</text><text x="230.0" y="1236" class="label" text-anchor="middle">RPA · 4.4.4.4/32</text><text x="230.0" y="1263" class="label" text-anchor="middle">Lo0 supplies the RPA</text><text x="230.0" y="1290" class="label" text-anchor="middle">Gi0/0 toward R3</text><text x="970.0" y="1206" class="device" text-anchor="middle" style="font-size:24px">RCV-HOST</text><text x="970.0" y="1236" class="label" text-anchor="middle">10.30.30.100/24</text><text x="970.0" y="1263" class="label" text-anchor="middle">IOSv receiver · Gi0/0</text><text x="970.0" y="1290" class="label" text-anchor="middle">Gateway · 10.30.30.1</text><text x="452" y="614" class="note-heading" text-anchor="start">Two captured DF stages</text><text x="452" y="644" class="small" text-anchor="start">Original: R1 DF · metric 12</text><text x="452" y="671" class="small" text-anchor="start">Later: R1 metric 52; R2 · 32</text><text x="452" y="698" class="small" text-anchor="start">R2 becomes DF; remains DR</text><text x="452" y="725" class="small" text-anchor="start">R1 uplink cost · 10 → 50</text><text x="452" y="752" class="small" text-anchor="start">Rollback was not captured</text><text x="70" y="1403" class="small" text-anchor="start">Group · 239.100.100.100 · RPA · 4.4.4.4 · Final selector · 239.100.100.0/24</text><text x="70" y="1431" class="small" text-anchor="start">Green: original R1 branch · Cyan: later R2 branch / receiver LAN · Gold: RPA direction</text><text x="70" y="1459" class="small" text-anchor="start">Post-change test: 29/30 replies; transition loss was not measured. Corrected ports shown.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1510" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1511H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1529" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1529" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1529" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1547" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1286" viewBox="0 0 1120 1286" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Bidirectional PIM and DF election</title>
+<desc id="diagram-desc">Two routers share the source LAN, and a cost change moves its designated forwarder while receiver delivery still branches at R3. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1286" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  12 MULTICAST</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Bidirectional PIM and DF election</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Two routers share the source LAN, and a cost change moves its designated forwarder while receiver delivery still branches at R3.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Shared and receiver links</text>
+<rect x="234" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="245" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Initial DF branch</text>
+<rect x="378" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="389" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Final DF branch</text>
+<polyline points="282,586 448,586" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,586 448,586" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="586" r="3.5" fill="#9ccbfa"/>
+<circle cx="448" cy="586" r="3.5" fill="#9ccbfa"/>
+<polyline points="560,484 560,388 538,388 538,372" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,484 560,388 538,388 538,372" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="484" r="3.5" fill="#f5bc75"/>
+<circle cx="538" cy="372" r="3.5" fill="#f5bc75"/>
+<polyline points="560,687 560,783 538,783 538,799" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,687 560,783 538,783 538,799" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="687" r="3.5" fill="#8bdeb9"/>
+<circle cx="538" cy="799" r="3.5" fill="#8bdeb9"/>
+<polyline points="582,372 582,468 928,468 928,484" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,372 582,468 928,468 928,484" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="372" r="3.5" fill="#f5bc75"/>
+<circle cx="928" cy="484" r="3.5" fill="#f5bc75"/>
+<polyline points="582,799 582,703 928,703 928,687" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,799 582,703 928,703 928,687" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="799" r="3.5" fill="#8bdeb9"/>
+<circle cx="928" cy="687" r="3.5" fill="#8bdeb9"/>
+<polyline points="972,484 972,388 950,388 950,372" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="972,484 972,388 950,388 950,372" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="972" cy="484" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="372" r="3.5" fill="#9ccbfa"/>
+<polyline points="972,687 972,783 950,783 950,799" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="972,687 972,783 950,783 950,799" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="972" cy="687" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="799" r="3.5" fill="#9ccbfa"/>
+<rect x="314.0" y="574" width="102" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="591" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Source LAN</text>
+<rect x="419.5" y="424" width="131" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="485" y="441" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 · Initial DF</text>
+<rect x="423.5" y="723" width="127" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="487" y="740" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/0 · Final DF</text>
+<rect x="695.5" y="456" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="473" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
+<rect x="698.0" y="691" width="114" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="708" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/1 ↔ Gi0/1</text>
+<rect x="833.0" y="424" width="130" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="898" y="441" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">BIDIR upstream</text>
+<rect x="849.5" y="723" width="113" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="906" y="740" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Receiver LAN</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="156" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-DF-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Initial designated</text>
+<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">forwarder</text>
+<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.0.1/30</text>
+<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.1/24</text>
+<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+</g>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="182" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="156" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-RPA</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Rendezvous-point</text>
+<text x="18" y="85" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">address</text>
+<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.0.2/30</text>
+<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4.4.4.4/32</text>
+</g>
+<g transform="translate(58 484)">
+<rect x="0" y="0" width="224" height="203" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="177" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SRC-HOST</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Multicast sender</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.100/24</text>
+</g>
+<g transform="translate(448 484)">
+<rect x="0" y="0" width="224" height="203" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="177" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">Source LAN switch</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Unmanaged Ethernet</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Segment</text>
+<text x="89" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.0/24</text>
+</g>
+<g transform="translate(838 484)">
+<rect x="0" y="0" width="224" height="203" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="177" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Receiver branch router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.0.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.23.0.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.0.1/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.1/24</text>
+<text x="18" y="180" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="180" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3/32</text>
+</g>
+<g transform="translate(448 799)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-DF-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">PIM DR and final DF</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.2/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.23.0.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+</g>
+<g transform="translate(838 799)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">RCV-HOST</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Multicast receiver</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.100/24</text>
+</g>
+<text x="32" y="1030" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1030" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1048" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1071" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1071" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1085" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1108" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Designated forwarder</text>
+<text x="344" y="1108" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">After the OSPF cost change, both DF tables selected R2 at 10.10.10.2.</text>
+<rect x="32" y="1124" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1147" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Receiver tree</text>
+<text x="344" y="1147" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R3 retained (*,239.100.100.100) with Gi0/3 toward the receiver.</text>
+<rect x="32" y="1163" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1186" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Delivery after change</text>
+<text x="344" y="1186" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The completed 30-probe test recorded 29 replies from 10.30.30.100.</text>
+<text x="44" y="1226" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The probe ran after the DF change. The record does not measure traffic loss during the transition.</text>
+<text x="32" y="1256" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/04-df-transition.md"><text x="172" y="1256" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/04-df-transition.md</text></a>
 </g>
 </svg>

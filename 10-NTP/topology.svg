@@ -1,24 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1142" role="img" aria-labelledby="title desc" width="1600" height="1142"><title id="title">10 / NTP hierarchy and recovery</title><desc id="desc">R1 connects directly to R2. R2, R3 and R4 share VLAN 1 through SW1. R1 is a local stratum-1 source and R4 is a local stratum-3 source. R2 has both configured; R3 uses only R2. R3 Loopback0 and R2 return route were later additions.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-</style><rect class="bg" width="1600" height="1080"/><text x="48" y="59" class="heading">10 / NTP hierarchy and recovery</text><text x="48" y="94" class="subtitle">Physical wiring stays fixed while time-source and return-route state change</text><polyline points="415,265 1135,265" class="link cyan"/><polyline points="1195,380 985,485" class="link cyan"/><polyline points="450,758 660,600" class="link cyan"/><polyline points="1135,758 935,600" class="link gold"/><rect x="65" y="180" width="350" height="175" rx="12" class="card"/><path d="M83 181H397" class="accent cyan"/><rect x="1135" y="180" width="400" height="200" rx="12" class="card"/><path d="M1153 181H1517" class="accent cyan"/><rect x="615" y="440" width="370" height="160" rx="12" class="card"/><path d="M633 441H967" class="accent cyan"/><rect x="65" y="700" width="385" height="185" rx="12" class="card"/><path d="M83 701H432" class="accent cyan"/><rect x="1135" y="700" width="400" height="185" rx="12" class="card"/><path d="M1153 701H1517" class="accent gold"/><rect x="535" y="700" width="520" height="185" rx="10" class="note"/><rect x="48" y="941" width="1504" height="114" rx="8" class="note"/><text x="240.0" y="216" class="device" text-anchor="middle" style="font-size:28px">R1-NTP-SOURCE-A</text><text x="240.0" y="246" class="label" text-anchor="middle" style="font-size:22px">Local clock: ntp master 1</text><text x="240.0" y="273" class="label" text-anchor="middle" style="font-size:22px">Gi0/0: 10.12.0.1/30</text><text x="240.0" y="300" class="label" text-anchor="middle" style="font-size:22px">Route 10.20.0.0/24 via R2</text><text x="1335.0" y="216" class="device" text-anchor="middle" style="font-size:28px">R2-NTP-CORE</text><text x="1335.0" y="246" class="label" text-anchor="middle" style="font-size:22px">Gi0/0: 10.12.0.2/30</text><text x="1335.0" y="273" class="label" text-anchor="middle" style="font-size:22px">Gi0/1: 10.20.0.1/24</text><text x="1335.0" y="300" class="label" text-anchor="middle" style="font-size:22px">Servers: 10.12.0.1 and 10.20.0.4</text><text x="1335.0" y="327" class="label" text-anchor="middle" style="font-size:22px">Distributes time to R3</text><text x="800.0" y="476" class="device" text-anchor="middle" style="font-size:28px">SW1-NTP-ACCESS</text><text x="800.0" y="506" class="label" text-anchor="middle" style="font-size:22px">Layer 2 access switch / VLAN 1</text><text x="800.0" y="533" class="label" text-anchor="middle" style="font-size:22px">Shared LAN: 10.20.0.0/24</text><text x="800.0" y="560" class="label" text-anchor="middle" style="font-size:22px">Gi0/3 unused and shut down</text><text x="257.5" y="736" class="device" text-anchor="middle" style="font-size:28px">R3-NTP-CLIENT</text><text x="257.5" y="766" class="label" text-anchor="middle" style="font-size:22px">Gi0/0: 10.20.0.3/24</text><text x="257.5" y="793" class="label" text-anchor="middle" style="font-size:22px">Only NTP server: 10.20.0.1</text><text x="257.5" y="820" class="label" text-anchor="middle" style="font-size:22px">Default via 10.20.0.1</text><text x="257.5" y="847" class="label" text-anchor="middle" style="font-size:22px">Later Lo0: 3.3.3.3/32</text><text x="1335.0" y="736" class="device" text-anchor="middle" style="font-size:28px">R4-NTP-SOURCE-B</text><text x="1335.0" y="766" class="label" text-anchor="middle" style="font-size:22px">Local clock: ntp master 3</text><text x="1335.0" y="793" class="label" text-anchor="middle" style="font-size:22px">Gi0/0: 10.20.0.4/24</text><text x="1335.0" y="820" class="label" text-anchor="middle" style="font-size:22px">Default via 10.20.0.1</text><rect x="696.04" y="210" width="157.92000000000002" height="32" rx="3" fill="#061e32"/><text x="775" y="235" class="port" text-anchor="middle" style="font-size:22px">10.12.0.0/30</text><text x="435" y="296" class="port" text-anchor="start" style="font-size:22px">Gi0/0</text><text x="1115" y="296" class="port" text-anchor="end" style="font-size:22px">Gi0/0</text><rect x="1170" y="395" width="111.28" height="32" rx="3" fill="#061e32"/><text x="1170" y="420" class="port" text-anchor="start" style="font-size:22px">R2 Gi0/1</text><rect x="1060" y="477" width="111.28" height="32" rx="3" fill="#061e32"/><text x="1060" y="502" class="port" text-anchor="start" style="font-size:22px">SW Gi0/0</text><rect x="326.72" y="657" width="111.28" height="32" rx="3" fill="#061e32"/><text x="438" y="682" class="port" text-anchor="end" style="font-size:22px">R3 Gi0/0</text><rect x="632" y="618" width="111.28" height="32" rx="3" fill="#061e32"/><text x="632" y="643" class="port" text-anchor="start" style="font-size:22px">SW Gi0/1</text><rect x="1155" y="657" width="111.28" height="32" rx="3" fill="#061e32"/><text x="1155" y="682" class="port" text-anchor="start" style="font-size:22px">R4 Gi0/0</text><rect x="836.72" y="618" width="111.28" height="32" rx="3" fill="#061e32"/><text x="948" y="643" class="port" text-anchor="end" style="font-size:22px">SW Gi0/2</text><text x="557" y="734" class="note-heading" text-anchor="start" style="font-size:22px">LATER SOURCE-ADDRESS EXERCISE</text><text x="557" y="764" class="small" text-anchor="start" style="font-size:22px">R3 sources NTP from Loopback0 3.3.3.3/32.</text><text x="557" y="791" class="small" text-anchor="start" style="font-size:22px">R2 return route: 3.3.3.3/32 via 10.20.0.3</text><text x="557" y="818" class="small" text-anchor="start" style="font-size:22px">Temporary UDP/123 filter: R2 Gi0/1 inbound</text><text x="557" y="845" class="small" text-anchor="start" style="font-size:22px">Cleanup retains Lo0 and /32; filter removed.</text><text x="70" y="973" class="small" text-anchor="start" style="font-size:22px">Recorded timing paths: initial R1 → R2 → R3 (strata 1 → 2 → 3); backup R4 → R2 → R3 (3 → 4 → 5).</text><text x="70" y="1001" class="small" text-anchor="start" style="font-size:22px">Timing arrows are relationships, not cables. SW1 is not an NTP participant. Both sources use local lab clocks.</text><text x="70" y="1029" class="small" text-anchor="start" style="font-size:22px">Export predates loopback/ACL stages; final post-ACL clock-status capture was not retained.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1080" width="1600" height="62" fill="#101e30"/>
-<path d="M0 1081H1600" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1099" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1099" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1099" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1117" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1223" viewBox="0 0 1120 1223" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">NTP hierarchy and source recovery</title>
+<desc id="diagram-desc">Primary and backup local clocks supply R2, which distributes time to a client over a shared LAN. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1223" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  10 NTP</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">NTP hierarchy and source recovery</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Primary and backup local clocks supply R2, which distributes time to a client over a shared LAN.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Local time sources</text>
+<rect x="190" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="201" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Time distribution router</text>
+<rect x="385" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="396" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Shared LAN and client</text>
+<polyline points="282,553 448,553" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,553 448,553" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="553" r="3.5" fill="#9ccbfa"/>
+<circle cx="448" cy="553" r="3.5" fill="#9ccbfa"/>
+<polyline points="672,553 838,553" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,553 838,553" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="553" r="3.5" fill="#8bdeb9"/>
+<circle cx="838" cy="553" r="3.5" fill="#8bdeb9"/>
+<polyline points="950,461 950,349" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,461 950,349" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="461" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="349" r="3.5" fill="#8bdeb9"/>
+<polyline points="950,646 950,758" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,646 950,758" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="646" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="758" r="3.5" fill="#8bdeb9"/>
+<rect x="305.5" y="541" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="558" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
+<rect x="697.0" y="541" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="558" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="959.0" y="393" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1017" y="410" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="958.5" y="690" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1018" y="707" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ Gi0/0</text>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-NTP-CLIENT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Downstream time client</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.0.3/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">NTP server</text>
+<text x="103" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.0.1</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Later Lo0</text>
+<text x="91" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3/32</text>
+</g>
+<g transform="translate(58 461)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="19" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-NTP-SOURCE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Primary local clock</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.0.1/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">NTP master</text>
+<text x="108" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Stratum 1</text>
+</g>
+<g transform="translate(448 461)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-NTP-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Time distribution</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.0.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.0.1/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">NTP servers</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.0.1 · 10.20.0.4</text>
+</g>
+<g transform="translate(838 461)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-NTP-ACCESS</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Layer 2 access switch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">VLAN 1 LAN</text>
+<text x="111" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.0.0/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Unused</text>
+<text x="80" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/3 · shut down</text>
+</g>
+<g transform="translate(838 758)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-NTP-SOURCE-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Backup local clock</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.0.4/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">NTP master</text>
+<text x="108" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Stratum 3</text>
+</g>
+<text x="32" y="967" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="967" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="985" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1008" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1008" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1022" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1045" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Synchronized hierarchy</text>
+<text x="344" y="1045" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Recorded strata were R1 → R2 → R3 at 1 → 2 → 3 and backup R4 → R2 → R3 at 3 → 4 → 5.</text>
+<rect x="32" y="1061" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1084" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Later Lo0 source</text>
+<text x="344" y="1084" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R3 source ping improved from 0/5 to 5/5 after R2 installed the 3.3.3.3/32 return route.</text>
+<rect x="32" y="1100" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1123" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">UDP/123 repair</text>
+<text x="344" y="1123" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Association reach began rebuilding after the filter repair.</text>
+<text x="44" y="1163" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The export predates the loopback and ACL stages. The later repairs lack a final synchronized-status capture.</text>
+<text x="32" y="1193" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="topology.md"><text x="172" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
+<a href="CCNP_MASTERCLASS_LAB_September_18th.yaml"><text x="283" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CCNP_MASTERCLASS_LAB_September_18th.yaml</text></a>
+<a href="verification/README.md"><text x="632" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

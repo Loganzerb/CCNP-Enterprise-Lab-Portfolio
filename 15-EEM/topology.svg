@@ -1,24 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 852" role="img" aria-labelledby="title desc" width="1200" height="852"><title id="title">15 / Embedded Event Manager</title><desc id="desc">EEM-R1 is a CSR1000v router using GigabitEthernet1 10.66.12.1/30. One physical link connects it to R2-PEER, an IOSv router using GigabitEthernet0/0 10.66.12.2/30. The link subnet is 10.66.12.0/30. EEM applets execute locally on EEM-R1. The retained applets are GI1-DOWN-ALERT and MANUAL-DIAG; watchdog and CLI fault tests were temporary.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-</style><rect class="bg" width="1200" height="790"/><text x="48" y="59" class="heading">15 / Embedded Event Manager</text><text x="48" y="94" class="subtitle">Local event detection and diagnostics in a two-router CML lab</text><polyline points="455,290 745,290" class="link cyan"/><rect x="65" y="185" width="390" height="220" rx="12" class="card"/><path d="M83 186H437" class="accent cyan"/><rect x="745" y="185" width="390" height="220" rx="12" class="card"/><path d="M763 186H1117" class="accent gold"/><rect x="65" y="455" width="510" height="175" rx="10" class="note"/><rect x="605" y="455" width="530" height="175" rx="10" class="note"/><rect x="48" y="679" width="1104" height="86" rx="8" class="note"/><text x="260.0" y="221" class="device" text-anchor="middle" style="font-size:24px">EEM-R1</text><text x="260.0" y="251" class="label" text-anchor="middle">CSR1000v / IOS XE 17.3.2</text><text x="260.0" y="278" class="label" text-anchor="middle">Gi1: 10.66.12.1/30</text><text x="260.0" y="305" class="label" text-anchor="middle">Local event detectors and CLI actions</text><text x="940.0" y="221" class="device" text-anchor="middle" style="font-size:24px">R2-PEER</text><text x="940.0" y="251" class="label" text-anchor="middle">IOSv / IOS 15.9</text><text x="940.0" y="278" class="label" text-anchor="middle">Gi0/0: 10.66.12.2/30</text><text x="940.0" y="305" class="label" text-anchor="middle">Connectivity peer / testbed endpoint</text><text x="600" y="258" class="label" text-anchor="middle">10.66.12.0/30</text><text x="478" y="324" class="port" text-anchor="start">Gi1</text><text x="722" y="324" class="port" text-anchor="end">Gi0/0</text><text x="600" y="360" class="small" text-anchor="middle">One physical link</text><text x="87" y="489" class="note-heading" text-anchor="start">RETAINED / GI1-DOWN-ALERT</text><text x="87" y="519" class="small" text-anchor="start">Gi1 line-protocol down syslog → event detector</text><text x="87" y="546" class="small" text-anchor="start">Local CLI interface check → $_cli_result → syslog</text><text x="627" y="489" class="note-heading" text-anchor="start">RETAINED / MANUAL-DIAG</text><text x="627" y="519" class="small" text-anchor="start">Administrator runs the event none applet.</text><text x="627" y="546" class="small" text-anchor="start">Local CLI output → console puts + completion syslog</text><text x="70" y="711" class="small" text-anchor="start">Watchdog, syslog-pattern fault and CLI event exercises used temporary policies removed from the final export.</text><text x="70" y="739" class="small" text-anchor="start">All EEM actions execute on EEM-R1; R2-PEER supplies the connected peer used in this lab.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="790" width="1200" height="62" fill="#101e30"/>
-<path d="M0 791H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="809" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="809" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="809" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="827" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="677" viewBox="0 0 1120 677" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Embedded Event Manager diagnostics</title>
+<desc id="diagram-desc">EEM-R1 runs local diagnostic applets after a Gi1 down event or on manual invocation. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="677" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  15 EEM</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Embedded Event Manager diagnostics</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">EEM-R1 runs local diagnostic applets after a Gi1 down event or on manual invocation.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Routed test link</text>
+<rect x="171" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="182" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Local event policy</text>
+<rect x="325" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="336" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Lab peer</text>
+<polyline points="372,270 748,270" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,270 748,270" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="270" r="3.5" fill="#9ccbfa"/>
+<circle cx="748" cy="270" r="3.5" fill="#9ccbfa"/>
+<rect x="509.5" y="258" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="275" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi1 ↔ Gi0/0</text>
+<g transform="translate(148 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">EEM-R1</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Local EEM execution</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.66.12.1/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Syslog</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">GI1-DOWN-ALERT</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Manual</text>
+<text x="79" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">MANUAL-DIAG</text>
+</g>
+<g transform="translate(748 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-PEER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Connected test peer</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.66.12.2/30</text>
+</g>
+<text x="32" y="421" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="421" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="439" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="462" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="462" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="476" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="499" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Syslog action (captured)</text>
+<text x="344" y="499" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">After a Gi1 line-protocol down message, the applet logged Gi1 status and address.</text>
+<rect x="32" y="515" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="538" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Manual action (reported)</text>
+<text x="344" y="538" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">MANUAL-DIAG displayed an interface summary and logged completion.</text>
+<rect x="32" y="554" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="577" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Watchdog (captured)</text>
+<text x="344" y="577" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Three supplied trigger times were roughly 60 seconds apart.</text>
+<text x="44" y="617" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The watchdog applet was temporary. The original peer reachability had no retained ping transcript.</text>
+<text x="32" y="647" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="647" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

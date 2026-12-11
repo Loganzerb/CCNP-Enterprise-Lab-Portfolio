@@ -2,7 +2,7 @@
 
 ![BIDIR topology with competing source-LAN routers and receiver branch](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG](topology.png)
 
 Six IOSv nodes and one unmanaged switch form a dedicated lab. R1 and R2 share the source LAN and have separate uplinks to R3. R3 connects both the receiver and R4's RPA. This makes DF selection visible without changing the receiver's attachment.
 
@@ -22,7 +22,7 @@ R1–R4 use Loopback0 addresses `1.1.1.1` through `4.4.4.4`. OSPF area 0 supplie
 
 ## Read the diagram
 
-The drawing shows corrected wiring and both possible source branches. Green is R1's original DF branch; cyan is R2's branch after the metric change; gold points toward the RPA. R2 is PIM DR in both captured states. Receiver delivery branches at R3, while R3 also lists Gi0/2 as Bidir-Upstream.
+The drawing shows corrected wiring and both possible source branches. Amber marks R1's initial DF branch, green marks R2's branch after the metric change, and blue marks the endpoints and upstream link toward the RPA. R2 is PIM DR in both captured states. Receiver delivery branches at R3, while R3 also lists Gi0/2 as Bidir-Upstream.
 
 R1's real interface placement differs from the first setup draft. Its captured descriptions still reflect that older draft; use the address and adjacency evidence to identify the actual links.
 

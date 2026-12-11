@@ -99,8 +99,8 @@ All 80 console-capture files are unchanged byte for byte. The cleanup note retai
 | `fhrp/vrrp/README.md` | [VRRP guide](vrrp.md) | Substantive content and excerpts retained; headings and links updated |
 | `fhrp/glbp/README.md` | [GLBP guide](glbp.md) | Substantive content and excerpts retained; headings and links updated |
 | Three `fhrp/troubleshooting/0N-.../README.md` files | [Troubleshooting](../troubleshooting/) | Renamed to descriptive `scenario-N-...md` files |
-| `fhrp/assets/fhrp-campus-topology.png` | [Campus topology](../topology.png) | Original illustration with portfolio footer |
-| `fhrp/assets/glbp-topology.png` | [GLBP topology](../topology-glbp.png) | Original illustration with portfolio footer |
+| `fhrp/assets/fhrp-campus-topology.png` | [Campus topology](../topology.png) | Historical source for the modernized illustration |
+| `fhrp/assets/glbp-topology.png` | [GLBP topology](../topology-glbp.png) | Historical source for the modernized illustration |
 | `fhrp/assets/topology-prompts.md` | Omitted from published module | Image-generation briefs are production notes, not lab evidence; the supplied ZIP remains the original source |
 
 [Verification index](README.md)

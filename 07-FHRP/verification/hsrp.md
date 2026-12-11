@@ -13,7 +13,7 @@ The campus exercises connect Active/Standby placement to the upstream path that 
 
 ![Campus topology](../topology-campus.svg)
 
-[Original campus PNG](../topology.png)
+[Campus topology PNG (2×)](../topology.png)
 
 ## Design objective
 

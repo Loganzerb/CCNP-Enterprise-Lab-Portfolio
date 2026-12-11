@@ -17,7 +17,7 @@ The combined delayed-recovery capture still recorded **70/78 replies and 10% rep
 
 The [campus topology](../topology-campus.svg) was reused for this phase: VLAN 20 used VRRP in place of its earlier HSRP group.
 
-[Original campus PNG](../topology.png)
+[Campus topology PNG (2×)](../topology.png)
 
 ## Design objective
 

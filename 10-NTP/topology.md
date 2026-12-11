@@ -2,7 +2,7 @@
 
 ![NTP lab topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 Four routers and one Layer 2 switch form two IP networks. The graphic shows physical wiring and includes the Loopback0 address added in the later troubleshooting exercises.
 

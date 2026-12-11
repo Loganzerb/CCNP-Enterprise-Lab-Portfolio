@@ -1,103 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 783" role="img" aria-labelledby="title desc" width="1200" height="783">
-<title id="title">15 / FLEXIBLE NETFLOW</title>
-<desc id="desc">PC1 eth0 connects to SW3-ACCESS Gi0/3. SW3 Gi0/2 connects to R1-CORE Gi1, where the IPv4 monitor observes ingress. R1 Loopback0 at 1.1.1.1 sources NetFlow v9 export to PC2 at 10.30.40.100 on UDP 2055. The dashed export path crosses the routed lab. R4-BRANCH Gi0/2 connects to PC2 eth0. Router-side cache, aging and export counters were verified. Collector reception and decoding were not tested.</desc>
-<style>
-svg {font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
-.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
-.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
-</style>
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
-    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
-  </marker>
-</defs>
-<rect class="bg" width="1200" height="721"/>
-<text x="48" y="60" class="heading" text-anchor="start">15 / FLEXIBLE NETFLOW</text>
-<text x="48" y="96" class="subtitle" text-anchor="start">IPv4 flow collection at campus ingress and export toward the branch server</text>
-<path d="M49 129H86" class="link"/>
-<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
-<path d="M247 129H284" class="logical"/>
-<text x="295" y="135" class="small" text-anchor="start">Logical export path</text>
-<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
-<g class="physical-link" id="l7" data-a="PC1-CLIENT:eth0" data-b="SW3-ACCESS:Gi0/3">
-<title>PC1-CLIENT:eth0 to SW3-ACCESS:Gi0/3</title>
-<path d="M302 233H473" class="link"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1000" viewBox="0 0 1120 1000" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Flexible NetFlow</title>
+<desc id="diagram-desc">R1 monitors IPv4 campus ingress and exports aged flow records to the PC2 branch endpoint. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1000" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Flexible NetFlow</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R1 monitors IPv4 campus ingress and exports aged flow records to the PC2 branch endpoint.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Physical campus links</text>
+<rect x="210" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="221" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Monitor and export</text>
+<rect x="377" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="388" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Branch endpoint</text>
+<path d="M522 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="549" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="282,294 448,294" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,294 448,294" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="294" r="3.5" fill="#9ccbfa"/>
+<circle cx="448" cy="294" r="3.5" fill="#9ccbfa"/>
+<polyline points="672,294 838,294" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,294 838,294" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="294" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="294" r="3.5" fill="#9ccbfa"/>
+<polyline points="950,397 950,509" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,397 950,509" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="950" cy="397" r="3.5" fill="#f5bc75"/>
+<circle cx="950" cy="509" r="3.5" fill="#f5bc75"/>
+<polyline points="672,591 838,591" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,591 838,591" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="591" r="3.5" fill="#8bdeb9"/>
+<circle cx="838" cy="591" r="3.5" fill="#8bdeb9"/>
+<rect x="309.5" y="282" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="299" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">eth0 ↔ Gi0/3</text>
+<rect x="704.5" y="282" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="299" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/2 ↔ Gi1</text>
+<rect x="761.0" y="441" width="180" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="851" y="458" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Export over routed lab</text>
+<rect x="699.5" y="579" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="596" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ eth0</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC1-CLIENT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus traffic source</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.100/24</text>
 </g>
-<g class="physical-link" id="l6" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1">
-<title>SW3-ACCESS:Gi0/2 to R1-CORE:Gi1</title>
-<path d="M727 233H898" class="link"/>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW3-ACCESS</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus access</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN 10 to PC1</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN 10 to R1</text>
 </g>
-<g class="physical-link" id="l11" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0">
-<title>R4-BRANCH:Gi0/2 to PC2-SERVER:eth0</title>
-<path d="M864 545H946" class="link"/>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Monitor and exporter</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1 input</text>
+<text x="89" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.1/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Export Lo0</text>
+<text x="102" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Aging</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">60 s active · 15 s inactive</text>
+<text x="18" y="184" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Templates</text>
+<text x="97" y="184" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">60 s timeout</text>
 </g>
-<path d="M1048 295V487" class="logical" marker-end="url(#arrow)"/>
-<text x="387" y="219" class="small" text-anchor="middle">eth0 ↔ Gi0/3</text>
-<text x="812" y="219" class="small" text-anchor="middle">Gi0/2 ↔ Gi1</text>
-<text x="879" y="530" class="small" text-anchor="start">Gi0/2</text>
-<text x="935" y="570" class="small" text-anchor="end">eth0</text>
-<text x="1030" y="339" class="accent-text" text-anchor="end">Export over routed lab</text>
-<text x="1030" y="367" class="small" text-anchor="end">1.1.1.1 (Lo0) → 10.30.40.100</text>
-<text x="1030" y="394" class="small" text-anchor="end">NetFlow v9 · UDP 2055</text>
-<text x="1030" y="422" class="small" text-anchor="end">Template timeout 60 s</text>
-<g class="device-card" data-cml-id="n8" data-device="PC1-CLIENT">
-<rect x="48" y="169" width="254" height="126" rx="12" class="card"/>
-<path d="M64 170H286" class="accent"/>
-<text x="66" y="203" class="device" text-anchor="start">PC1-CLIENT</text>
-<text x="66" y="232" class="small" text-anchor="start">Alpine · Test host</text>
-<text x="66" y="256" class="small" text-anchor="start">eth0 · 10.30.10.100/24</text>
+<g transform="translate(448 509)">
+<rect x="0" y="0" width="224" height="163" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="137" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Branch router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.1/24</text>
 </g>
-<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
-<rect x="473" y="169" width="254" height="126" rx="12" class="card"/>
-<path d="M489 170H711" class="accent"/>
-<text x="491" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
-<text x="491" y="232" class="small" text-anchor="start">IOSvL2 · Campus VLAN 10</text>
-<text x="491" y="256" class="small" text-anchor="start">Gi0/2 toward R1</text>
+<g transform="translate(838 509)">
+<rect x="0" y="0" width="224" height="163" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="137" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC2-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Configured export target</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.100/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Transport</text>
+<text x="18" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">UDP 2055 · v9 reported</text>
 </g>
-<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
-<rect x="898" y="169" width="254" height="126" rx="12" class="card"/>
-<path d="M914 170H1136" class="accent"/>
-<text x="916" y="203" class="device" text-anchor="start">R1-CORE</text>
-<text x="916" y="232" class="small" text-anchor="start">Gi1 · 10.30.10.1/24</text>
-<text x="916" y="256" class="small" text-anchor="start">IPV4-MONITOR · IPv4 input</text>
-</g>
-<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
-<rect x="673" y="489" width="191" height="112" rx="12" class="card"/>
-<path d="M689 490H848" class="accent"/>
-<text x="691" y="523" class="device" text-anchor="start">R4-BRANCH</text>
-<text x="691" y="552" class="small" text-anchor="start">Gi0/2</text>
-<text x="691" y="576" class="small" text-anchor="start">10.30.40.1/24</text>
-</g>
-<g class="device-card" data-cml-id="n9" data-device="PC2-SERVER">
-<rect x="946" y="489" width="206" height="112" rx="12" class="card"/>
-<path d="M962 490H1136" class="accent"/>
-<text x="964" y="523" class="device" text-anchor="start">PC2-SERVER</text>
-<text x="964" y="552" class="small" text-anchor="start">eth0 · Export target</text>
-<text x="964" y="576" class="small" text-anchor="start">10.30.40.100/24</text>
-</g>
-<rect x="48" y="347" width="592" height="254" rx="12" class="note"/>
-<text x="66" y="379" class="note-title" text-anchor="start">COLLECTION AND EXPORT</text>
-<text x="66" y="407" class="small" text-anchor="start">IPV4-RECORD · IPv4 keys, counters and uptime timestamps</text>
-<text x="66" y="431" class="small" text-anchor="start">Cache · 60 s active, 15 s inactive, 200,000 allocated entries</text>
-<text x="66" y="455" class="small" text-anchor="start">Reported: 54 flows added, 47 aged, 7 current</text>
-<text x="66" y="479" class="small" text-anchor="start">Aging: 13 active and 34 inactive timeout expirations</text>
-<text x="66" y="503" class="small" text-anchor="start">Sent: 51 export packets (1,940 bytes)</text>
-<text x="66" y="527" class="small" text-anchor="start">Records exported: 47 (1,363 bytes)</text>
-<rect x="48" y="624" width="1104" height="75" rx="12" class="note"/>
-<text x="66" y="656" class="note-title" text-anchor="start">REPORTED VERIFICATION</text>
-<text x="66" y="684" class="small" text-anchor="start">PC1 → PC2: 5/5 replies, 11.385 ms average. Collector reception and decoding remain untested.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="721" width="1200" height="62" fill="#101e30"/>
-<path d="M0 722H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="740" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="740" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="740" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="758" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="744" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="744" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="762" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="785" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="785" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="799" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="822" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">PC1 to PC2</text>
+<text x="344" y="822" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5 ICMP replies, 11.385 ms average RTT.</text>
+<rect x="32" y="838" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="861" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">R1 cache</text>
+<text x="344" y="861" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">54 flows added, 47 aged and 7 current. The test ICMP flow was absent from the snapshot.</text>
+<rect x="32" y="877" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="900" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">R1 export</text>
+<text x="344" y="900" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">51 packets sent (1,940 bytes) and 47 records exported (1,363 bytes).</text>
+<text x="44" y="940" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The recorded counters establish router-side export. Receiver arrival and template decoding were untested.</text>
+<text x="32" y="970" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="970" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="970" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="970" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

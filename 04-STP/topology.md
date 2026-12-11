@@ -2,7 +2,7 @@
 
 ![STP lab: two distribution switches, two access switches, two endpoints, and a dedicated test switch](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 | Device | Device role |
 |---|---|

@@ -1,24 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 822" role="img" aria-labelledby="title desc" width="1200" height="822"><title id="title">20 / AAA · DEVICE SECURITY</title><desc id="desc">Three-node, two-link AAA topology. Connector NAT n0 port i0 on virbr0 connects to AAA-SERVER n2 interface i0, exported as ens3. Server interface i1, exported as ens4, connects to R1-SEC n1 GigabitEthernet1 i1 at 192.0.2.10/24. The Ubuntu guest observed its NAT interface as ens2 and internal interface as ens3 at 192.0.2.20/24. The source labels and links remain unchanged. Ubuntu provides Shrubbery tac_plus F4.0.4.32 on TCP 49. R1 uses CSR1000v IOS XE 17.3.2. Named TACACS method lists are configured on VTY 0 through 4; VTY 5 through 156 retain local defaults. Session VTY slots are not recorded. Ubuntu runtime software and files are separate from CML startup configuration. Original Ubuntu reboot results do not establish a fresh sanitized import or a router reboot test.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-</style><rect class="bg" width="1200" height="760"/><text x="48" y="59" class="heading">20 / AAA · DEVICE SECURITY</text><text x="48" y="94" class="subtitle">Preserve the CML wiring and distinguish exported labels from guest names</text><polyline points="318,295 460,295" class="link muted"/><polyline points="740,295 882,295" class="link cyan"/><rect x="48" y="185" width="270" height="225" rx="12" class="card"/><path d="M66 186H300" class="accent cyan"/><rect x="460" y="165" width="280" height="245" rx="12" class="card"/><path d="M478 166H722" class="accent gold"/><rect x="882" y="185" width="270" height="225" rx="12" class="card"/><path d="M900 186H1134" class="accent cyan"/><rect x="48" y="470" width="540" height="155" rx="10" class="note"/><rect x="612" y="470" width="540" height="155" rx="10" class="note"/><rect x="48" y="649" width="1104" height="86" rx="8" class="note"/><text x="183.0" y="221" class="device" text-anchor="middle" style="font-size:24px">Connector NAT</text><text x="183.0" y="251" class="label" text-anchor="middle">CML external connector</text><text x="183.0" y="278" class="label" text-anchor="middle">virbr0</text><text x="183.0" y="305" class="label" text-anchor="middle">DHCP: 192.168.255.0/24</text><text x="183.0" y="332" class="label" text-anchor="middle">Gateway: 192.168.255.1</text><text x="600.0" y="201" class="device" text-anchor="middle" style="font-size:24px">AAA-SERVER</text><text x="600.0" y="231" class="label" text-anchor="middle">Ubuntu 20.04.2 LTS</text><text x="600.0" y="258" class="label" text-anchor="middle">tac_plus F4.0.4.32</text><text x="600.0" y="285" class="label" text-anchor="middle">Internal: 192.0.2.20/24</text><text x="600.0" y="312" class="label" text-anchor="middle">TACACS+ listener / TCP 49</text><text x="1017.0" y="221" class="device" text-anchor="middle" style="font-size:24px">R1-SEC</text><text x="1017.0" y="251" class="label" text-anchor="middle">CSR1000v / IOS XE 17.3.2</text><text x="1017.0" y="278" class="label" text-anchor="middle">Gi1: 192.0.2.10/24</text><text x="1017.0" y="305" class="label" text-anchor="middle">TACACS+ source: Gi1</text><text x="1017.0" y="332" class="label" text-anchor="middle">VTY 0–4: named TACACS+</text><text x="1017.0" y="359" class="label" text-anchor="middle">VTY 5–156: local defaults</text><text x="389" y="262" class="port" text-anchor="middle" style="font-size:17px">192.168.255.0/24</text><text x="811" y="262" class="port" text-anchor="middle" style="font-size:18px">192.0.2.0/24</text><text x="331" y="327" class="port" text-anchor="start">port</text><text x="446" y="355" class="port" text-anchor="end">ens3</text><text x="753" y="327" class="port" text-anchor="start">ens4</text><text x="868" y="355" class="port" text-anchor="end">Gi1</text><text x="600" y="443" class="small" text-anchor="middle">Wire labels above follow the original CML export.</text><text x="70" y="504" class="note-heading" text-anchor="start">EXPORTED CML LABELS</text><text x="70" y="534" class="small" text-anchor="start">NAT side: Ubuntu n2/i0 = ens3</text><text x="70" y="561" class="small" text-anchor="start">Internal side: Ubuntu n2/i1 = ens4</text><text x="70" y="588" class="small" text-anchor="start">Original links and interface IDs remain unchanged.</text><text x="634" y="504" class="note-heading" text-anchor="start">GUEST-OBSERVED NAMES</text><text x="634" y="534" class="small" text-anchor="start">NAT: ens2 / DHCP / gateway 192.168.255.1</text><text x="634" y="561" class="small" text-anchor="start">Internal: ens3 / 192.0.2.20/24</text><text x="634" y="588" class="small" text-anchor="start">Inspect guest mapping before applying Netplan.</text><text x="70" y="681" class="small" text-anchor="start">Ubuntu runtime software and configuration files require separate setup; they are absent from the CML export.</text><text x="70" y="709" class="small" text-anchor="start">Original Ubuntu reboot succeeded; sanitized import/run remains pending. No router reboot test is claimed.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="760" width="1200" height="62" fill="#101e30"/>
-<path d="M0 761H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="779" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="779" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="779" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="797" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="805" viewBox="0 0 1120 805" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">TACACS+ device access and recovery</title>
+<desc id="diagram-desc">R1 sends TACACS+ over the internal link while Ubuntu uses a separate NAT link for external access. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="805" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  20 AAA DEVICE SECURITY</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">TACACS+ device access and recovery</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R1 sends TACACS+ over the internal link while Ubuntu uses a separate NAT link for external access.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Internal AAA network</text>
+<rect x="211" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="222" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Authorization and accounting</text>
+<rect x="446" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="457" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">NAT for Ubuntu</text>
+<polyline points="282,282 448,282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,282 448,282" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="282" r="3.5" fill="#8bdeb9"/>
+<circle cx="448" cy="282" r="3.5" fill="#8bdeb9"/>
+<polyline points="672,282 838,282" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,282 838,282" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="282" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="282" r="3.5" fill="#9ccbfa"/>
+<rect x="349.5" y="270" width="31" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="287" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">L1</text>
+<rect x="682.5" y="270" width="145" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="287" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Internal TACACS+</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">Connector NAT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">CML external connector</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Network</text>
+<text x="87" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.168.255.0/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">CML bridge</text>
+<text x="108" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">virbr0</text>
+</g>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">AAA-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Ubuntu TACACS+ server</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">NAT guest</text>
+<text x="99" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">ens2 · DHCP</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">AAA guest</text>
+<text x="18" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">ens3 · 192.0.2.20/24</text>
+<text x="18" y="162" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Listener</text>
+<text x="82" y="162" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">TCP 49</text>
+</g>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-SEC</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOS XE TACACS+ client</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.10/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Central AAA</text>
+<text x="112" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VTY 0–4</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Local default</text>
+<text x="116" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VTY 5–156</text>
+</g>
+<text x="32" y="447" font-size="18" font-weight="600" fill="#f3f7fb" text-anchor="start">Link labels</text>
+<text x="32" y="473" font-size="16" font-weight="700" fill="#8bdeb9" text-anchor="start">L1</text>
+<text x="76" y="473" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">Connector NAT  ↔  AAA-SERVER  ·  Ubuntu NAT uplink</text>
+<text x="32" y="510" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="510" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="528" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="551" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="551" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="565" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="588" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Centralized access</text>
+<text x="344" y="588" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">TACACS+ group authentication passed. netadmin reached privilege 15.</text>
+<rect x="32" y="604" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="627" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Command authorization</text>
+<text x="344" y="627" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">netadmin entered configuration mode. nocuser was denied.</text>
+<rect x="32" y="643" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="666" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Accounting and outage</text>
+<text x="344" y="666" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Server records showed selected EXEC and commands. Local SSH worked during outage.</text>
+<rect x="32" y="682" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="705" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Ubuntu reboot</text>
+<text x="344" y="705" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The listener and network recovered, and the router authentication test passed again.</text>
+<text x="44" y="745" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">CML labels Ubuntu ens3/ens4. The guest observed ens2/ens3. The outage VTY slot and router reboot were unverified.</text>
+<text x="32" y="775" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="775" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

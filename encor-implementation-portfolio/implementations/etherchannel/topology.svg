@@ -1,89 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc" width="1200" height="790">
-  <title id="title">02 / ETHERCHANNEL</title>
-  <desc id="desc">SW1 and SW2 each use Gi0/0 and Gi0/1 as members of Port-channel1. The saved configuration is static mode on. Historical LACP active/passive and PAgP desirable/auto were separate exercises.</desc>
-  <style>
-    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
-    .bg {fill:#061e32}
-    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-    text {fill:#f3f7fa}
-    .heading {font-size:32px;font-weight:700}
-    .subtitle {font-size:21px;fill:#b9cfdf}
-    .device {font-size:25px;font-weight:700}
-    .small {font-size:19px;fill:#c0d3df}
-    .label {font-size:20px}
-    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
-    .note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-    .link {fill:none;stroke:#63ceda;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .accent {fill:none;stroke:#63ceda;stroke-width:3}
-    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
-    .rule {stroke:#456276;stroke-width:1}
-  </style>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
-  <rect class="bg" width="1200" height="728"/>
-  <text x="48" y="57" class="heading" text-anchor="start">02 / ETHERCHANNEL</text>
-  <text x="48" y="94" class="subtitle" text-anchor="start">One logical distribution trunk formed from two physical member links.</text>
-  <path class="rule" d="M48 118H1152"/>
-  <path class="link" d="M360 275H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/0" data-b="SW2-DIST-B:Gi0/0"/>
-  <path class="link" d="M360 345H840" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/1" data-b="SW2-DIST-B:Gi0/1"/>
-  <path class="logical" d="M360 310H840"/>
-  <g data-device="SW1-DIST-A" data-node-definition="iosvl2">
-  <rect class="card" x="80" y="229" width="280" height="168" rx="12"/>
-  <path class="accent" d="M98 230H342"/>
-  <text x="220" y="263" class="device" text-anchor="middle">SW1-DIST-A</text>
-  <text x="220" y="291" class="small" text-anchor="middle">IOSvL2 distribution</text>
-  <text x="220" y="315" class="small" text-anchor="middle">Gi0/0 and Gi0/1 in Po1</text>
-  </g>
-  <g data-device="SW2-DIST-B" data-node-definition="iosvl2">
-  <rect class="card" x="840" y="229" width="280" height="168" rx="12"/>
-  <path class="accent" d="M858 230H1102"/>
-  <text x="980" y="263" class="device" text-anchor="middle">SW2-DIST-B</text>
-  <text x="980" y="291" class="small" text-anchor="middle">IOSvL2 distribution</text>
-  <text x="980" y="315" class="small" text-anchor="middle">Gi0/0 and Gi0/1 in Po1</text>
-  </g>
-  <text x="600" y="259" class="small" text-anchor="middle">Physical member 1</text>
-  <text x="380" y="265" class="small" text-anchor="start">Gi0/0</text>
-  <text x="820" y="265" class="small" text-anchor="end">Gi0/0</text>
-  <text x="600" y="301" class="gold" text-anchor="middle">Port-channel1</text>
-  <text x="380" y="369" class="small" text-anchor="start">Gi0/1</text>
-  <text x="820" y="369" class="small" text-anchor="end">Gi0/1</text>
-  <text x="600" y="370" class="small" text-anchor="middle">Physical member 2</text>
-  <text x="600" y="407" class="small" text-anchor="middle">802.1Q · native 99 · allows 10, 20, 30, 99</text>
-  <g>
-  <rect class="note" x="424" y="133" width="352" height="72" rx="10"/>
-  <text x="444" y="166" class="note-heading" text-anchor="start">SAVED MODE · STATIC</text>
-
-  </g>
-  <g>
-  <rect class="note" x="48" y="465" width="354" height="114" rx="10"/>
-  <text x="68" y="498" class="note-heading" text-anchor="start">LACP · HISTORICAL</text>
-  <text x="68" y="526" class="small" text-anchor="start">Active / passive.</text>
-  <text x="68" y="552" class="small" text-anchor="start">One surviving member kept Po1 up.</text>
-  </g>
-  <g>
-  <rect class="note" x="423" y="465" width="354" height="114" rx="10"/>
-  <text x="443" y="498" class="note-heading" text-anchor="start">PAgP · HISTORICAL</text>
-  <text x="443" y="526" class="small" text-anchor="start">Desirable / auto.</text>
-  <text x="443" y="552" class="small" text-anchor="start">Verified in a separate exercise.</text>
-  </g>
-  <g>
-  <rect class="note" x="798" y="465" width="354" height="114" rx="10"/>
-  <text x="818" y="498" class="note-heading" text-anchor="start">STATIC · CHECKPOINT</text>
-  <text x="818" y="526" class="small" text-anchor="start">Mode on at both ends.</text>
-  <text x="818" y="552" class="small" text-anchor="start">No link negotiation protocol.</text>
-  </g>
-  <text x="600" y="632" class="small" text-anchor="middle">Each method was a separate exercise. The recorded loss and restoration test was performed with LACP.</text>
-  <path class="link" d="M48 681H88"/>
-  <text x="103" y="686" class="small" text-anchor="start">Physical link</text>
-  <path class="logical" d="M255 681H295"/>
-  <text x="310" y="686" class="small" text-anchor="start">Logical relationship</text>
-  <text x="1152" y="686" class="small" text-anchor="end">Two IOSvL2 switches · two physical members</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="728" width="1200" height="62" fill="#101e30"/>
-<path d="M0 729H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="747" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="747" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="747" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="765" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="686" viewBox="0 0 1120 686" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">EtherChannel</title>
+<desc id="diagram-desc">Two parallel trunks form Port-channel1. The final checkpoint uses static bundling. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="686" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">EtherChannel</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Two parallel trunks form Port-channel1. The final checkpoint uses static bundling.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Physical Po1 members</text>
+<rect x="214" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="225" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Evidence boundary</text>
+<rect x="377" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="388" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Recorded results</text>
+<polyline points="372,272 748,272" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,272 748,272" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="272" r="3.5" fill="#9ccbfa"/>
+<circle cx="748" cy="272" r="3.5" fill="#9ccbfa"/>
+<polyline points="372,315 748,315" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,315 748,315" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="315" r="3.5" fill="#9ccbfa"/>
+<circle cx="748" cy="315" r="3.5" fill="#9ccbfa"/>
+<rect x="500.5" y="260" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="277" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
+<rect x="503.0" y="303" width="114" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="320" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/1</text>
+<g transform="translate(148 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-DIST-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Distribution switch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 member</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 member</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Po1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Static 802.1Q trunk</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Native</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN 99</text>
+</g>
+<g transform="translate(748 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW2-DIST-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Distribution switch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 member</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 member</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Po1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Static 802.1Q trunk</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Allowed</text>
+<text x="18" y="180" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">VLANs 10, 20, 30, 99</text>
+</g>
+<text x="32" y="469" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="469" font-size="13" font-weight="600" fill="#8bdeb9" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="487" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="510" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="510" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="524" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="547" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Bundle stages</text>
+<text x="344" y="547" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">LACP active/passive, PAgP desirable/auto and static on/on were tested separately.</text>
+<rect x="32" y="563" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="586" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">LACP member loss</text>
+<text x="344" y="586" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Po1 stayed operational on the surviving link during the recorded fault.</text>
+<text x="44" y="626" font-size="16" font-weight="400" fill="#f5bc75" text-anchor="start">Final static-mode failover, interruption duration and load distribution were not reported.</text>
+<text x="32" y="656" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="656" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="656" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="656" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

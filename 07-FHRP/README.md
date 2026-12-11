@@ -24,13 +24,13 @@ The HSRP, VRRP, and GLBP exercises connect gateway selection to upstream routing
 
 ![FHRP campus topology with redundant distribution gateways and client VLANs](topology-campus.svg)
 
-[Original campus PNG](topology.png)
+[Campus topology PNG (2×)](topology.png)
 
 The campus lab uses two distribution devices, a redundant access switch, and routed OSPF uplinks to CORE-R1. HSRP initially prefers DIST-A for VLAN 10 and DIST-B for VLAN 20. A later VRRP phase reuses VLAN 20.
 
 ![Separate GLBP topology with three gateway routers and three clients](topology-glbp.svg)
 
-[Original GLBP PNG](topology-glbp.png)
+[GLBP topology PNG (2×)](topology-glbp.png)
 
 The separate GLBP lab uses three routers sharing virtual gateway `10.30.30.1`. It examines gateway election, virtual-forwarder ownership, client assignment, and upstream tracking.
 

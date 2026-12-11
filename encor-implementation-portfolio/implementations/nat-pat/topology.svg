@@ -1,110 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 797" role="img" aria-labelledby="title desc" width="1200" height="797">
-<title id="title">09 / HISTORICAL NAT AND PAT</title>
-<desc id="desc">The saved campus wiring shows PC1 connected to SW3, SW3 to SW1, SW1 to R2, and R2 to R4. The lab record identifies R2 Gi0/0 as inside and Gi0/1 as outside during the four NAT trials. The diagram shows the recorded translation choices and reported twenty successful replies. All NAT configurations and temporary test routes were removed.</desc>
-<style>
-svg {font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
-.network {font-size:18px;font-weight:700;fill:#63ceda}
-.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
-.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
-</style>
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
-    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
-  </marker>
-</defs>
-<rect class="bg" width="1200" height="735"/>
-<text x="48" y="60" class="heading" text-anchor="start">09 / HISTORICAL NAT AND PAT</text>
-<text x="48" y="96" class="subtitle" text-anchor="start">Four separate source translation trials on the R2 campus-to-branch edge</text>
-<path d="M49 129H86" class="link"/>
-<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
-<path d="M247 129H284" class="logical"/>
-<text x="295" y="135" class="small" text-anchor="start">Historical NAT context</text>
-<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
-<g class="physical-link" id="l7" data-a="PC1-CLIENT:eth0" data-b="SW3-ACCESS:Gi0/3">
-<title>PC1-CLIENT:eth0 to SW3-ACCESS:Gi0/3</title>
-<path d="M240 233H352" class="link"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="930" viewBox="0 0 1120 930" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">NAT and PAT</title>
+<desc id="diagram-desc">Four historical source translation trials used one campus client and R2’s outside interface. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="930" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">NAT and PAT</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Four historical source translation trials used one campus client and R2’s outside interface.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus switching</text>
+<rect x="188" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="199" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Translation boundary</text>
+<rect x="365" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="376" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Test network endpoints</text>
+<polyline points="282,258 448,258" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,258 448,258" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="258" r="3.5" fill="#8bdeb9"/>
+<circle cx="448" cy="258" r="3.5" fill="#8bdeb9"/>
+<polyline points="672,258 838,258" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,258 838,258" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="258" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="258" r="3.5" fill="#9ccbfa"/>
+<polyline points="950,327 950,439" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,327 950,439" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="327" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="439" r="3.5" fill="#9ccbfa"/>
+<polyline points="838,521 282,521" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="838,521 282,521" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="838" cy="521" r="3.5" fill="#f5bc75"/>
+<circle cx="282" cy="521" r="3.5" fill="#f5bc75"/>
+<rect x="309.5" y="246" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="263" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">eth0 ↔ Gi0/3</text>
+<rect x="695.5" y="246" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="263" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/2</text>
+<rect x="958.5" y="371" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1018" y="388" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/3 ↔ Gi0/0</text>
+<rect x="463.0" y="509" width="194" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="526" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Outside · 198.51.100.0/30</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC1-CLIENT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Inside client</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.100/24</text>
 </g>
-<g class="physical-link" id="l2" data-a="SW3-ACCESS:Gi0/0" data-b="SW1-DIST-A:Gi0/2">
-<title>SW3-ACCESS:Gi0/0 to SW1-DIST-A:Gi0/2</title>
-<path d="M544 233H656" class="link"/>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW3-ACCESS</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus access</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Trunk to SW1</text>
 </g>
-<g class="physical-link" id="l4" data-a="SW1-DIST-A:Gi0/3" data-b="R2-EDGE-A:Gi0/0">
-<title>SW1-DIST-A:Gi0/3 to R2-EDGE-A:Gi0/0</title>
-<path d="M848 233H960" class="link"/>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-DIST-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus distribution</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Trunk to SW3</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
 </g>
-<g class="physical-link" id="l8" data-a="R2-EDGE-A:Gi0/1" data-b="R4-BRANCH:Gi0/0">
-<title>R2-EDGE-A:Gi0/1 to R4-BRANCH:Gi0/0</title>
-<path d="M1056 324V439" class="link"/>
+<g transform="translate(838 439)">
+<rect x="0" y="0" width="224" height="163" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="137" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Historical NAT boundary</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0 inside</text>
+<text x="110" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.2/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1 outside</text>
+<text x="18" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
 </g>
-<path d="M143 297V342H904" class="logical"/>
-<text x="251" y="220" class="small" text-anchor="start">eth0</text>
-<text x="341" y="259" class="small" text-anchor="end">Gi0/3</text>
-<text x="555" y="220" class="small" text-anchor="start">Gi0/0</text>
-<text x="645" y="259" class="small" text-anchor="end">Gi0/2</text>
-<text x="859" y="220" class="small" text-anchor="start">Gi0/3</text>
-<text x="949" y="259" class="small" text-anchor="end">Gi0/0</text>
-<text x="1038" y="373" class="network" text-anchor="end">198.51.100.0/30</text>
-<text x="1038" y="403" class="small" text-anchor="end">Gi0/1 ↔ Gi0/0</text>
-<text x="448" y="371" class="small" text-anchor="middle">Inside campus VLAN 10 · 10.30.10.0/24</text>
-<g class="device-card" data-cml-id="n8" data-device="PC1-CLIENT">
-<rect x="48" y="170" width="192" height="127" rx="12" class="card"/>
-<path d="M64 171H224" class="accent"/>
-<text x="66" y="204" class="device" text-anchor="start">PC1-CLIENT</text>
-<text x="66" y="233" class="small" text-anchor="start">Alpine Linux</text>
-<text x="66" y="257" class="small" text-anchor="start">10.30.10.100/24</text>
-<text x="66" y="281" class="small" text-anchor="start">Inside local</text>
+<g transform="translate(58 439)">
+<rect x="0" y="0" width="224" height="163" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="137" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Outside link peer</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
 </g>
-<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
-<rect x="352" y="170" width="192" height="127" rx="12" class="card"/>
-<path d="M368 171H528" class="accent"/>
-<text x="370" y="204" class="device" text-anchor="start">SW3-ACCESS</text>
-<text x="370" y="233" class="small" text-anchor="start">IOSvL2</text>
-<text x="370" y="257" class="small" text-anchor="start">Campus access</text>
-</g>
-<g class="device-card" data-cml-id="n5" data-device="SW1-DIST-A">
-<rect x="656" y="170" width="192" height="127" rx="12" class="card"/>
-<path d="M672 171H832" class="accent"/>
-<text x="674" y="204" class="device" text-anchor="start">SW1-DIST-A</text>
-<text x="674" y="233" class="small" text-anchor="start">IOSvL2</text>
-<text x="674" y="257" class="small" text-anchor="start">Campus distribution</text>
-</g>
-<g class="device-card" data-cml-id="n1" data-device="R2-EDGE-A">
-<rect x="960" y="170" width="192" height="154" rx="12" class="card"/>
-<path d="M976 171H1136" class="accent"/>
-<text x="978" y="204" class="device" text-anchor="start">R2-EDGE-A</text>
-<text x="978" y="233" class="small" text-anchor="start">Gi0/0 inside</text>
-<text x="978" y="257" class="small" text-anchor="start">10.30.10.2/24</text>
-<text x="978" y="281" class="small" text-anchor="start">Gi0/1 outside</text>
-<text x="978" y="305" class="small" text-anchor="start">198.51.100.1/30</text>
-</g>
-<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
-<rect x="960" y="439" width="192" height="110" rx="12" class="card"/>
-<path d="M976 440H1136" class="accent"/>
-<text x="978" y="473" class="device" text-anchor="start">R4-BRANCH</text>
-<text x="978" y="502" class="small" text-anchor="start">IOSv · Branch</text>
-<text x="978" y="526" class="small" text-anchor="start">198.51.100.2/30</text>
-</g>
-<rect x="48" y="411" width="797" height="191" rx="12" class="note"/>
-<text x="66" y="443" class="note-title" text-anchor="start">INSIDE GLOBAL CHOICES</text>
-<text x="66" y="471" class="small" text-anchor="start">Static NAT · 198.51.100.100</text>
-<text x="66" y="495" class="small" text-anchor="start">Dynamic NAT · 198.51.100.100 through 198.51.100.110</text>
-<text x="66" y="519" class="small" text-anchor="start">Interface overload · 198.51.100.1</text>
-<text x="66" y="543" class="small" text-anchor="start">Pool overload · 198.51.100.100</text>
-<rect x="48" y="628" width="1104" height="82" rx="12" class="note"/>
-<text x="66" y="660" class="note-title" text-anchor="start">REPORTED · 20/20 REPLIES ACROSS FOUR TRIALS</text>
-<text x="66" y="688" class="small" text-anchor="start">40 NAT hits · 40 CEF translated packets · zero misses. Translation configuration removed afterward.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="735" width="1200" height="62" fill="#101e30"/>
-<path d="M0 736H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="754" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="754" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="754" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="772" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="674" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="674" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="692" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="715" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="715" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="729" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="752" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Static and dynamic NAT</text>
+<text x="344" y="752" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5 each. Static: 198.51.100.100. Dynamic pool: 198.51.100.100–198.51.100.110.</text>
+<rect x="32" y="768" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="791" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Interface and pool PAT</text>
+<text x="344" y="791" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5 each, using 198.51.100.1 and 198.51.100.100 respectively.</text>
+<rect x="32" y="807" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="830" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Reported counters</text>
+<text x="344" y="830" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">40 NAT hits, 40 CEF-translated packets and zero NAT misses.</text>
+<text x="44" y="870" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The final checkpoint omits NAT and temporary test routes. The remote probe destination is unrecorded and multi-client behavior is untested.</text>
+<text x="32" y="900" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="900" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="900" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="900" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>
