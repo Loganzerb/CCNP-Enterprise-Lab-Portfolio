@@ -1560,5 +1560,226 @@
       "encor-implementation-portfolio/topology.md",
       "encor-implementation-portfolio/verification.md"
     ]
+  },
+  {
+    "svg": "encor-implementation-portfolio/topology.svg",
+    "brand": "ENCOR  /  FLAGSHIP IMPLEMENTATION",
+    "title": "Integrated Enterprise Network",
+    "description": "A dual-stack campus connects a routed core, protected GRE branch and simulated ISP through ten devices and fourteen Ethernet links.",
+    "nodes": [
+      {"id": "SW1-DIST-A", "role": "IOSvL2 · Distribution A", "at": [0, 0], "accent": "blue", "details": [["MST root", "MST0 and MST1"], ["Po1", "Gi0/0 + Gi0/1 · static"], ["Gi0/2", "DTP desirable trunk"]]},
+      {"id": "SW2-DIST-B", "role": "IOSvL2 · Distribution B", "at": [2, 0], "accent": "blue", "details": [["MST root", "MST2"], ["Po1", "Gi0/0 + Gi0/1 · static"], ["Gi0/2", "Static 802.1Q trunk"]]},
+      {"id": "PC1-CLIENT", "role": "Alpine · Campus endpoint", "at": [0, 1], "accent": "blue", "details": [["eth0", "10.30.10.100/24"], ["IPv6", "2001:db8:30:10::100/64"]]},
+      {"id": "SW3-ACCESS", "role": "IOSvL2 · Campus access", "at": [1, 1], "accent": "blue", "details": [["Trunks", "VLANs 10, 20, 30, 99"], ["Gi0/2–3", "VLAN 10 access"]]},
+      {"id": "R1-CORE", "role": "CSR1000v · Core · AS 65000", "at": [1, 2], "accent": "green", "details": [["Gi1", "10.30.10.1/24"], ["Gi2 / Gi3", "Area 0 transit"], ["Services", "FHRP, NTP, NetFlow, IP SLA"]]},
+      {"id": "R2-EDGE-A", "role": "IOSv · Area 10 ABR · AS 65000", "at": [0, 3], "accent": "amber", "details": [["Gi0/0", "10.30.10.2/24"], ["Gi0/1", "198.51.100.1/30"], ["Tunnel0", "10.255.24.1/30"]]},
+      {"id": "R3-EDGE-B", "role": "IOSv · Area 20 ABR · AS 65000", "at": [2, 3], "accent": "green", "details": [["Gi0/0", "10.30.10.3/24"], ["Gi0/1", "203.0.113.1/30"], ["Gi0/2", "10.30.13.2/30"]]},
+      {"id": "R4-BRANCH", "role": "IOSv · Branch · AS 65100", "at": [0, 4], "accent": "amber", "details": [["Gi0/0", "198.51.100.2/30"], ["Tunnel0", "10.255.24.2/30"], ["VRFs", "CORPORATE and GUEST"], ["Gi0/2", "Server LAN · outbound ACL"]]},
+      {"id": "R5-ISP", "role": "IOSv · Simulated ISP · AS 65200", "at": [2, 4], "accent": "green", "details": [["Gi0/0", "203.0.113.2/30"], ["Gi0/1", "192.0.2.2/30"], ["Lo0", "5.5.5.5/32"]]},
+      {"id": "PC2-SERVER", "role": "Alpine · Branch endpoint", "at": [0, 5], "accent": "green", "details": [["eth0", "10.30.40.100/24"], ["IPv6", "2001:db8:30:40::64/64"], ["Saved target", "R1 /32 route and NetFlow"]]}
+    ],
+    "links": [
+      ["SW1-DIST-A", "SW2-DIST-B", "Gi0/0 ↔ Gi0/0 · Po1", "blue"],
+      ["SW1-DIST-A", "SW2-DIST-B", "Gi0/1 ↔ Gi0/1 · Po1", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS", "Gi0/2 ↔ Gi0/0 · DTP trunk", "blue"],
+      ["SW2-DIST-B", "SW3-ACCESS", "Gi0/2 ↔ Gi0/1 · 802.1Q", "blue"],
+      ["SW1-DIST-A", "R2-EDGE-A", "Gi0/3 ↔ Gi0/0 · VLAN 10", "blue"],
+      ["SW2-DIST-B", "R3-EDGE-B", "Gi0/3 ↔ Gi0/0 · VLAN 10", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "Gi0/2 ↔ Gi1 · VLAN 10", "blue"],
+      ["SW3-ACCESS", "PC1-CLIENT", "Gi0/3 ↔ eth0", "blue"],
+      ["R2-EDGE-A", "R4-BRANCH", "Gi0/1 ↔ Gi0/0 · Area 10 / eBGP", "green"],
+      ["R3-EDGE-B", "R5-ISP", "Gi0/1 ↔ Gi0/0 · Area 20 / eBGP", "green"],
+      ["R4-BRANCH", "R5-ISP", "Gi0/1 ↔ Gi0/1 · Outside OSPF", "green"],
+      ["R4-BRANCH", "PC2-SERVER", "Gi0/2 ↔ eth0 · Branch LAN", "green"],
+      ["R1-CORE", "R2-EDGE-A", "Gi2 ↔ Gi0/2 · Area 0", "green"],
+      ["R1-CORE", "R3-EDGE-B", "Gi3 ↔ Gi0/2 · Area 0", "green"],
+      ["R2-EDGE-A", "R4-BRANCH", "Tunnel0 · GRE/IPsec", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Campus switching and access"],
+      ["green", "Routed Ethernet and branch LAN"],
+      ["amber", "Protected GRE endpoints and overlay"]
+    ],
+    "layout": {"card_width": 270, "column_pitch": 440, "row_gap": 112},
+    "link_ports": {"5": ["W", "W"], "15": ["E", "E"]},
+    "evidence": [
+      ["Campus switching", "PC1 received 5/5 replies from each campus router. MST forwarding was stable. LACP stayed up on one surviving member in an earlier stage. The checkpoint retains static Po1."],
+      ["First-hop redundancy", "PC1 reached each applicable IPv4 VIP after gateway failure, and primary restoration was recorded. PC1’s saved defaults point to R1’s physical addresses."],
+      ["Dual-stack OSPF and BGP", "R1 reported four FULL OSPF neighbors. PC1-to-PC2 probes returned 5/5 replies for each IP family. R2’s retained BGP filter left R4 with only 10.30.10.0/24 from R2."],
+      ["GRE/IPsec and VRF-Lite", "The protected tunnel returned 5/5 replies with five encryptions, five decryptions and zero errors. R4 recorded 5/5 local replies in each VRF and 0/5 in the global table."],
+      ["IP SLA route recovery", "PC2 returned 15/15 replies across primary, floating backup and restored primary. Track 10 and the installed next hop changed as expected."],
+      ["Historical NAT/PAT and mirroring", "NAT/PAT returned 20/20 replies across four earlier trials. Local SPAN, RSPAN and ERSPAN each delivered five observed packets. The final checkpoint omits the NAT/PAT rules and mirror sessions."],
+      ["NetFlow and access controls", "R1 exported 47 flow records. R2 SSH/AAA reached privilege 15. R4’s branch ACL matched the deny test. R2 CoPP recorded 50 conforms and 50 exceeds, with a separate transit probe returning 5/5."],
+      ["NTP and API services", "NTP loopback reachability and an RSPAN-observed client packet were recorded. All eight YANG management processes were observed running."]
+    ],
+    "note": "The drawing represents the December 5 saved checkpoint. Results are from recorded sessions, including explicitly identified earlier stages. New replay, precise convergence, independent WAN failure, remote VRF forwarding, NTP synchronization, collector decoding, remaining VTY ACL checks and API transactions lack verification. See the matrix for drill-specific limits.",
+    "sources": [
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md",
+      "encor-implementation-portfolio/scope.md",
+      "encor-implementation-portfolio/implementations/ospfv2-ospfv3/README.md",
+      "encor-implementation-portfolio/implementations/ospf-summarization/README.md",
+      "encor-implementation-portfolio/implementations/bgp-routing-policy/README.md",
+      "encor-implementation-portfolio/implementations/hsrp-vrrp/README.md",
+      "encor-implementation-portfolio/implementations/gre-ipsec/README.md",
+      "encor-implementation-portfolio/implementations/vrf-lite/README.md",
+      "encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md",
+      "encor-implementation-portfolio/implementations/flexible-netflow/README.md"
+    ],
+    "sections": [
+      {"title": "Routed segments and tunnel", "columns": ["Segment", "IPv4 network", "IPv6 network", "Saved role"], "rows": [["Campus VLAN 10", "10.30.10.0/24", "2001:db8:30:10::/64", "OSPF area 0 and first-hop redundancy"], ["R1–R2 transit", "10.30.12.0/30", "2001:db8:30:12::/64", "OSPF area 0"], ["R1–R3 transit", "10.30.13.0/30", "2001:db8:30:13::/64", "OSPF area 0"], ["R2–R4 underlay", "198.51.100.0/30", "2001:db8:30:24::/64", "OSPF area 10, eBGP and GRE underlay"], ["R3–R5 transit", "203.0.113.0/30", "2001:db8:30:35::/64", "OSPF area 20 and eBGP"], ["R4–R5 interconnect", "192.0.2.0/30", "2001:db8:30:45::/64", "Outside both OSPF processes. No BGP peering."], ["R4–PC2 branch LAN", "10.30.40.0/24", "2001:db8:30:40::/64", "Area 10 advertisement from passive R4 Gi0/2"], ["R2–R4 Tunnel0", "10.255.24.0/30", "—", "GRE with IKEv2 and ESP transport protection"]]},
+      {"title": "Saved protocols and policies", "columns": ["Feature", "Checkpoint configuration"], "rows": [["Campus switching", "Static Po1 carries two physical members. MST region CAMPUS revision 1 maps VLANs 10, 30 and 99 to instance 1 and VLAN 20 to instance 2. SW1 prefers MST0/MST1 and SW2 prefers MST2."], ["VLAN 10 gateways", "R1, R2 and R3 run HSRPv2 group 10 at 10.30.10.254 and VRRP group 20 at 10.30.10.253. Their priorities are 150, 120 and 100, respectively."], ["Endpoint defaults", "PC1 uses 10.30.10.1 and 2001:db8:30:10::1. PC2 uses 10.30.40.1 and 2001:db8:30:40::1."], ["Dual-stack routing", "OSPFv2 and OSPFv3 process 10 run across areas 0, 10 and 20. R2 advertises the IPv4 aggregate 10.31.40.0/22 and R3 advertises 10.31.48.0/21 into area 0."], ["BGP policy", "R1, R2 and R3 form the AS 65000 iBGP mesh using Lo0. R2 peers with AS 65100 and applies the campus-only filter to announcements sent to R4. R3 peers with AS 65200 at R5."], ["R4 VRF-Lite", "CORPORATE Lo100 and GUEST Lo200 reuse 172.16.10.1/24. CORPORATE has RD 65000:10 and discards 192.168.100.0/24. GUEST has RD 65000:20 and discards 192.168.200.0/24."], ["R1 tracked PC2 host route", "SLA 10 probes R2 at 10.30.12.2 from Gi2. Track 10 controls the 10.30.40.100/32 primary via R2. The floating route uses R3 at 10.30.13.2 via Gi3, AD 10."], ["Management and telemetry", "R1 is the NTP master and R2 its authenticated client. R1 monitors IPv4 ingress on Gi1 and exports from Lo0 to PC2 at 10.30.40.100 UDP/2055. R1 retains NETCONF-YANG and RESTCONF."], ["Infrastructure security", "R1 and R2 retain SSH/AAA. R2 retains its VTY ACL and CoPP. R4 applies the branch ACL outbound on server-facing Gi0/2."]]},
+      {"title": "Saved interface addresses", "columns": ["Device / interface", "IPv4", "IPv6", "Routing table"], "rows": [["R1-CORE · Lo0", "1.1.1.1/32", "2001:db8:30:1::1/128", "Global"], ["R1-CORE · Gi1", "10.30.10.1/24", "2001:db8:30:10::1/64", "Global"], ["R1-CORE · Gi2", "10.30.12.1/30", "2001:db8:30:12::1/64", "Global"], ["R1-CORE · Gi3", "10.30.13.1/30", "2001:db8:30:13::1/64", "Global"], ["R2-EDGE-A · Lo0", "2.2.2.2/32", "2001:db8:30:2::2/128", "Global"], ["R2-EDGE-A · Tunnel0", "10.255.24.1/30", "—", "Global"], ["R2-EDGE-A · Gi0/0", "10.30.10.2/24", "2001:db8:30:10::2/64", "Global"], ["R2-EDGE-A · Gi0/1", "198.51.100.1/30", "2001:db8:30:24::1/64", "Global"], ["R2-EDGE-A · Gi0/2", "10.30.12.2/30", "2001:db8:30:12::2/64", "Global"], ["R3-EDGE-B · Lo0", "3.3.3.3/32", "2001:db8:30:3::3/128", "Global"], ["R3-EDGE-B · Gi0/0", "10.30.10.3/24", "2001:db8:30:10::3/64", "Global"], ["R3-EDGE-B · Gi0/1", "203.0.113.1/30", "2001:db8:30:35::1/64", "Global"], ["R3-EDGE-B · Gi0/2", "10.30.13.2/30", "2001:db8:30:13::2/64", "Global"], ["R4-BRANCH · Lo0", "4.4.4.4/32", "2001:db8:30:4::4/128", "Global"], ["R4-BRANCH · Lo10", "10.31.40.1/32", "2001:db8:31:40::1/128", "Global"], ["R4-BRANCH · Lo11", "10.31.41.1/32", "2001:db8:31:41::1/128", "Global"], ["R4-BRANCH · Lo12", "10.31.42.1/32", "2001:db8:31:42::1/128", "Global"], ["R4-BRANCH · Lo100", "172.16.10.1/24", "—", "CORPORATE"], ["R4-BRANCH · Lo200", "172.16.10.1/24", "—", "GUEST"], ["R4-BRANCH · Tunnel0", "10.255.24.2/30", "—", "Global"], ["R4-BRANCH · Gi0/0", "198.51.100.2/30", "2001:db8:30:24::2/64", "Global"], ["R4-BRANCH · Gi0/1", "192.0.2.1/30", "2001:db8:30:45::1/64", "Global"], ["R4-BRANCH · Gi0/2", "10.30.40.1/24", "2001:db8:30:40::1/64", "Global"], ["R5-ISP · Lo0", "5.5.5.5/32", "2001:db8:30:5::5/128", "Global"], ["R5-ISP · Lo10", "10.31.50.1/32", "2001:db8:31:50::1/128", "Global"], ["R5-ISP · Lo11", "10.31.51.1/32", "2001:db8:31:51::1/128", "Global"], ["R5-ISP · Lo12", "10.31.52.1/32", "2001:db8:31:52::1/128", "Global"], ["R5-ISP · Gi0/0", "203.0.113.2/30", "2001:db8:30:35::2/64", "Global"], ["R5-ISP · Gi0/1", "192.0.2.2/30", "2001:db8:30:45::2/64", "Global"], ["PC1-CLIENT · eth0", "10.30.10.100/24", "2001:db8:30:10::100/64", "Global"], ["PC2-SERVER · eth0", "10.30.40.100/24", "2001:db8:30:40::64/64", "Global"]]}
+    ]
+  },
+  {
+    "svg": "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg",
+    "brand": "ENCOR  /  INTEGRATED LAB 19A",
+    "title": "Integrated enterprise network",
+    "description": "A two-VLAN campus reaches a simulated ISP through redundant HSRPv2 gateways with independent PAT.",
+    "layout": {"card_width": 236, "column_pitch": 390, "row_gap": 120},
+    "nodes": [
+      {"id": "R1-CLIENT", "role": "IOSv · client simulator", "at": [0, 0], "accent": "green", "details": [["Gi0/0.10", "10.10.10.10/24"], ["Gi0/0.20", "10.10.20.20/24"], ["Default", "10.10.10.1"]]},
+      {"id": "SW1-ACCESS", "role": "IOSvL2 · campus access", "at": [1, 0], "accent": "green", "details": [["Gi0/0", "Client 802.1Q trunk"], ["Gi0/2–3", "Po1 · LACP active"], ["STP priority", "8192 · VLANs 10, 20"]]},
+      {"id": "SW2-DIST", "role": "IOSvL2 · Rapid PVST+ root", "at": [2, 0], "accent": "green", "details": [["Gi0/0–1", "Gateway 802.1Q trunks"], ["Gi0/2–3", "Po1 · LACP active"], ["STP priority", "4096 · VLANs 10, 20"]]},
+      {"id": "R2-GW-A", "role": "IOSv · preferred HSRP gateway", "at": [0, 1], "accent": "amber", "details": [["Gi0/0.10", "10.10.10.2/24"], ["Gi0/0.20", "10.10.20.2/24"], ["Gi0/1", "172.16.24.1/30"], ["HSRP priority", "110 · preempt"], ["OSPF router ID", "2.2.2.2"]]},
+      {"id": "R3-GW-B", "role": "IOSv · standby HSRP gateway", "at": [2, 1], "accent": "amber", "details": [["Gi0/0.10", "10.10.10.3/24"], ["Gi0/0.20", "10.10.20.3/24"], ["Gi0/1", "172.16.34.1/30"], ["HSRP priority", "100 · preempt"], ["OSPF router ID", "3.3.3.3"]]},
+      {"id": "R4-ISP", "role": "IOSv · simulated provider", "at": [1, 2], "accent": "blue", "details": [["Gi0/0", "172.16.24.2/30"], ["Gi0/1", "172.16.34.2/30"], ["Lo0", "203.0.113.100/32"], ["OSPF router ID", "4.4.4.4"]]}
+    ],
+    "links": [
+      ["R1-CLIENT", "SW1-ACCESS", "Gi0/0 ↔ Gi0/0", "green"],
+      ["SW1-ACCESS", "SW2-DIST", "Gi0/2 ↔ Gi0/2", "green"],
+      ["SW1-ACCESS", "SW2-DIST", "Gi0/3 ↔ Gi0/3", "green"],
+      ["SW2-DIST", "R2-GW-A", "Gi0/0 ↔ Gi0/0 · 802.1Q", "green"],
+      ["SW2-DIST", "R3-GW-B", "Gi0/1 ↔ Gi0/0", "green"],
+      ["R2-GW-A", "R4-ISP", "Gi0/1 ↔ Gi0/0 · 172.16.24.0/30", "blue"],
+      ["R3-GW-B", "R4-ISP", "Gi0/1 ↔ Gi0/1 · 172.16.34.0/30", "blue"],
+      ["R2-GW-A", "R3-GW-B", "HSRPv2 groups 10 and 20", "amber", "logical"]
+    ],
+    "legend": [
+      ["green", "802.1Q and LACP campus links"],
+      ["amber", "HSRPv2 gateways"],
+      ["blue", "OSPF 10 · Area 0 provider links"]
+    ],
+    "evidence": [
+      ["Campus switching", "The handoff reports LACP Po1 operational on both switches and SW2 as Rapid PVST+ root."],
+      ["Upstream OSPF", "Both gateways reportedly reached FULL with R4 and learned 203.0.113.100/32."],
+      ["HSRP and PAT", "Group 10 reportedly moved R2 → R3 → R2. In separate permitted tests, new traffic used PAT addresses 172.16.24.1 on R2 and 172.16.34.1 on R3."],
+      ["VLAN 10 ingress policy", "Separate tests reportedly counted five USERS-FILTER denies on each gateway."],
+      ["Separate VLAN 20 test", "The handoff reports permitted reachability and PAT during a temporary host-route test. The saved checkpoint omits that route."]
+    ],
+    "note": "The handoff supplies reported outcomes. Raw captures and the runtime VLAN database were unavailable. Fresh CML replay, transition timing, packet loss, session continuity, independent VLAN 20 failover, and WAN-only failure remain unverified.",
+    "sections": [
+      {"title": "Saved campus and gateway design", "columns": ["Segment or policy", "Saved configuration"], "rows": [["VLAN 10 USERS", "10.10.10.0/24 · HSRPv2 group 10 VIP 10.10.10.1/24."], ["VLAN 20 SERVERS", "10.10.20.0/24 · HSRPv2 group 20 VIP 10.10.20.1/24."], ["Campus trunks", "802.1Q carries both VLANs. Po1 uses Gi0/2 and Gi0/3 as distinct active LACP members on both switches."], ["Provider routing", "OSPFv2 10 Area 0 runs on both point-to-point provider links and R4 Lo0."], ["PAT and ACL", "Both gateways overload their local Gi0/1 with independent PAT state. USERS-FILTER denies VLAN 10 echo to 203.0.113.100 inbound on Gi0/0.10. VLAN 20 has no attached filter."]]}
+    ],
+    "sources": [
+      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.md",
+      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/configs/README.md",
+      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md",
+      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/scope.md"
+    ]
+  },
+  {
+    "svg": "encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg",
+    "brand": "ENCOR  /  INTEGRATED LAB 20A",
+    "title": "Dual-ISP enterprise WAN",
+    "description": "OSPF and BGP connect the two providers. IP SLA tracks the primary static default and a floating route provides the alternate.",
+    "layout": {"card_width": 236, "column_pitch": 390, "row_gap": 120},
+    "nodes": [
+      {"id": "PC-USERS", "role": "Desktop · VLAN 10 users", "at": [0, 0], "accent": "green", "details": [["eth0", "10.20.10.10/24"], ["Gateway", "10.20.10.1"]]},
+      {"id": "SW1-ACCESS", "role": "IOSvL2 · campus access", "at": [1, 0], "accent": "green", "details": [["Gi0/0", "802.1Q · VLANs 10 and 20"], ["Gi0/1", "VLAN 10 access"], ["Gi0/2", "VLAN 20 access"]]},
+      {"id": "PC-SERVERS", "role": "Desktop · VLAN 20 servers", "at": [2, 0], "accent": "green", "details": [["eth0", "10.20.20.20/24"], ["Gateway", "10.20.20.1"]]},
+      {"id": "R1-CORE", "role": "IOSv · VLAN gateways and WAN core", "at": [1, 1], "accent": "blue", "details": [["Lo0", "1.1.1.1/32"], ["Gi0/0.10", "10.20.10.1/24"], ["Gi0/0.20", "10.20.20.1/24"], ["Gi0/1", "10.20.12.1/30"], ["Gi0/2", "10.20.13.1/30"], ["Track 10", "IP SLA 10 reachability"]]},
+      {"id": "R2-EDGE-A", "role": "IOSv · AS 65000 primary edge", "at": [0, 2], "accent": "blue", "details": [["Lo0", "2.2.2.2/32"], ["Gi0/0", "10.20.12.2/30"], ["Gi0/1", "198.51.100.1/30"]]},
+      {"id": "R3-EDGE-B", "role": "IOSv · AS 65000 alternate edge", "at": [2, 2], "accent": "blue", "details": [["Lo0", "3.3.3.3/32"], ["Gi0/0", "10.20.13.2/30"], ["Gi0/1", "203.0.113.1/30"]]},
+      {"id": "R4-ISP-A", "role": "IOSv · AS 65100 primary ISP", "at": [0, 3], "accent": "amber", "details": [["Lo0", "4.4.4.4/32 · SLA target"], ["Gi0/0", "198.51.100.2/30"], ["Gi0/1", "192.0.2.1/30"]]},
+      {"id": "R5-ISP-B", "role": "IOSv · AS 65200 alternate ISP", "at": [2, 3], "accent": "blue", "details": [["Lo0", "5.5.5.5/32"], ["Gi0/0", "203.0.113.2/30"], ["Gi0/1", "192.0.2.2/30"]]}
+    ],
+    "links": [
+      ["PC-USERS", "SW1-ACCESS", "eth0 ↔ Gi0/1", "green"],
+      ["PC-SERVERS", "SW1-ACCESS", "eth0 ↔ Gi0/2", "green"],
+      ["SW1-ACCESS", "R1-CORE", "Gi0/0 ↔ Gi0/0 · 802.1Q", "green"],
+      ["R1-CORE", "R2-EDGE-A", "Gi0/1 ↔ Gi0/0 · 10.20.12.0/30", "blue"],
+      ["R1-CORE", "R3-EDGE-B", "Gi0/2 ↔ Gi0/0 · 10.20.13.0/30", "blue"],
+      ["R2-EDGE-A", "R4-ISP-A", "Gi0/1 ↔ Gi0/0 · 198.51.100.0/30", "amber"],
+      ["R3-EDGE-B", "R5-ISP-B", "Gi0/1 ↔ Gi0/0 · 203.0.113.0/30", "blue"],
+      ["R4-ISP-A", "R5-ISP-B", "Gi0/1 ↔ Gi0/1 · 192.0.2.0/30", "blue"],
+      ["R2-EDGE-A", "R3-EDGE-B", "Loopback iBGP · AS 65000", "amber", "logical"],
+      ["R1-CORE", "R4-ISP-A", "IP SLA 10 · ICMP to 4.4.4.4", "amber", "logical"]
+    ],
+    "link_ports": {"10": ["W", "W"]},
+    "legend": [
+      ["green", "Campus access and 802.1Q"],
+      ["blue", "Routed WAN · OSPF and BGP"],
+      ["amber", "Primary fault link and logical sessions"]
+    ],
+    "evidence": [
+      ["Provider return paths", "After the ISP return-route repair, R1 received 5/5 replies from each loopback using the respective pinned host route."],
+      ["Primary baseline", "Captured SLA OK and Track 10 Up. R1 installed the AD 1 default via 10.20.12.2."],
+      ["Primary handoff outage", "R2 lost its R4 eBGP adjacency and the route to 4.4.4.4. SLA timed out, Track 10 went Down, and R1 selected 10.20.13.2 (AD 10) with CEF egress Gi0/2."],
+      ["Primary restored", "Captured SLA OK and Track 10 Up. R1 selected 10.20.12.2 (AD 1) again with CEF egress Gi0/1."]
+    ],
+    "note": "The CEF snapshots cover only R1’s selected egress. End-to-end backup delivery, desktop delivery, Internet connectivity, and convergence duration remain unverified. Fresh CML import, boot, and runtime replay remain pending.",
+    "sections": [
+      {"title": "Saved WAN routing and tracking", "columns": ["Function", "Saved configuration"], "rows": [["VLAN routing", "VLAN 10 uses 10.20.10.0/24 and VLAN 20 uses 10.20.20.0/24. Their gateways are passive in OSPF 10 Area 0."], ["OSPF underlay", "R1–R2 (10.20.12.0/30) and R1–R3 (10.20.13.0/30) run OSPF 10 Area 0. OSPF supplies reachability to the edge loopbacks."], ["BGP sessions", "R2 and R3 peer from Lo0 in AS 65000. R2 sets next-hop-self toward R3. R2–R4, R3–R5, and R4–R5 use direct eBGP. The historical outage targeted the R2–R4 handoff."], ["Tracked default", "Track 10 controls the default via 10.20.12.2 (AD 1). The floating default via 10.20.13.2 uses AD 10."], ["IP SLA and pinned targets", "IP SLA 10 sends ICMP echo from 10.20.12.1 to 4.4.4.4 every 5 seconds. R1 pins 4.4.4.4/32 via 10.20.12.2 and 5.5.5.5/32 via 10.20.13.2."], ["ISP return routes", "R4 routes 10.20.12.0/30 and 10.20.13.0/30 via 198.51.100.1. R5 routes 10.20.13.0/30 via 203.0.113.1."]]}
+    ],
+    "sources": [
+      "encor-integrated-labs/20A-DUAL-ISP-WAN/topology.md",
+      "encor-integrated-labs/20A-DUAL-ISP-WAN/configs/README.md",
+      "encor-integrated-labs/20A-DUAL-ISP-WAN/verification/README.md",
+      "encor-integrated-labs/20A-DUAL-ISP-WAN/scope.md"
+    ]
+  },
+  {
+    "svg": "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/topology.svg",
+    "title": "Enterprise WAN QoS",
+    "brand": "ENCOR  /  20B  ENTERPRISE WAN QOS",
+    "description": "R2 classifies and marks traffic on the preferred static path, then schedules it beneath a 2 Mbps aggregate shaper.",
+    "layout": {"card_width": 248, "column_pitch": 404, "row_gap": 92},
+    "nodes": [
+      {"id": "PC-CLIENT", "at": [0, 0], "role": "Alpine traffic generator", "accent": "green", "details": [["eth0", "10.20.10.10/24"], ["Gateway", "10.20.10.1"]]},
+      {"id": "R1-CORE", "at": [1, 0], "role": "IOSv · client gateway", "accent": "blue", "details": [["Gi0/0", "10.20.10.1/24"], ["Gi0/1", "10.20.12.1/30"], ["Gi0/2", "10.20.13.1/30"], ["Lo0", "1.1.1.1/32"]]},
+      {"id": "R2-EDGE-A", "at": [0, 1], "role": "IOSv · primary QoS edge", "accent": "blue", "details": [["Gi0/0", "10.20.12.2/30"], ["Gi0/1", "198.51.100.1/30"], ["Lo0", "2.2.2.2/32"]]},
+      {"id": "R3-EDGE-B", "at": [2, 1], "role": "IOSv · alternate edge", "accent": "amber", "details": [["Gi0/0", "10.20.13.2/30"], ["Gi0/1", "203.0.113.1/30"], ["Lo0", "3.3.3.3/32"]]},
+      {"id": "R4-ISP-A", "at": [0, 2], "role": "IOSv · server gateway", "accent": "blue", "details": [["Gi0/0", "198.51.100.2/30"], ["Gi0/1", "192.0.2.1/30"], ["Gi0/2", "10.20.40.1/24"], ["Lo0", "4.4.4.4/32"]]},
+      {"id": "R5-ISP-B", "at": [2, 2], "role": "IOSv · alternate transit", "accent": "amber", "details": [["Gi0/0", "203.0.113.2/30"], ["Gi0/1", "192.0.2.2/30"], ["Lo0", "5.5.5.5/32"]]},
+      {"id": "PC-SERVER", "at": [0, 3], "role": "Alpine traffic receiver", "accent": "green", "details": [["eth0", "10.20.40.10/24"], ["Gateway", "10.20.40.1"]]}
+    ],
+    "links": [
+      ["PC-CLIENT", "R1-CORE", "eth0 ↔ Gi0/0 · 10.20.10.0/24", "green"],
+      ["R1-CORE", "R2-EDGE-A", "Gi0/1 ↔ Gi0/0 · 10.20.12.0/30", "blue"],
+      ["R1-CORE", "R3-EDGE-B", "Gi0/2 ↔ Gi0/0 · 10.20.13.0/30", "amber"],
+      ["R2-EDGE-A", "R4-ISP-A", "Gi0/1 ↔ Gi0/0 · 198.51.100.0/30", "blue"],
+      ["R3-EDGE-B", "R5-ISP-B", "Gi0/1 ↔ Gi0/0 · 203.0.113.0/30", "amber"],
+      ["R4-ISP-A", "R5-ISP-B", "Gi0/1 ↔ Gi0/1 · 192.0.2.0/30", "amber"],
+      ["R4-ISP-A", "PC-SERVER", "Gi0/2 ↔ eth0 · 10.20.40.0/24", "green"]
+    ],
+    "legend": [
+      ["blue", "Preferred WAN path"],
+      ["amber", "Configured floating WAN path"],
+      ["green", "Endpoint LANs"]
+    ],
+    "evidence": [
+      ["Ingress marking · recorded", "CLI counters showed 895 EF and 2,041 AF21 markings. The lab record reported 15 cumulative CS0 markings."],
+      ["Temporary ingress policer · captured", "At about 1.05 Mbps offered, the receiver got 500 kbps. The 932 policer drops matched 932 missing iPerf datagrams. The temporary policer was removed."],
+      ["Final hierarchical QoS", "CLI showed the 2 Mbps parent target. The reported interface output drops rose from 155 to 575 while individual queues reported no drops."],
+      ["AF31 trial and AF21 recovery", "AF31-marked TCP reached the server while missing the egress AF21 class. After AF21 was restored, both ingress and egress business matches rose by 2,391."]
+    ],
+    "note": "Historical tests used the R2 path. Fresh CML import, boot, route test and QoS replay remain pending. IOSv limits and unequal workloads constrain comparisons. The exact HQoS drop mechanism, shaping accuracy and scheduling guarantees remain unresolved.",
+    "sections": [
+      {"title": "Static routes in the saved design", "columns": ["Preference", "Client LAN to server LAN", "Server LAN to client LAN"], "rows": [["Preferred static · AD 1", "R1 → R2 → R4 via 10.20.12.2 at R1", "R4 → R2 → R1 via 198.51.100.1 at R4"], ["Floating static · AD 10", "R1 → R3 → R5 → R4 via 10.20.13.2 at R1", "R4 → R5 → R3 → R1 via 192.0.2.2 at R4"]]},
+      {"title": "R2-EDGE-A saved QoS policy", "columns": ["Interface and stage", "Traffic selector or policy", "Configured treatment"], "rows": [["Gi0/0 ingress · MARK-IN", "PC-CLIENT to PC-SERVER UDP destination 5001", "VOICE sets EF (46)"], ["Gi0/0 ingress · MARK-IN", "PC-CLIENT to PC-SERVER TCP destination 5002", "BUSINESS sets AF21 (18)"], ["Gi0/0 ingress · MARK-IN", "Remaining traffic", "class-default sets CS0"], ["Gi0/1 egress · WAN-SHAPE", "Parent shaper", "2,000,000 bps aggregate target · invokes WAN-OUT"], ["WAN-OUT child", "VOICE-EF · DSCP EF", "Strict priority (LLQ) · priority 1200 kbps"], ["WAN-OUT child", "BUSINESS-AF21 · DSCP AF21", "CBWFQ · bandwidth 300 kbps under congestion"], ["WAN-OUT child", "Remaining traffic", "class-default"]]},
+      {"title": "Reported traffic comparison", "columns": ["Policy phase", "Workload", "UDP receiver rate · loss · jitter", "TCP throughput"], "rows": [["Baseline", "Individual flows", "1.05 Mbps · 0% · 0.211 ms", "3.21 Mbps"], ["Marking only", "Individual flows", "1.05 Mbps · 0% · 0.239 ms", "2.51 Mbps"], ["LLQ", "Concurrent flows", "942 kbps · 10% · 8.339 ms", "1.30 Mbps"], ["LLQ + CBWFQ", "Concurrent flows", "924 kbps · 12% · 0.362 ms", "1.36 Mbps"], ["Hierarchical QoS", "Concurrent flows", "944 kbps · 10% · 0.449 ms", "701 kbps"]]}
+    ],
+    "sources": [
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/topology.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/configs/README.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/operation.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/marking.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/policing.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md",
+      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/scope.md"
+    ]
   }
 ]

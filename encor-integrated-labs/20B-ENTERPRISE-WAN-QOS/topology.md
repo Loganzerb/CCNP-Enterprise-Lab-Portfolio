@@ -1,6 +1,6 @@
 # Lab 20B topology and addressing
 
-The saved topology connects five IOSv nodes (`iosv-159-3-m3`) and two Alpine Desktop nodes (`desktop-3-13-2-xfce`). Solid links mark the preferred client-to-server path. Dashed links mark physical links on the alternate path to R4. The diagram and port table were checked against the original interface and link definitions. [Evidence scope](scope.md)
+The saved topology connects five IOSv nodes (`iosv-159-3-m3`) and two Alpine Desktop nodes (`desktop-3-13-2-xfce`). In the schematic below, solid links mark the preferred client-to-server path and dashed links mark the physical alternate path to R4. The portfolio illustration marks the alternate path in amber. The diagram and port table were checked against the original interface and link definitions. [Evidence scope](scope.md)
 
 ```mermaid
 flowchart LR

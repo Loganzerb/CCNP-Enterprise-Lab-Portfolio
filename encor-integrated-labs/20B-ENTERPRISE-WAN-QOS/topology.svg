@@ -1,196 +1,255 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1090" viewBox="0 0 1280 1090" role="img" aria-labelledby="title desc">
-  <title id="title">20B / Enterprise WAN QoS</title>
-  <desc id="desc">Seven devices and seven physical links. PC-CLIENT eth0 connects to R1-CORE Gi0/0. The preferred static path crosses R1 Gi0/1 to R2-EDGE-A Gi0/0, then R2 Gi0/1 to R4-ISP-A Gi0/0. The configured floating path uses R1 Gi0/2 to R3-EDGE-B Gi0/0, R3 Gi0/1 to R5-ISP-B Gi0/0, and R5 Gi0/1 to R4 Gi0/1. R4 Gi0/2 connects to PC-SERVER eth0. R2 marks client-to-server UDP port 5001 as EF and TCP port 5002 as AF21. Its 2 Mbps WAN-SHAPE parent invokes WAN-OUT for EF strict priority, AF21 minimum bandwidth allocation, and default traffic. The historical ingress policer dropped 932 packets, matching the iPerf loss, and the AF21 correction restored classification for 2,391 packets. The temporary policer was removed. IOSv limits apply and the hierarchical policy's separate output-drop mechanism remains unresolved. Engineering illustration based on the saved CML topology, with separate historical lab results.</desc>
-  <style>
-    svg {font-family:Arial,Helvetica,sans-serif}
-    text {fill:#f3f7fa}
-    .bg {fill:#061e32}
-    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-    .note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
-    .inner {fill:#0c273c;stroke:#527084;stroke-width:1}
-    .heading {font-size:34px;font-weight:700}
-    .subtitle {font-size:22px;fill:#b9cfdf}
-    .device-name {font-size:24px;font-weight:700}
-    .label {font-size:19px}
-    .muted {font-size:19px;fill:#c0d3df}
-    .port {font-size:18px;fill:#c0d3df}
-    .network {font-size:19px;font-weight:700;fill:#63ceda}
-    .note-title {font-size:22px;font-weight:700;fill:#e5bb6d}
-    .policy-title {font-size:20px;font-weight:700}
-    .cyan {stroke:#63ceda}
-    .gold {stroke:#e5bb6d}
-    .accent,.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
-    .qos-pill {fill:#0c273c;stroke:#e5bb6d;stroke-width:1}
-    .qos-label {font-size:18px;font-weight:700;fill:#e5bb6d}
-  </style>
-  <defs>
-    <marker id="policy-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
-      <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
-    </marker>
-  </defs>
-  <rect class="bg" width="1280" height="1090"/>
-  <g id="diagram-heading" class="diagram-heading">
-    <text x="48" y="59" class="heading" text-anchor="start">20B / ENTERPRISE WAN QoS</text>
-    <text x="48" y="96" class="subtitle" text-anchor="start">Application traffic classification, hierarchical scheduling, and rate enforcement</text>
-    <path d="M49 129H88" class="link cyan"/>
-    <text x="100" y="136" class="muted" text-anchor="start">Physical link</text>
-    <path d="M250 129H289" class="logical"/>
-    <text x="301" y="136" class="muted" text-anchor="start">Policy flow</text>
-    <text x="1232" y="136" class="muted" text-anchor="end">5 IOSv routers · 2 Alpine endpoints</text>
-  </g>
-  <g id="physical-l0" class="physical-link" data-a="PC-CLIENT:eth0" data-b="R1-CORE:Gi0/0" data-network="10.20.10.0/24">
-    <title>PC-CLIENT:eth0 to R1-CORE:Gi0/0, 10.20.10.0/24</title>
-    <path d="M258 234H434" class="link cyan"/>
-    <text x="346" y="221" class="network" text-anchor="middle">10.20.10.0/24</text>
-    <text x="268" y="258" class="port" text-anchor="start">eth0</text>
-    <text x="424" y="258" class="port" text-anchor="end">Gi0/0</text>
-  </g>
-  <g id="physical-l1" class="physical-link" data-a="R1-CORE:Gi0/1" data-b="R2-EDGE-A:Gi0/0" data-network="10.20.12.0/30">
-    <title>R1-CORE:Gi0/1 to R2-EDGE-A:Gi0/0, 10.20.12.0/30</title>
-    <path d="M464 330V376H171V426" class="link cyan"/>
-    <text x="317" y="363" class="network" text-anchor="middle">10.20.12.0/30</text>
-    <text x="451" y="350" class="port" text-anchor="end">Gi0/1</text>
-    <text x="184" y="411" class="port" text-anchor="start">Gi0/0</text>
-  </g>
-  <g id="physical-l2" class="physical-link" data-a="R1-CORE:Gi0/2" data-b="R3-EDGE-B:Gi0/0" data-network="10.20.13.0/30">
-    <title>R1-CORE:Gi0/2 to R3-EDGE-B:Gi0/0, 10.20.13.0/30</title>
-    <path d="M642 330V376H673V426" class="link cyan"/>
-    <text x="658" y="359" class="network" text-anchor="start">10.20.13.0/30</text>
-    <text x="630" y="350" class="port" text-anchor="end">Gi0/2</text>
-    <text x="686" y="411" class="port" text-anchor="start">Gi0/0</text>
-  </g>
-  <g id="physical-l3" class="physical-link" data-a="R2-EDGE-A:Gi0/1" data-b="R4-ISP-A:Gi0/0" data-network="198.51.100.0/30">
-    <title>R2-EDGE-A:Gi0/1 to R4-ISP-A:Gi0/0, 198.51.100.0/30</title>
-    <path d="M171 558V653" class="link cyan"/>
-    <text x="187" y="613" class="network" text-anchor="start">198.51.100.0/30</text>
-    <text x="187" y="580" class="port" text-anchor="start">Gi0/1</text>
-    <text x="187" y="642" class="port" text-anchor="start">Gi0/0</text>
-  </g>
-  <g id="physical-l4" class="physical-link" data-a="R3-EDGE-B:Gi0/1" data-b="R5-ISP-B:Gi0/0" data-network="203.0.113.0/30">
-    <title>R3-EDGE-B:Gi0/1 to R5-ISP-B:Gi0/0, 203.0.113.0/30</title>
-    <path d="M673 558V653" class="link cyan"/>
-    <text x="657" y="613" class="network" text-anchor="end">203.0.113.0/30</text>
-    <text x="657" y="580" class="port" text-anchor="end">Gi0/1</text>
-    <text x="657" y="642" class="port" text-anchor="end">Gi0/0</text>
-  </g>
-  <g id="physical-l5" class="physical-link" data-a="R4-ISP-A:Gi0/1" data-b="R5-ISP-B:Gi0/1" data-network="192.0.2.0/30">
-    <title>R4-ISP-A:Gi0/1 to R5-ISP-B:Gi0/1, 192.0.2.0/30</title>
-    <path d="M294 721H550" class="link cyan"/>
-    <text x="422" y="708" class="network" text-anchor="middle">192.0.2.0/30</text>
-    <text x="307" y="746" class="port" text-anchor="start">Gi0/1</text>
-    <text x="537" y="746" class="port" text-anchor="end">Gi0/1</text>
-  </g>
-  <g id="physical-l6" class="physical-link" data-a="R4-ISP-A:Gi0/2" data-b="PC-SERVER:eth0" data-network="10.20.40.0/24">
-    <title>R4-ISP-A:Gi0/2 to PC-SERVER:eth0, 10.20.40.0/24</title>
-    <path d="M171 805V889" class="link cyan"/>
-    <text x="187" y="852" class="network" text-anchor="start">10.20.40.0/24</text>
-    <text x="187" y="827" class="port" text-anchor="start">Gi0/2</text>
-    <text x="187" y="878" class="port" text-anchor="start">eth0</text>
-  </g>
-  <g id="pc-client" class="device-card" data-device="PC-CLIENT" data-cml-id="n3" data-type="desktop" data-addresses="eth0:10.20.10.10/24;GW:10.20.10.1">
-    <rect x="48" y="176" width="210" height="132" rx="12" class="card"/>
-    <path d="M64 177H242" class="accent cyan"/>
-    <text x="64" y="209" class="device-name" text-anchor="start">PC-CLIENT</text>
-    <text x="64" y="235" class="muted" text-anchor="start">Alpine Desktop</text>
-    <text x="64" y="260" class="label" text-anchor="start">eth0  10.20.10.10/24</text>
-    <text x="64" y="284" class="label" text-anchor="start">GW  10.20.10.1</text>
-  </g>
-  <g id="r1-core" class="device-card" data-device="R1-CORE" data-cml-id="n0" data-type="iosv" data-addresses="Gi0/0:10.20.10.1/24;Gi0/1:10.20.12.1/30;Gi0/2:10.20.13.1/30" data-loopback="1.1.1.1/32">
-    <rect x="434" y="176" width="246" height="154" rx="12" class="card"/>
-    <path d="M450 177H664" class="accent cyan"/>
-    <text x="450" y="209" class="device-name" text-anchor="start">R1-CORE</text>
-    <text x="450" y="235" class="muted" text-anchor="start">IOSv · Lo0 1.1.1.1/32</text>
-    <text x="450" y="260" class="label" text-anchor="start">Gi0/0  10.20.10.1/24</text>
-    <text x="450" y="284" class="label" text-anchor="start">Gi0/1  10.20.12.1/30</text>
-    <text x="450" y="308" class="label" text-anchor="start">Gi0/2  10.20.13.1/30</text>
-  </g>
-  <g id="r2-edge-a" class="device-card" data-device="R2-EDGE-A" data-cml-id="n1" data-type="iosv" data-addresses="Gi0/0:10.20.12.2/30;Gi0/1:198.51.100.1/30" data-loopback="2.2.2.2/32">
-    <rect x="48" y="426" width="246" height="132" rx="12" class="card"/>
-    <path d="M64 427H278" class="accent gold"/>
-    <text x="64" y="459" class="device-name" text-anchor="start">R2-EDGE-A</text>
-    <text x="64" y="485" class="muted" text-anchor="start">IOSv · Lo0 2.2.2.2/32</text>
-    <text x="64" y="510" class="label" text-anchor="start">Gi0/0  10.20.12.2/30</text>
-    <text x="64" y="534" class="label" text-anchor="start">Gi0/1  198.51.100.1/30</text>
-    <rect x="228" y="441" width="52" height="25" rx="6" class="qos-pill"/>
-    <text x="254" y="460" class="qos-label" text-anchor="middle">QoS</text>
-  </g>
-  <g id="r3-edge-b" class="device-card" data-device="R3-EDGE-B" data-cml-id="n2" data-type="iosv" data-addresses="Gi0/0:10.20.13.2/30;Gi0/1:203.0.113.1/30" data-loopback="3.3.3.3/32">
-    <rect x="550" y="426" width="246" height="132" rx="12" class="card"/>
-    <path d="M566 427H780" class="accent cyan"/>
-    <text x="566" y="459" class="device-name" text-anchor="start">R3-EDGE-B</text>
-    <text x="566" y="485" class="muted" text-anchor="start">IOSv · Lo0 3.3.3.3/32</text>
-    <text x="566" y="510" class="label" text-anchor="start">Gi0/0  10.20.13.2/30</text>
-    <text x="566" y="534" class="label" text-anchor="start">Gi0/1  203.0.113.1/30</text>
-  </g>
-  <g id="r4-isp-a" class="device-card" data-device="R4-ISP-A" data-cml-id="n4" data-type="iosv" data-addresses="Gi0/0:198.51.100.2/30;Gi0/1:192.0.2.1/30;Gi0/2:10.20.40.1/24" data-loopback="4.4.4.4/32">
-    <rect x="48" y="653" width="246" height="152" rx="12" class="card"/>
-    <path d="M64 654H278" class="accent cyan"/>
-    <text x="64" y="686" class="device-name" text-anchor="start">R4-ISP-A</text>
-    <text x="64" y="712" class="muted" text-anchor="start">IOSv · Lo0 4.4.4.4/32</text>
-    <text x="64" y="737" class="label" text-anchor="start">Gi0/0  198.51.100.2/30</text>
-    <text x="64" y="761" class="label" text-anchor="start">Gi0/1  192.0.2.1/30</text>
-    <text x="64" y="785" class="label" text-anchor="start">Gi0/2  10.20.40.1/24</text>
-  </g>
-  <g id="r5-isp-b" class="device-card" data-device="R5-ISP-B" data-cml-id="n5" data-type="iosv" data-addresses="Gi0/0:203.0.113.2/30;Gi0/1:192.0.2.2/30" data-loopback="5.5.5.5/32">
-    <rect x="550" y="653" width="246" height="152" rx="12" class="card"/>
-    <path d="M566 654H780" class="accent cyan"/>
-    <text x="566" y="686" class="device-name" text-anchor="start">R5-ISP-B</text>
-    <text x="566" y="712" class="muted" text-anchor="start">IOSv · Lo0 5.5.5.5/32</text>
-    <text x="566" y="737" class="label" text-anchor="start">Gi0/0  203.0.113.2/30</text>
-    <text x="566" y="761" class="label" text-anchor="start">Gi0/1  192.0.2.2/30</text>
-  </g>
-  <g id="pc-server" class="device-card" data-device="PC-SERVER" data-cml-id="n6" data-type="desktop" data-addresses="eth0:10.20.40.10/24;GW:10.20.40.1">
-    <rect x="48" y="889" width="246" height="140" rx="12" class="card"/>
-    <path d="M64 890H278" class="accent cyan"/>
-    <text x="64" y="922" class="device-name" text-anchor="start">PC-SERVER</text>
-    <text x="64" y="948" class="muted" text-anchor="start">Alpine Desktop</text>
-    <text x="64" y="973" class="label" text-anchor="start">eth0  10.20.40.10/24</text>
-    <text x="64" y="997" class="label" text-anchor="start">GW  10.20.40.1</text>
-  </g>
-  <g id="route-choice" class="engineering-callout">
-    <rect x="324" y="821" width="472" height="208" rx="12" class="note"/>
-    <text x="346" y="856" class="note-title" text-anchor="start">STATIC ROUTE CHOICES</text>
-    <text x="346" y="886" class="label" text-anchor="start">Preferred: client → R1 → R2 → R4 → server</text>
-    <text x="346" y="913" class="label" text-anchor="start">Configured floating path: R1 → R3 → R5 → R4</text>
-    <text x="346" y="940" class="label" text-anchor="start">R1 next hops: 10.20.12.2 (AD 1) and</text>
-    <text x="346" y="964" class="muted" text-anchor="start">10.20.13.2 (AD 10, floating).</text>
-    <text x="346" y="1003" class="muted" text-anchor="start">Endpoints run iPerf TCP and UDP tests.</text>
-  </g>
-  <g id="qos-policy" class="engineering-callout">
-    <rect x="838" y="176" width="394" height="557" rx="12" class="note"/>
-    <text x="858" y="213" class="note-title" text-anchor="start">R2-EDGE-A / FINAL POLICY</text>
-    <rect x="858" y="233" width="354" height="168" rx="10" class="card"/>
-    <text x="876" y="265" class="policy-title" text-anchor="start">Gi0/0 INBOUND · MARK-IN</text>
-    <text x="876" y="295" class="muted" text-anchor="start">Client-to-server ACL matches</text>
-    <text x="876" y="320" class="label" text-anchor="start">UDP destination 5001 → EF (46)</text>
-    <text x="876" y="345" class="label" text-anchor="start">TCP destination 5002 → AF21 (18)</text>
-    <text x="876" y="370" class="label" text-anchor="start">Remaining traffic → CS0</text>
-    <path d="M985 406V441" class="logical" marker-end="url(#policy-arrow)"/>
-    <text x="1001" y="430" class="muted" text-anchor="start">Classify using DSCP</text>
-    <rect x="858" y="449" width="354" height="260" rx="10" class="card"/>
-    <text x="876" y="481" class="policy-title" text-anchor="start">Gi0/1 OUTBOUND · WAN-SHAPE</text>
-    <text x="876" y="510" class="label" text-anchor="start">2 Mbps aggregate shaping target</text>
-    <rect x="875" y="529" width="320" height="163" rx="8" class="inner"/>
-    <text x="889" y="558" class="policy-title" text-anchor="start">WAN-OUT / CHILD POLICY</text>
-    <text x="889" y="583" class="label" text-anchor="start">VOICE-EF · strict priority</text>
-    <text x="889" y="605" class="muted" text-anchor="start">1,200 kbps priority allocation</text>
-    <text x="889" y="629" class="label" text-anchor="start">BUSINESS-AF21 · CBWFQ</text>
-    <text x="889" y="651" class="muted" text-anchor="start">300 kbps minimum in congestion</text>
-    <text x="889" y="677" class="label" text-anchor="start">class-default · remaining traffic</text>
-  </g>
-  <g id="historical-evidence" class="engineering-callout">
-    <rect x="838" y="757" width="394" height="272" rx="12" class="note"/>
-    <text x="858" y="793" class="note-title" text-anchor="start">CAPTURED LAB RESULTS</text>
-    <text x="858" y="825" class="label" text-anchor="start">932 ingress policer drops matched</text>
-    <text x="858" y="850" class="label" text-anchor="start">932 missing iPerf datagrams.</text>
-    <text x="858" y="882" class="label" text-anchor="start">AF21 recovery: +2,391 ingress and</text>
-    <text x="858" y="907" class="label" text-anchor="start">+2,391 egress business classifications.</text>
-    <text x="858" y="939" class="muted" text-anchor="start">Temporary policer removed.</text>
-    <text x="858" y="964" class="muted" text-anchor="start">IOSv forwarding limits apply.</text>
-    <text x="858" y="989" class="muted" text-anchor="start">HQoS output-drop mechanism unresolved.</text>
-  </g>
-  <g id="diagram-provenance" class="diagram-provenance">
-    <text x="48" y="1067" class="muted" text-anchor="start">Engineering illustration from saved CML topology · Results from historical captures</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="2538" viewBox="0 0 1160 2538" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Enterprise WAN QoS</title>
+<desc id="diagram-desc">R2 classifies and marks traffic on the preferred static path, then schedules it beneath a 2 Mbps aggregate shaper. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1160" height="2538" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  20B  ENTERPRISE WAN QOS</text>
+<text x="1128" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Enterprise WAN QoS</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R2 classifies and marks traffic on the preferred static path, then schedules it beneath a 2 Mbps aggregate shaper.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Preferred WAN path</text>
+<rect x="202" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="213" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Configured floating WAN path</text>
+<rect x="442" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="453" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Endpoint LANs</text>
+<polyline points="300,280 456,280" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="300,280 456,280" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300" cy="280" r="3.5" fill="#8bdeb9"/>
+<circle cx="456" cy="280" r="3.5" fill="#8bdeb9"/>
+<polyline points="558,371 558,447 176,447 176,463" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="558,371 558,447 176,447 176,463" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="558" cy="371" r="3.5" fill="#9ccbfa"/>
+<circle cx="176" cy="463" r="3.5" fill="#9ccbfa"/>
+<polyline points="602,371 602,447 984,447 984,463" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="602,371 602,447 984,447 984,463" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="602" cy="371" r="3.5" fill="#f5bc75"/>
+<circle cx="984" cy="463" r="3.5" fill="#f5bc75"/>
+<polyline points="176,622 176,714" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="176,622 176,714" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="176" cy="622" r="3.5" fill="#9ccbfa"/>
+<circle cx="176" cy="714" r="3.5" fill="#9ccbfa"/>
+<polyline points="984,622 984,714" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="984,622 984,714" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="984" cy="622" r="3.5" fill="#f5bc75"/>
+<circle cx="984" cy="714" r="3.5" fill="#f5bc75"/>
+<polyline points="300,804 860,804" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="300,804 860,804" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300" cy="804" r="3.5" fill="#f5bc75"/>
+<circle cx="860" cy="804" r="3.5" fill="#f5bc75"/>
+<polyline points="176,895 176,987" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="176,895 176,987" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="176" cy="895" r="3.5" fill="#8bdeb9"/>
+<circle cx="176" cy="987" r="3.5" fill="#8bdeb9"/>
+<rect x="362.5" y="268" width="31" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="378" y="285" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">L1</text>
+<rect x="321.0" y="435" width="222" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="432" y="452" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 10.20.12.0/30</text>
+<rect x="616.0" y="435" width="224" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="728" y="452" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/2 ↔ Gi0/0 · 10.20.13.0/30</text>
+<rect x="184.5" y="656" width="237" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="303" y="673" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 198.51.100.0/30</text>
+<rect x="743.5" y="656" width="231" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="859" y="673" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 203.0.113.0/30</text>
+<rect x="473.5" y="792" width="213" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="580" y="809" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/1 · 192.0.2.0/30</text>
+<rect x="185.0" y="929" width="220" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="295" y="946" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ eth0 · 10.20.40.0/24</text>
+<g transform="translate(52 190)">
+<rect x="0" y="0" width="248" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-CLIENT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Alpine traffic generator</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.10/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gateway</text>
+<text x="87" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.1</text>
+</g>
+<g transform="translate(456 190)">
+<rect x="0" y="0" width="248" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · client gateway</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.10.1/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.12.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.13.1/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+</g>
+<g transform="translate(52 463)">
+<rect x="0" y="0" width="248" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · primary QoS edge</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.12.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+</g>
+<g transform="translate(860 463)">
+<rect x="0" y="0" width="248" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-EDGE-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">IOSv · alternate edge</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.13.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3/32</text>
+</g>
+<g transform="translate(52 714)">
+<rect x="0" y="0" width="248" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-ISP-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · server gateway</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.40.1/24</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4.4.4.4/32</text>
+</g>
+<g transform="translate(860 714)">
+<rect x="0" y="0" width="248" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-ISP-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">IOSv · alternate transit</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">5.5.5.5/32</text>
+</g>
+<g transform="translate(52 987)">
+<rect x="0" y="0" width="248" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Alpine traffic receiver</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.40.10/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gateway</text>
+<text x="87" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.40.1</text>
+</g>
+<text x="32" y="1196" font-size="18" font-weight="600" fill="#f3f7fb" text-anchor="start">Link labels</text>
+<text x="32" y="1222" font-size="16" font-weight="700" fill="#8bdeb9" text-anchor="start">L1</text>
+<text x="76" y="1222" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">PC-CLIENT  ↔  R1-CORE  ·  eth0 ↔ Gi0/0 · 10.20.10.0/24</text>
+<text x="32" y="1259" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1128" y="1259" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1277" width="1096" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1300" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="355" y="1300" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1314" width="1096" height="61" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1337" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Ingress marking · recorded</text>
+<text x="355" y="1337" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">CLI counters showed 895 EF and 2,041 AF21 markings. The lab record reported 15 cumulative CS0</text>
+<text x="355" y="1361" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">markings.</text>
+<rect x="32" y="1377" width="1096" height="61" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1400" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Temporary ingress policer · captured</text>
+<text x="355" y="1400" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">At about 1.05 Mbps offered, the receiver got 500 kbps. The 932 policer drops matched 932 missing iPerf</text>
+<text x="355" y="1424" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">datagrams. The temporary policer was removed.</text>
+<rect x="32" y="1440" width="1096" height="61" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1463" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Final hierarchical QoS</text>
+<text x="355" y="1463" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">CLI showed the 2 Mbps parent target. The reported interface output drops rose from 155 to 575 while</text>
+<text x="355" y="1487" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">individual queues reported no drops.</text>
+<rect x="32" y="1503" width="1096" height="61" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1526" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">AF31 trial and AF21 recovery</text>
+<text x="355" y="1526" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">AF31-marked TCP reached the server while missing the egress AF21 class. After AF21 was restored, both</text>
+<text x="355" y="1550" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">ingress and egress business matches rose by 2,391.</text>
+<text x="44" y="1590" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Historical tests used the R2 path. Fresh CML import, boot, route test and QoS replay remain pending. IOSv limits and unequal workloads constrain</text>
+<text x="44" y="1613" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">comparisons. The exact HQoS drop mechanism, shaping accuracy and scheduling guarantees remain unresolved.</text>
+<text x="32" y="1661" font-size="22" font-weight="600" fill="#f3f7fb" text-anchor="start">Static routes in the saved design</text>
+<rect x="32" y="1678" width="1096" height="37" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1701" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Preference</text>
+<text x="333.67" y="1701" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Client LAN to server LAN</text>
+<text x="743.33" y="1701" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Server LAN to client LAN</text>
+<rect x="32" y="1717" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1740" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Preferred static · AD 1</text>
+<text x="333.67" y="1740" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1 → R2 → R4 via 10.20.12.2 at R1</text>
+<text x="743.33" y="1740" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 → R2 → R1 via 198.51.100.1 at R4</text>
+<rect x="32" y="1756" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1779" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Floating static · AD 10</text>
+<text x="333.67" y="1779" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1 → R3 → R5 → R4 via 10.20.13.2 at R1</text>
+<text x="743.33" y="1779" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 → R5 → R3 → R1 via 192.0.2.2 at R4</text>
+<text x="32" y="1838" font-size="22" font-weight="600" fill="#f3f7fb" text-anchor="start">R2-EDGE-A saved QoS policy</text>
+<rect x="32" y="1855" width="1096" height="37" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1878" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Interface and stage</text>
+<text x="309.0" y="1878" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Traffic selector or policy</text>
+<text x="712.0" y="1878" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Configured treatment</text>
+<rect x="32" y="1894" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1917" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi0/0 ingress · MARK-IN</text>
+<text x="309.0" y="1917" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">PC-CLIENT to PC-SERVER UDP destination 5001</text>
+<text x="712.0" y="1917" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">VOICE sets EF (46)</text>
+<rect x="32" y="1933" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1956" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi0/0 ingress · MARK-IN</text>
+<text x="309.0" y="1956" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">PC-CLIENT to PC-SERVER TCP destination 5002</text>
+<text x="712.0" y="1956" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">BUSINESS sets AF21 (18)</text>
+<rect x="32" y="1972" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1995" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi0/0 ingress · MARK-IN</text>
+<text x="309.0" y="1995" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Remaining traffic</text>
+<text x="712.0" y="1995" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">class-default sets CS0</text>
+<rect x="32" y="2011" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="2034" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi0/1 egress · WAN-SHAPE</text>
+<text x="309.0" y="2034" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Parent shaper</text>
+<text x="712.0" y="2034" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">2,000,000 bps aggregate target · invokes WAN-OUT</text>
+<rect x="32" y="2050" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="2073" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">WAN-OUT child</text>
+<text x="309.0" y="2073" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">VOICE-EF · DSCP EF</text>
+<text x="712.0" y="2073" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Strict priority (LLQ) · priority 1200 kbps</text>
+<rect x="32" y="2089" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="2112" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">WAN-OUT child</text>
+<text x="309.0" y="2112" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">BUSINESS-AF21 · DSCP AF21</text>
+<text x="712.0" y="2112" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">CBWFQ · bandwidth 300 kbps under congestion</text>
+<rect x="32" y="2128" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="2151" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">WAN-OUT child</text>
+<text x="309.0" y="2151" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Remaining traffic</text>
+<text x="712.0" y="2151" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">class-default</text>
+<text x="32" y="2210" font-size="22" font-weight="600" fill="#f3f7fb" text-anchor="start">Reported traffic comparison</text>
+<rect x="32" y="2227" width="1096" height="37" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="2250" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Policy phase</text>
+<text x="305.5" y="2250" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Workload</text>
+<text x="562.0" y="2250" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">UDP receiver rate · loss · jitter</text>
+<text x="898.5" y="2250" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">TCP throughput</text>
+<rect x="32" y="2266" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="2289" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Baseline</text>
+<text x="305.5" y="2289" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Individual flows</text>
+<text x="562.0" y="2289" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">1.05 Mbps · 0% · 0.211 ms</text>
+<text x="898.5" y="2289" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">3.21 Mbps</text>
+<rect x="32" y="2305" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="2328" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Marking only</text>
+<text x="305.5" y="2328" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Individual flows</text>
+<text x="562.0" y="2328" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">1.05 Mbps · 0% · 0.239 ms</text>
+<text x="898.5" y="2328" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">2.51 Mbps</text>
+<rect x="32" y="2344" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="2367" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">LLQ</text>
+<text x="305.5" y="2367" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Concurrent flows</text>
+<text x="562.0" y="2367" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">942 kbps · 10% · 8.339 ms</text>
+<text x="898.5" y="2367" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">1.30 Mbps</text>
+<rect x="32" y="2383" width="1096" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="2406" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">LLQ + CBWFQ</text>
+<text x="305.5" y="2406" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Concurrent flows</text>
+<text x="562.0" y="2406" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">924 kbps · 12% · 0.362 ms</text>
+<text x="898.5" y="2406" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">1.36 Mbps</text>
+<rect x="32" y="2422" width="1096" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="2445" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Hierarchical QoS</text>
+<text x="305.5" y="2445" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Concurrent flows</text>
+<text x="562.0" y="2445" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">944 kbps · 10% · 0.449 ms</text>
+<text x="898.5" y="2445" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">701 kbps</text>
+<text x="32" y="2486" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="topology.md"><text x="172" y="2486" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
+<a href="configs/README.md"><text x="283" y="2486" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">configs/README.md</text></a>
+<a href="operation.md"><text x="446" y="2486" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">operation.md</text></a>
+<a href="verification/marking.md"><text x="562" y="2486" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/marking.md</text></a>
+<a href="verification/policing.md"><text x="746" y="2486" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/policing.md</text></a>
+<a href="verification/traffic-performance.md"><text x="172" y="2508" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/traffic-performance.md</text></a>
+<a href="troubleshooting/README.md"><text x="430" y="2508" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">troubleshooting/README.md</text></a>
+<a href="scope.md"><text x="651" y="2508" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">scope.md</text></a>
+</g>
 </svg>
