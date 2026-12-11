@@ -1,37 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">RD-07 | Mutual Redistribution</title><desc id="diagram-desc">R2 restores the missing EIGRP-to-OSPF direction. R1 · O E2 [110/20]   ·   R3 · D EX [170/51456]   ·   Both pings pass</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="566" viewBox="0 0 1120 566" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">RD-07 | Mutual Redistribution</title>
+<desc id="diagram-desc">R2 restores EIGRP-to-OSPF redistribution to complete the exchange. Addresses and wiring follow the corrected CML YAML. The table summarizes recorded practice results.</desc>
+<rect x="0" y="0" width="1120" height="566" rx="0" fill="#101e30" stroke="none"/>
 <g font-family="Segoe UI, Arial, sans-serif">
-<rect x="0" y="0" width="1120" height="640" rx="0" fill="#101e30" stroke="none"/>
-<text x="32" y="39" font-size="14" fill="#9ccbfa" font-weight="700" text-anchor="start">ENARSI  /  03  REDISTRIBUTION</text>
-<text x="1088" y="39" font-size="14" fill="#d4e7f8" font-weight="600" text-anchor="end">CORRECTED TOPOLOGY</text>
-<text x="32" y="83" font-size="31" fill="#f3f7fb" font-weight="700" text-anchor="start">RD-07  |  Mutual Redistribution</text>
-<text x="33" y="116" font-size="18" fill="#d4e7f8" font-weight="400" text-anchor="start">R2 restores the missing EIGRP-to-OSPF direction.</text>
-<line x1="247" y1="317" x2="452" y2="317" stroke="#9ccbfa" stroke-width="3"/>
-<text x="349.5" y="284" font-size="17" fill="#f3f7fb" font-weight="600" text-anchor="middle">10.12.12.0/30</text>
-<text x="349.5" y="306" font-size="15" fill="#9ccbfa" font-weight="600" text-anchor="middle">OSPF 10 · Area 0</text>
-<line x1="667" y1="317" x2="873" y2="317" stroke="#8bdeb9" stroke-width="3"/>
-<text x="770" y="284" font-size="17" fill="#f3f7fb" font-weight="600" text-anchor="middle">10.23.23.0/30</text>
-<text x="770" y="306" font-size="15" fill="#8bdeb9" font-weight="600" text-anchor="middle">EIGRP AS 100</text>
-<rect x="32" y="229" width="215" height="120" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="33" y="242" width="4" height="94" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="49" y="263" font-size="26" fill="#f3f7fb" font-weight="700" text-anchor="start">R1</text>
-<text x="49" y="287" font-size="15" fill="#9ccbfa" font-weight="600" text-anchor="start">OSPF route origin</text>
-<text x="49" y="310" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Gi0/0  10.12.12.1/30</text>
-<text x="49" y="333" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Lo10  172.16.10.1/24</text>
-<rect x="452" y="252" width="215" height="120" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="453" y="265" width="4" height="94" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="469" y="286" font-size="26" fill="#f3f7fb" font-weight="700" text-anchor="start">R2</text>
-<text x="469" y="310" font-size="15" fill="#f5bc75" font-weight="600" text-anchor="start">ASBR · R2 repair</text>
-<text x="469" y="333" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Gi0/0  10.12.12.2/30</text>
-<text x="469" y="356" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Gi0/1  10.23.23.2/30</text>
-<rect x="873" y="252" width="215" height="120" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="874" y="265" width="4" height="94" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="890" y="286" font-size="26" fill="#f3f7fb" font-weight="700" text-anchor="start">R3</text>
-<text x="890" y="310" font-size="15" fill="#8bdeb9" font-weight="600" text-anchor="start">EIGRP route origin</text>
-<text x="890" y="333" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Gi0/0  10.23.23.1/30</text>
-<text x="890" y="356" font-size="15" fill="#d4e7f8" font-weight="400" text-anchor="start">Lo20  172.16.20.1/24</text>
-<rect x="32" y="515" width="1056" height="91" rx="12" fill="#182c41" stroke="#344b61"/>
-<text x="52" y="548" font-size="17" fill="#f5bc75" font-weight="600" text-anchor="start">R2 · OSPF 10 ↔ EIGRP 100</text>
-<text x="52" y="577" font-size="16" fill="#d4e7f8" font-weight="400" text-anchor="start">R1 · O E2 [110/20]   ·   R3 · D EX [170/51456]   ·   Both pings pass</text>
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI  /  03  REDISTRIBUTION</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">CORRECTED TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">RD-07  |  Mutual Redistribution</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R2 restores EIGRP-to-OSPF redistribution to complete the exchange.</text>
+<path d="M254 225 H449" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="351.5" y="212" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.12.0/30</text>
+<text x="351.5" y="249" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="middle">OSPF 10 · Area 0</text>
+<path d="M671 225 H866" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="768.5" y="212" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.23.23.0/30</text>
+<text x="768.5" y="249" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="middle">EIGRP AS 100</text>
+<rect x="32" y="156" width="222" height="139" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="33" y="169" width="4" height="113" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="49" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="50" y="220" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF</text>
+<text x="50" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="114" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.1/30</text>
+<text x="50" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo10</text>
+<text x="114" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.10.1/24</text>
+<rect x="449" y="156" width="222" height="139" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="450" y="169" width="4" height="113" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="466" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R2</text>
+<text x="467" y="220" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Redistribution · repair</text>
+<text x="467" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="531" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.2/30</text>
+<text x="467" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="531" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.23.23.2/30</text>
+<rect x="866" y="156" width="222" height="139" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="867" y="169" width="4" height="113" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="883" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R3</text>
+<text x="884" y="220" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP</text>
+<text x="884" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="948" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.23.23.1/30</text>
+<text x="884" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo20</text>
+<text x="948" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.20.1/24</text>
+<text x="32" y="350" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="350" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="368" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="391" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="584.5" y="391" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result</text>
+<rect x="32" y="405" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="428" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1 route to 172.16.20.0/24</text>
+<text x="584.5" y="428" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">O E2 [110/20] via R2</text>
+<rect x="32" y="442" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="465" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R3 route to 172.16.10.0/24</text>
+<text x="584.5" y="465" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">D EX [170/51456] via R2</text>
+<rect x="32" y="479" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="502" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Loopback-sourced pings</text>
+<text x="584.5" y="502" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5 in both directions</text>
+<text x="32" y="541" font-size="14" font-weight="400" fill="#aec4d6" text-anchor="start">Source · verification.md</text>
+<rect x="630" y="528" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="641" y="541" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF</text>
+<rect x="704" y="528" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="715" y="541" font-size="14" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP</text>
+<rect x="782" y="528" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="793" y="541" font-size="14" font-weight="600" fill="#f5bc75" text-anchor="start">Investigation / redistribution boundary</text>
 </g>
 </svg>

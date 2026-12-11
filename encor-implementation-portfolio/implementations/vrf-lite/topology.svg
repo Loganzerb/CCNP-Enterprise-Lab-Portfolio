@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 742" role="img" aria-labelledby="title description" width="1200" height="742">
   <title id="title">10 / VRF-LITE</title>
   <desc id="description">One R4-BRANCH IOSv router contains three separate IPv4 lookup contexts. CORPORATE RD 65000:10 binds Loopback100 at 172.16.10.1/24 and discards 192.168.100.0/24 through Null0. GUEST RD 65000:20 binds Loopback200 at the same address and discards 192.168.200.0/24 through Null0. Local pings to 172.16.10.1 yielded 5/5 in each VRF and 0/5 in the global context in the original CML session. Inter-router VRF forwarding remains untested.</desc>
   <style>
@@ -57,4 +57,12 @@
   <rect x="48" y="557" width="1104" height="99" rx="12" class="note"/>
     <text x="70" y="593" class="note-heading" text-anchor="start">REPORTED LOCAL ISOLATION</text>
     <text x="70" y="627" class="small" text-anchor="start">The separate Null0 routes discard traffic. Inter-router VRF forwarding remains untested.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="680" width="1200" height="62" fill="#101e30"/>
+<path d="M0 681H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="699" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="699" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="699" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="717" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

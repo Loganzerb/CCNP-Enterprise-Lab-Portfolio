@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="671" viewBox="0 0 1200 671" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 733" role="img" aria-labelledby="title desc" width="1200" height="733">
 <title id="title">16 / ERSPAN</title>
 <desc id="desc">Historical ERSPAN session 1 on R1-CORE. SW3-ACCESS Gi0/2 connects to R1 Gi1, the bidirectional mirror source. R1 sends GRE with outer source 1.1.1.1 and destination 10.30.40.100. R4-BRANCH Gi0/2 connects to PC2 eth0. PC2 reported five GRE packets, no kernel drops, protocol type 0x88BE and sequences 253 through 257. Inner frames and the embedded ERSPAN ID were not decoded. No ERSPAN session is retained in the finished export.</desc>
 <style>
@@ -77,4 +77,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="571" width="1104" height="79" rx="12" class="note"/>
 <text x="66" y="603" class="note-title" text-anchor="start">REPORTED ENCAPSULATED DELIVERY</text>
 <text x="66" y="631" class="small" text-anchor="start">Five GRE packets, zero kernel drops, sequences 253–257. The capture left the inner frames undecoded.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="671" width="1200" height="62" fill="#101e30"/>
+<path d="M0 672H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="690" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="690" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="690" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="708" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

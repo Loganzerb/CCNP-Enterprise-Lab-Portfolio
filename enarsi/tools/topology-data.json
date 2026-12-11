@@ -1,0 +1,430 @@
+{
+  "RT-01": {
+    "description": "R1 prefers OSPF and uses a higher-distance static route during withdrawal.",
+    "investigation": "R1",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "OSPF primary",
+        "OSPF [110/2]"
+      ],
+      [
+        "OSPF withdrawn",
+        "Static [115/0]; transit-source ping 5/5"
+      ],
+      [
+        "After recovery",
+        "OSPF FULL/DR; loopback-source ping 5/5"
+      ]
+    ]
+  },
+  "RT-02": {
+    "description": "R1 removes the more-specific Null0 route so the OSPF /24 can forward traffic.",
+    "investigation": "R1",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 installed path",
+        "OSPF [110/2] via 10.12.12.2"
+      ],
+      [
+        "R1 running configuration",
+        "No static routes"
+      ],
+      [
+        "Loopback-source ping",
+        "5/5"
+      ]
+    ]
+  },
+  "RT-03": {
+    "description": "R2 detaches EXPORT so the iBGP next hop resolves through OSPF.",
+    "investigation": "R2",
+    "linkNotes": {
+      "R1:GigabitEthernet0/0–R2:GigabitEthernet0/0": "iBGP AS 65000 · Loopback0 peers"
+    },
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 iBGP summary",
+        "One received prefix"
+      ],
+      [
+        "R1 BGP best path and RIB",
+        "Valid internal path via 2.2.2.2; administrative distance 200"
+      ],
+      [
+        "OSPF and reachability",
+        "FULL/DR; ping 5/5"
+      ]
+    ]
+  },
+  "RT-04": {
+    "description": "An eligible floating static on R1 takes over during OSPF withdrawal.",
+    "investigation": "R1",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "OSPF withdrawn",
+        "No OSPF neighbors; static AD 115 installed; transit-source ping 5/5"
+      ],
+      [
+        "After recovery",
+        "OSPF FULL/DR; AD 110 restored; loopback-source ping 5/5"
+      ]
+    ]
+  },
+  "RT-05": {
+    "description": "R1 re-enables Cisco Express Forwarding and checks the installed OSPF route.",
+    "investigation": "R1",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 FIB",
+        "/24 via 10.12.12.2 on Gi0/0"
+      ],
+      [
+        "OSPF and reachability",
+        "OSPF [110/2]; FULL/DR; ping 5/5"
+      ],
+      [
+        "Configuration save",
+        "write memory returned [OK]"
+      ]
+    ]
+  },
+  "RT-06": {
+    "description": "R1 removes the Null0 /25 and restores CEF for the OSPF /24.",
+    "investigation": "R1",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 FIB",
+        "/24 via 10.12.12.2 on Gi0/0"
+      ],
+      [
+        "OSPF and reachability",
+        "OSPF [110/2]; FULL/DR; ping 5/5"
+      ],
+      [
+        "Configuration save",
+        "write memory returned [OK]"
+      ]
+    ]
+  },
+  "RF-01": {
+    "description": "R1’s inbound EIGRP ACL denies 172.16.30.0/24 and permits the remaining routes.",
+    "investigation": "R1",
+    "verificationTable": "Prefix advertised by R2"
+  },
+  "RF-02": {
+    "description": "R1’s inbound prefix list matches the advertised /24 exactly.",
+    "investigation": "R1",
+    "verificationTable": "Prefix advertised by R2"
+  },
+  "RF-03": {
+    "description": "R1 denies /25 through /32 within 172.16.0.0/16 on EIGRP import.",
+    "investigation": "R1",
+    "verificationTable": "Prefix advertised by R2"
+  },
+  "RF-04": {
+    "description": "R1 applies ROUTE-FILTER inbound where R2’s EIGRP updates arrive.",
+    "investigation": "R1",
+    "columns": [
+      "R1 routing table",
+      "Recorded result",
+      "Ping replies"
+    ],
+    "rows": [
+      [
+        "2.2.2.2/32",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.10.0/24",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.20.0/24",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.30.0/24",
+        "Absent",
+        "0/5 (expected)"
+      ]
+    ]
+  },
+  "RF-05": {
+    "description": "R1 denies the selected prefix and explicitly permits all other EIGRP routes.",
+    "investigation": "R1",
+    "columns": [
+      "R1 routing table",
+      "Recorded result",
+      "Ping replies"
+    ],
+    "rows": [
+      [
+        "2.2.2.2/32",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.10.0/24",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.20.0/24",
+        "Installed",
+        "5/5"
+      ],
+      [
+        "172.16.30.0/24",
+        "Absent",
+        "0/5 (expected)"
+      ]
+    ]
+  },
+  "RF-06": {
+    "description": "R1 assigns local preference 200 only to 172.16.20.0/24 on eBGP import.",
+    "investigation": "R1",
+    "verificationTable": "Received prefix"
+  },
+  "RF-07": {
+    "description": "R1 blocks 172.16.30.0/24 and gives 172.16.20.0/24 local preference 200.",
+    "investigation": "R1",
+    "verificationTable": "R2 advertisement"
+  },
+  "RD-01": {
+    "description": "R2 imports each domain’s routes into the other routing process.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R3 route to 172.16.10.0/24",
+        "D EX [170/51456] via 10.23.23.2"
+      ],
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via 10.12.12.2"
+      ],
+      [
+        "Loopback-sourced pings",
+        "5/5 in both directions"
+      ]
+    ]
+  },
+  "RD-02": {
+    "description": "R2 sets the EIGRP seed delay to 200 × 10 µs for routes imported from OSPF.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R3 route to 172.16.10.0/24",
+        "D EX [170/77056] via 10.23.23.2"
+      ],
+      [
+        "R3 EIGRP topology",
+        "Reported distance 76800; total delay 2010 µs"
+      ],
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via 10.12.12.2"
+      ],
+      [
+        "Loopback-sourced pings",
+        "5/5 in both directions"
+      ]
+    ]
+  },
+  "RD-03": {
+    "description": "R2 and R3 advertise R4’s prefix into OSPF. R1 compares the total E1 cost.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 Type 5 LSDB",
+        "E1 external metric 30 from R2 and 20 from R3"
+      ],
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E1 [110/40] via 10.12.12.2 (R2)"
+      ]
+    ]
+  },
+  "RD-04": {
+    "description": "R2 and R3 advertise equal E2 metrics. R1 selects R2 by forwarding cost.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 Type 5 LSDB",
+        "Both ASBRs advertised external metric 20, type E2"
+      ],
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via 10.12.12.2; forwarding metric 10"
+      ]
+    ]
+  },
+  "RD-05": {
+    "description": "R2 removes the competing static route so EIGRP can import the active OSPF route.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R2 route to 172.16.10.0/24",
+        "Installed route owned by OSPF"
+      ],
+      [
+        "R3 route to 172.16.10.0/24",
+        "D EX [170/51456] via R2"
+      ],
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via R2"
+      ],
+      [
+        "Loopback-sourced pings",
+        "5/5 in both directions"
+      ]
+    ]
+  },
+  "RD-06": {
+    "description": "R2 permits two OSPF prefixes into EIGRP and excludes 172.16.30.0/24.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R2 APPROVED prefix list",
+        "Permits 172.16.10.0/24 and 172.16.11.0/24"
+      ],
+      [
+        "R3 route to 172.16.30.0/24",
+        "Absent from the RIB and EIGRP topology table"
+      ],
+      [
+        "Approved loopback pings",
+        "R3 to 172.16.10.1 and 172.16.11.1, and R1 to 172.16.20.1: 5/5 each"
+      ],
+      [
+        "Restricted loopback ping",
+        "R3 to 172.16.30.1: 0/5 as intended"
+      ]
+    ]
+  },
+  "RD-07": {
+    "description": "R2 restores EIGRP-to-OSPF redistribution to complete the exchange.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via R2"
+      ],
+      [
+        "R3 route to 172.16.10.0/24",
+        "D EX [170/51456] via R2"
+      ],
+      [
+        "Loopback-sourced pings",
+        "5/5 in both directions"
+      ]
+    ]
+  },
+  "RD-08": {
+    "description": "Both ASBRs tag routes on export and deny tagged routes returning to their source domain.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E2 [110/20] via R2; both Type 5 LSAs carried tag 200"
+      ],
+      [
+        "R4 route to 172.16.10.0/24",
+        "D EX [170/51456]; two equal successors via R2 and R3, both tag 100"
+      ],
+      [
+        "Loopback-sourced pings",
+        "5/5 in both directions"
+      ]
+    ]
+  },
+  "RD-09": {
+    "description": "Both ASBRs apply matching seed metrics, origin tags, and selective redistribution.",
+    "investigation": "R2",
+    "columns": [
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R1 route to 172.16.20.0/24",
+        "O E1 [110/30] via 10.12.12.2, tag 420"
+      ],
+      [
+        "R4 route to 172.16.10.0/24",
+        "D EX [170/51456], tag 310; successors 10.24.24.1 and 10.34.34.1"
+      ],
+      [
+        "R4 route to 172.16.30.0/24",
+        "Absent from the RIB and EIGRP topology table"
+      ],
+      [
+        "Approved loopback pings",
+        "5/5 in both directions"
+      ],
+      [
+        "Restricted loopback ping",
+        "R4 to 172.16.30.1: 0/5 as intended"
+      ]
+    ]
+  }
+}

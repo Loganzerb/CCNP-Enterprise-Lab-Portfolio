@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 548" role="img" aria-labelledby="title desc" width="1200" height="548">
 <title id="title">16 / REMOTE SPAN</title>
 <desc id="desc">Historical RSPAN exercise. R2-EDGE-A Gi0/0 connects to SW1-DIST-A Gi0/3, the bidirectional mirror source. Copies enter remote-span VLAN 999 and cross the trunk from SW1 Gi0/2 to SW3-ACCESS Gi0/0. SW3 Gi0/3 sends the mirrored copies to PC1 eth0. Five packets and zero kernel drops were reported, including a unicast NTP packet from 2.2.2.2 to 1.1.1.1. The final checkpoint has the sessions removed and the original trunk allowance restored.</desc>
 <style>
@@ -78,4 +78,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <text x="66" y="407" class="note-title" text-anchor="start">REPORTED REMOTE DELIVERY</text>
 <text x="66" y="435" class="small" text-anchor="start">Five packets, zero kernel drops. The PC1 capture included unicast NTP from 2.2.2.2 to 1.1.1.1.</text>
 <text x="66" y="459" class="small" text-anchor="start">Final trunk allow lists: VLANs 10, 20, 30 and 99.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="486" width="1200" height="62" fill="#101e30"/>
+<path d="M0 487H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="505" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="505" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="505" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="523" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1017" viewBox="0 0 1200 1017" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1079" role="img" aria-labelledby="title desc" width="1200" height="1079">
   <title id="title">01 / VLANs, TRUNKING, AND DTP</title>
   <desc id="desc">Campus view of seven devices and eight physical links. VLAN 10 reaches the client and three campus routers. VLANs 10, 20, 30 and 99 are allowed on the trunks and VLAN 99 is native. The SW1 to SW3 link was used for the desirable and auto negotiation exercise.</desc>
   <style>
@@ -115,4 +115,12 @@
   <path class="link" d="M48 990H88"/>
   <text x="103" y="995" class="small" text-anchor="start">Physical link</text>
   <text x="1152" y="995" class="small" text-anchor="end">Saved CML checkpoint · campus paths shown</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="1017" width="1200" height="62" fill="#101e30"/>
+<path d="M0 1018H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="1036" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="1036" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="1036" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="1054" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

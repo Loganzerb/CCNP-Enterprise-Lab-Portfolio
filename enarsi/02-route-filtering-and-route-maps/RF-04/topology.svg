@@ -1,51 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="564" viewBox="0 0 1120 564" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">RF-04 | Distribute-List Troubleshooting</title>
-<desc id="diagram-desc">Explanatory topology. R2 advertises loopbacks over 10.12.12.0/30 to R1. The table shows intended handling after correction.</desc>
-<rect width="1120" height="564" fill="#101e30"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="664" viewBox="0 0 1120 664" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">RF-04 | EIGRP distribute-list direction</title>
+<desc id="diagram-desc">R1 applies ROUTE-FILTER inbound where R2’s EIGRP updates arrive. Addresses and wiring follow the corrected CML YAML. The table summarizes recorded practice results.</desc>
+<rect x="0" y="0" width="1120" height="664" rx="0" fill="#101e30" stroke="none"/>
 <g font-family="Segoe UI, Arial, sans-serif">
-<text x="32" y="45" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">RF-04  |  Distribute-List Troubleshooting</text>
-<text x="34" y="79" font-size="18" font-weight="400" fill="#b9cddd" text-anchor="start">EIGRP  /  Autonomous system 100</text>
-<rect x="32" y="109" width="242" height="130" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="33" y="124" width="4" height="98" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="50" y="152" font-size="34" font-weight="700" fill="#f3f7fb" text-anchor="start">R1</text>
-<text x="109" y="150" font-size="18" font-weight="600" fill="#b9cddd" text-anchor="start">EIGRP 100</text>
-<text x="50" y="187" font-size="19" font-weight="400" fill="#d4e7f8" text-anchor="start">Lo0   1.1.1.1/32</text>
-<text x="50" y="217" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Inbound policy</text>
-<rect x="846" y="109" width="242" height="130" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="847" y="124" width="4" height="98" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="864" y="152" font-size="34" font-weight="700" fill="#f3f7fb" text-anchor="start">R2</text>
-<text x="923" y="150" font-size="18" font-weight="600" fill="#b9cddd" text-anchor="start">EIGRP 100</text>
-<text x="864" y="187" font-size="19" font-weight="400" fill="#d4e7f8" text-anchor="start">Lo0   2.2.2.2/32</text>
-<text x="864" y="217" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Route origin</text>
-<text x="560" y="136" font-size="21" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.12.0/30</text>
-<path d="M274 163 H846" fill="none" stroke="#7894ac" stroke-width="3" stroke-linecap="round"/>
-<text x="292" y="191" font-size="16" font-weight="400" fill="#b9cddd" text-anchor="start">Gi0/0   10.12.12.1</text>
-<text x="828" y="191" font-size="16" font-weight="400" fill="#b9cddd" text-anchor="end">10.12.12.2   Gi0/0</text>
-<path d="M659 219 H461 M469 214 L461 219 L469 224" fill="none" stroke="#8bdeb9" stroke-width="2" stroke-linecap="round"/>
-<text x="560" y="246" font-size="15" font-weight="500" fill="#8bdeb9" text-anchor="middle">Route advertisements</text>
-<text x="32" y="291" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">R2 loopbacks and R1 policy after correction</text>
-<text x="32" y="322" font-size="18" font-weight="400" fill="#b9cddd" text-anchor="start">Apply ROUTE-FILTER inbound on R1 Gi0/0 to filter advertisements received from R2.</text>
-<rect x="32" y="343" width="1056" height="36" rx="5" fill="#243b50" stroke="none"/>
-<text x="47" y="367" font-size="16" font-weight="600" fill="#b9cddd" text-anchor="start">R2 interface</text>
-<text x="260" y="367" font-size="16" font-weight="600" fill="#b9cddd" text-anchor="start">Interface address</text>
-<text x="537" y="367" font-size="16" font-weight="600" fill="#b9cddd" text-anchor="start">Advertised prefix</text>
-<text x="842" y="367" font-size="16" font-weight="600" fill="#b9cddd" text-anchor="start">R1 policy result</text>
-<rect x="32" y="381" width="1056" height="39" rx="0" fill="#182c41" stroke="none"/>
-<text x="47" y="407" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">Loopback0</text>
-<text x="260" y="407" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">2.2.2.2/32</text>
-<text x="537" y="407" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">2.2.2.2/32</text>
-<text x="842" y="407" font-size="19" font-weight="600" fill="#8bdeb9" text-anchor="start">Accept</text>
-<text x="47" y="447" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">Loopback10</text>
-<text x="260" y="447" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.10.1/24</text>
-<text x="537" y="447" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.10.0/24</text>
-<text x="842" y="447" font-size="19" font-weight="600" fill="#8bdeb9" text-anchor="start">Accept</text>
-<rect x="32" y="461" width="1056" height="39" rx="0" fill="#182c41" stroke="none"/>
-<text x="47" y="487" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">Loopback20</text>
-<text x="260" y="487" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.20.1/24</text>
-<text x="537" y="487" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.20.0/24</text>
-<text x="842" y="487" font-size="19" font-weight="600" fill="#8bdeb9" text-anchor="start">Accept</text>
-<text x="47" y="527" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">Loopback30</text>
-<text x="260" y="527" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.30.1/24</text>
-<text x="537" y="527" font-size="19" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.30.0/24</text>
-<text x="842" y="527" font-size="19" font-weight="600" fill="#ffb4a3" text-anchor="start">Deny</text>
-</g></svg>
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI  /  02  ROUTE FILTERING AND ROUTE MAPS</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">CORRECTED TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">RF-04  |  EIGRP distribute-list direction</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R1 applies ROUTE-FILTER inbound where R2’s EIGRP updates arrive.</text>
+<path d="M394 256 H726" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="243" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.12.0/30</text>
+<text x="560.0" y="280" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="middle">EIGRP AS 100</text>
+<rect x="132" y="156" width="262" height="200" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="133" y="169" width="4" height="174" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="149" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="150" y="220" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Under investigation</text>
+<text x="150" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="214" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+<text x="150" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="214" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.1/30</text>
+<rect x="726" y="156" width="262" height="200" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="727" y="169" width="4" height="174" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="743" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R2</text>
+<text x="744" y="220" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP</text>
+<text x="744" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="808" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+<text x="744" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="808" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.2/30</text>
+<text x="744" y="293" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo10</text>
+<text x="808" y="293" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.10.1/24</text>
+<text x="744" y="316" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo20</text>
+<text x="808" y="316" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.20.1/24</text>
+<text x="744" y="339" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo30</text>
+<text x="808" y="339" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.30.1/24</text>
+<text x="32" y="411" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="411" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="429" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="452" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">R1 routing table</text>
+<text x="403.0" y="452" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result</text>
+<text x="756.0" y="452" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Ping replies</text>
+<rect x="32" y="466" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="489" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">2.2.2.2/32</text>
+<text x="403.0" y="489" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Installed</text>
+<text x="756.0" y="489" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5</text>
+<rect x="32" y="503" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="526" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.10.0/24</text>
+<text x="403.0" y="526" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Installed</text>
+<text x="756.0" y="526" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5</text>
+<rect x="32" y="540" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="563" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.20.0/24</text>
+<text x="403.0" y="563" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Installed</text>
+<text x="756.0" y="563" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">5/5</text>
+<rect x="32" y="577" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="600" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.30.0/24</text>
+<text x="403.0" y="600" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Absent</text>
+<text x="756.0" y="600" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">0/5 (expected)</text>
+<text x="32" y="639" font-size="14" font-weight="400" fill="#aec4d6" text-anchor="start">Source · verification.md</text>
+<rect x="630" y="626" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="641" y="639" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF</text>
+<rect x="704" y="626" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="715" y="639" font-size="14" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP</text>
+<rect x="782" y="626" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="793" y="639" font-size="14" font-weight="600" fill="#f5bc75" text-anchor="start">Investigation / redistribution boundary</text>
+</g>
+</svg>

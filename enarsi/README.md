@@ -2,6 +2,8 @@
 
 Focused Cisco Modeling Labs (CML) scenarios that document fault isolation, corrective action, and verification. Each technology section has its own drill index, topology diagrams, lab files, and evidence.
 
+[Topology visual standard and generator](topology-standard.md)
+
 | Section | Focus | Results |
 |---|---|---|
 | [01 — Routing Fundamentals](01-routing-fundamentals/README.md) | Administrative distance, longest prefix match, recursive next-hop resolution, floating statics, RIB/FIB, and integrated troubleshooting | [Section performance dashboard](01-routing-fundamentals/performance.md) |

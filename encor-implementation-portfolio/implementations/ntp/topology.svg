@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="666" viewBox="0 0 1200 666" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 728" role="img" aria-labelledby="title description" width="1200" height="728">
   <title id="title">12 / NTP</title>
   <desc id="description">R1-CORE is configured as the internal NTP master at stratum 3 and uses Loopback0 at 1.1.1.1/32. R2-EDGE-A is configured to reach 1.1.1.1 using key 10 and source Loopback0 at 2.2.2.2/32. The physical core-to-edge link joins R1 GigabitEthernet2 at 10.30.12.1/30 to R2 GigabitEthernet0/2 at 10.30.12.2/30. The original CML session reported 5/5 loopback ping replies. NTP authentication and synchronization are pending operational verification.</desc>
   <style>
@@ -54,4 +54,12 @@
     <text x="637" y="520" class="small" text-anchor="start">Authenticated NTP exchange</text>
     <text x="637" y="557" class="small" text-anchor="start">R2 clock synchronization and local stratum</text>
   <text x="48" y="645" class="small" text-anchor="start">Solid cyan shows a physical link. Gold dashes show the configured association between loopbacks.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="666" width="1200" height="62" fill="#101e30"/>
+<path d="M0 667H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="685" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="685" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="685" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="703" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

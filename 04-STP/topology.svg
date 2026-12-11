@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1270" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1332" role="img" aria-labelledby="title desc" width="1200" height="1332">
 <title id="title">STP topology: safe redundancy and preferred roots</title>
 <desc id="desc">Saved five-switch Rapid PVST+ topology using long path costs, with two configured VLAN 10 endpoints. SW1-DIST-A prefers VLANs 10 and 20 at priority 24576; SW4-DIST-B prefers VLANs 30 and 40 at priority 24576. Exact wiring: SW1 Gi0/0 to SW2 Gi0/0; SW1 Gi0/1 to SW3 Gi0/0; SW2 Gi0/1 to SW4 Gi0/0; SW3 Gi0/1 to SW4 Gi0/1; SW2 Gi0/2 to SW3 Gi0/2; SW2 Gi0/3 to PC1 eth0; SW3 Gi0/3 to PC2 eth0; SW4 Gi0/2 to SW5 Gi0/0; SW4 Gi0/3 to SW5 Gi0/1. PC1 is configured as 192.168.10.11/24 and PC2 as 192.168.10.12/24. SW5-ROGUE is a controlled test switch. Its two uplinks are separate trunks in the saved configuration. A separate earlier LACP stage temporarily bundled them as Po1, with captured short costs of 3 while healthy and 4 after one member failed. This diagram depicts wiring and configured preferences; it does not assert a simultaneous forwarding snapshot or client test result.</desc>
 <style>
@@ -24,4 +24,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="1170" width="1104" height="75" rx="8" class="note"/>
 <text x="70" y="1200" class="label" text-anchor="start">Cyan: main trunks · Gold: test-switch trunks · Gray: endpoint links</text>
 <text x="70" y="1228" class="label" text-anchor="start">Wiring and root preferences; forwarding roles change by VLAN and experiment.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="1270" width="1200" height="62" fill="#101e30"/>
+<path d="M0 1271H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="1289" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="1289" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="1289" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="1307" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

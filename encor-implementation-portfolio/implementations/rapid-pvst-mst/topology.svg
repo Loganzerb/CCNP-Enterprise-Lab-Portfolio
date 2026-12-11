@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="791" viewBox="0 0 1200 791" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 853" role="img" aria-labelledby="title desc" width="1200" height="853">
   <title id="title">03 / RAPID PVST+ AND MST</title>
   <desc id="desc">Three switches in region CAMPUS revision 1. SW1 is the reported root for MST 0 and 1 and SW2 for MST 2. Gold lines show expected direct root directions under default path costs, not observed failover traffic. Two physical links form the distribution port channel.</desc>
   <style>
@@ -78,4 +78,12 @@
   <path class="logical" d="M255 763H295"/>
   <text x="310" y="768" class="small" text-anchor="start">Logical relationship</text>
   <text x="1152" y="768" class="small" text-anchor="end">Gold shows expected root directions under default link costs</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="791" width="1200" height="62" fill="#101e30"/>
+<path d="M0 792H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="810" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="810" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="810" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="828" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

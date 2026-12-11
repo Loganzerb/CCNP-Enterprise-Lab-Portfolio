@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="758" viewBox="0 0 1200 758" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc" width="1200" height="820">
   <title id="title">21 / NETCONF AND RESTCONF</title>
   <desc id="desc">The selected physical campus links run from PC1-CLIENT eth0 to SW3-ACCESS Gi0/3 and from SW3 Gi0/2 to R1-CORE Gi1 at 10.30.10.1/24. PC1 illustrates a possible client location. R1 has NETCONF-YANG configured with default SSH port 830 and RESTCONF with HTTPS on default port 443 and local HTTP authentication. Eight management processes were reported Running. API authentication and client exchanges remain unverified.</desc>
   <style>
@@ -67,4 +67,12 @@
     <text x="70" y="655" class="note-heading" text-anchor="start">REPORTED YANG PROCESS CHECK</text>
     <text x="70" y="688" class="small" text-anchor="start">All eight reported processes were Running. End-to-end client API operation remains unverified.</text>
   <text x="48" y="738" class="small" text-anchor="start">Solid cyan shows physical Ethernet links. Gold dashes identify configured service bindings.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="758" width="1200" height="62" fill="#101e30"/>
+<path d="M0 759H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="777" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="777" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="777" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="795" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>
