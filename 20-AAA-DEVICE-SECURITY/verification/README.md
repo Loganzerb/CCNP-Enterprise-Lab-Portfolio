@@ -25,6 +25,9 @@ These are selected, redacted excerpts from the recovered review package and the 
 
 The [supplied CML workbench capture](cml-workbench-capture.png) provides node and link context for the recorded environment.
 
+<img src="cml-workbench-capture.png" width="900" alt="Original CML workbench screenshot for the AAA lab"><br>
+<img src="../../assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
+
 Named centralized policies are configured on VTY 0–4; VTY 5–156 retains default-local login/EXEC policies. The online rejection has no captured server-side FAIL transaction. The outage session proves local access with the server unavailable, but its unrecorded VTY slot prevents assigning the exact named-method path. No command fallback test is claimed.
 
 [Overview](../README.md) · [Configurations](../configs/README.md) · [Operation](../operation.md) · [Topology](../topology.md) · [Lessons learned](../lessons-learned.md) · [Evidence scope](../scope.md)

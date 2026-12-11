@@ -1,6 +1,8 @@
 # RT-03 — Recursive Next-Hop Resolution
 
-![Topology](topology.svg)
+![Corrected topology illustration](topology.svg)
+
+[High-resolution PNG](topology.png)
 
 ## Ticket
 Investigate R2; restore intended forwarding to `172.16.30.0/24` and preserve routing adjacencies.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 792" role="img" aria-labelledby="title desc" width="1200" height="792">
   <title id="title">19 / SSH AND AAA</title>
   <desc id="desc">Selected physical campus links connect R1-CORE Gi1 to SW3-ACCESS Gi0/2, SW3 Gi0/0 to SW1-DIST-A Gi0/2, and SW1 Gi0/3 to R2-EDGE-A Gi0/0. Gold dashes show the logical SSH session from R1 to R2, separate from the selected physical links. The original session reported successful local AAA authentication and EXEC authorization, with privilege level 15. The later VTY management ACL is a separate enforcement test scope.</desc>
   <style>
@@ -73,4 +73,12 @@
     <text x="637" y="615" class="small" text-anchor="start">show privilege returned level 15.</text>
     <text x="637" y="645" class="small" text-anchor="start">Later VTY ACL enforcement remains unverified.</text>
   <text x="48" y="707" class="small" text-anchor="start">Selected physical links show campus context. The test verified SSH login and privilege on R2.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="730" width="1200" height="62" fill="#101e30"/>
+<path d="M0 731H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="749" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="749" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="749" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="767" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

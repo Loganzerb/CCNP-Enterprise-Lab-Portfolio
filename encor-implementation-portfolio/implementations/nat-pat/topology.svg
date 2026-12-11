@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="735" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 797" role="img" aria-labelledby="title desc" width="1200" height="797">
 <title id="title">09 / HISTORICAL NAT AND PAT</title>
 <desc id="desc">The saved campus wiring shows PC1 connected to SW3, SW3 to SW1, SW1 to R2, and R2 to R4. The lab record identifies R2 Gi0/0 as inside and Gi0/1 as outside during the four NAT trials. The diagram shows the recorded translation choices and reported twenty successful replies. All NAT configurations and temporary test routes were removed.</desc>
 <style>
@@ -99,4 +99,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="628" width="1104" height="82" rx="12" class="note"/>
 <text x="66" y="660" class="note-title" text-anchor="start">REPORTED · 20/20 REPLIES ACROSS FOUR TRIALS</text>
 <text x="66" y="688" class="small" text-anchor="start">40 NAT hits · 40 CEF translated packets · zero misses. Translation configuration removed afterward.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="735" width="1200" height="62" fill="#101e30"/>
+<path d="M0 736H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="754" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="754" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="754" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="772" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

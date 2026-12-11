@@ -1,6 +1,8 @@
 # RT-06 — Integrated Routing Troubleshooting
 
-![Topology](topology.svg)
+![Corrected topology illustration](topology.svg)
+
+[High-resolution PNG](topology.png)
 
 ## Ticket
 Investigate R1; restore intended forwarding to `172.16.60.0/24` and preserve routing adjacencies. Restore CEF operation.

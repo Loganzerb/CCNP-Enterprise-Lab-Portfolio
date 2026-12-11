@@ -1,6 +1,8 @@
 # RT-04 — Floating Static Routes
 
-![Topology](topology.svg)
+![Corrected topology illustration](topology.svg)
+
+[High-resolution PNG](topology.png)
 
 ## Ticket
 Investigate R1; restore intended forwarding to `172.16.40.0/24` and preserve routing adjacencies. Restore backup activation and recovery.

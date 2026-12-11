@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1162" role="img" aria-labelledby="title desc" width="1200" height="1162">
 <title id="title">MSTP topology: regions, VLAN groups and preferred roots</title>
 <desc id="desc">Five IOSvL2 switches connected by six physical trunks. MST1 through MST4 run MST in region CCNP_MST, revision 1. MSTI 1 maps VLANs 10 and 20 with MST1-DIST-A preferred at priority 24576; MSTI 2 maps VLANs 30 and 40 with MST4-DIST-B preferred at priority 24576. IST covers unmapped VLANs. Links are MST1 Gi0/0 to MST2 Gi0/0; MST1 Gi0/1 to MST3 Gi0/0; MST2 Gi0/1 to MST4 Gi0/0; MST3 Gi0/1 to MST4 Gi0/1; MST2 Gi0/2 to MST3 Gi0/2; MST4 Gi0/2 to external MST5 Gi0/0. MST5 runs Rapid PVST+ in the saved configuration. An earlier test used separate MST region BOUNDARY_MST with temporary MST0 priority 16384. This diagram shows wiring and configured preferences, not a synchronized forwarding snapshot.</desc>
 <style>
@@ -32,4 +32,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="972" width="1104" height="94" rx="8" class="note"/>
 <text x="70" y="1009" class="label" text-anchor="start">Wiring and configured root preferences; forwarding roles change by instance and test.</text>
 <text x="70" y="1041" class="label" text-anchor="start">MST5’s retained MST block does not change its active Rapid PVST+ mode.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="1100" width="1200" height="62" fill="#101e30"/>
+<path d="M0 1101H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="1119" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="1119" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="1119" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="1137" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

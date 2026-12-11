@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="678" viewBox="0 0 1200 678" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc" width="1200" height="740">
 <title id="title">07 / OSPF INTER-AREA SUMMARIZATION</title>
 <desc id="desc">R2 summarizes the Area 10 loopbacks behind R4 as 10.31.40.0/22. R3 summarizes the Area 20 loopbacks behind R5 as 10.31.48.0/21. The two edge-to-router cables are shown in cyan. Dashed arrows represent inter-area advertisements toward R1. IPv6 summarization and route filtering were intentionally skipped.</desc>
 <style>
@@ -78,4 +78,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <text x="66" y="597" class="note-title" text-anchor="start">REPORTED ROUTE CHECKS</text>
 <text x="66" y="625" class="small" text-anchor="start">Both IPv4 summaries propagated and covered component routes were suppressed outside their areas.</text>
 <text x="66" y="649" class="small" text-anchor="start">Partial coverage · OSPFv3 summarization and route filtering skipped.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="678" width="1200" height="62" fill="#101e30"/>
+<path d="M0 679H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="697" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="697" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="697" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="715" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

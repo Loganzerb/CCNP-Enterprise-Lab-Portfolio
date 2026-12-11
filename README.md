@@ -28,13 +28,16 @@ The cumulative lab score combines the first attempts from Sections 01 and 02 (23
 
 [Download the full Section 03 package](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip)
 
+The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](enarsi/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
+
 ## Integrated Enterprise Networking
 
 The portfolio covers **26 CML projects** across 22 standalone modules and four integrated environments.
 
 ### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](encor-implementation-portfolio/README.md)
 
-<a href="encor-implementation-portfolio/README.md#lab-design"><img src="encor-implementation-portfolio/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a>
+<a href="encor-implementation-portfolio/README.md#lab-design"><img src="encor-implementation-portfolio/topology.svg" width="460" alt="Ten-node enterprise topology showing the dual-distribution campus, routed edges, branch, simulated ISP, and protected GRE overlay"></a><br>
+<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
 
 I built one reusable enterprise network for campus switching and gateway resilience, dual-stack routing, BGP policy, NAT/PAT, VRF-Lite, and IKEv2-protected GRE. The final implementation adds telemetry, packet mirroring, tracked route recovery, SSH/AAA, filtering, control-plane policing, and model-driven management setup across **five routers, three switches, two endpoints, and 14 physical links**.
 
@@ -46,7 +49,8 @@ The earlier campus, WAN, and QoS projects follow below.
 
 ### [19A — Integrated Enterprise Network](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md)
 
-<a href="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design"><img src="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg" width="460" alt="Lab 19A topology preview showing the client and campus switches above two redundant gateways connected to a simulated ISP"></a>
+<a href="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md#lab-design"><img src="encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg" width="460" alt="Lab 19A topology preview showing the client and campus switches above two redundant gateways connected to a simulated ISP"></a><br>
+<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
 
 I built a two-VLAN campus with **802.1Q, LACP, Rapid PVST+, HSRP, OSPF, NAT/PAT, and IPv4 ACLs**. The lab tested whether an alternate gateway could translate new traffic to a simulated external service and enforce the same VLAN 10 policy.
 
@@ -56,7 +60,8 @@ The lab record reports that R3 took the HSRP group 10 active role and translated
 
 ### [20A — Dual-ISP Enterprise WAN](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md)
 
-<a href="encor-integrated-labs/20A-DUAL-ISP-WAN/README.md#lab-design"><img src="encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg" width="460" alt="Lab 20A topology preview showing the enterprise core, two WAN edges, and the primary and backup ISP paths"></a>
+<a href="encor-integrated-labs/20A-DUAL-ISP-WAN/README.md#lab-design"><img src="encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg" width="460" alt="Lab 20A topology preview showing the enterprise core, two WAN edges, and the primary and backup ISP paths"></a><br>
+<img src="assets/topology-palette.svg" width="460" alt="Blue, amber and green portfolio palette">
 
 I combined **OSPF, eBGP, iBGP, IP SLA, object tracking, and floating static routing** to change the core’s default next hop when the primary provider probe failed and the core-facing link stayed up.
 

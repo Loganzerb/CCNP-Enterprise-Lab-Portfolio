@@ -1,1 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440"><rect width="960" height="440" fill="#101e30"/><g font-family="DejaVu Sans, sans-serif" fill="#edf4fc"><text x="40" y="45" font-size="25" font-weight="bold">RT-01 | Administrative Distance</text><text x="40" y="76" font-size="16" fill="#a9bfd4">OSPF 10 · Area 0 · IOSv · Level 1</text><path d="M280 205 H680" stroke="#91a9bf" stroke-width="4"/><text x="480" y="175" text-anchor="middle" font-size="18">10.12.12.0/30</text><text x="300" y="230" font-size="15">Gi0/0 · .1</text><text x="660" y="230" text-anchor="end" font-size="15">.2 · Gi0/0</text><rect x="80" y="150" width="200" height="110" rx="12" fill="#bd7c31"/><text x="180" y="190" text-anchor="middle" font-size="27" font-weight="bold">R1</text><text x="180" y="220" text-anchor="middle" font-size="17">Lo0 1.1.1.1/32</text><text x="180" y="244" text-anchor="middle" font-size="14">Fault domain</text><rect x="680" y="150" width="200" height="110" rx="12" fill="#326c91"/><text x="780" y="190" text-anchor="middle" font-size="27" font-weight="bold">R2</text><text x="780" y="220" text-anchor="middle" font-size="17">Lo0 2.2.2.2/32</text><text x="780" y="244" text-anchor="middle" font-size="14">Known good</text><path d="M780 260 V305" stroke="#91a9bf" stroke-width="3"/><rect x="650" y="305" width="260" height="65" rx="8" fill="#245c55"/><text x="780" y="330" text-anchor="middle" font-size="16">Loopback10</text><text x="780" y="354" text-anchor="middle" font-size="18">172.16.10.1/24</text><text x="40" y="410" font-size="14" fill="#a9bfd4">Explanatory topology · orange = device under investigation · not a CML screenshot</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="581" viewBox="0 0 1120 581" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">RT-01 | Administrative Distance</title>
+<desc id="diagram-desc">R1 prefers OSPF and uses a higher-distance static route during withdrawal. Addresses and wiring follow the corrected CML YAML. The table summarizes recorded practice results.</desc>
+<rect x="0" y="0" width="1120" height="581" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI  /  01  ROUTING FUNDAMENTALS</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">CORRECTED TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">RT-01  |  Administrative Distance</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R1 prefers OSPF and uses a higher-distance static route during withdrawal.</text>
+<path d="M394 233 H726" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="220" font-size="17" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.12.0/30</text>
+<text x="560.0" y="257" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="middle">OSPF 10 · Area 0</text>
+<rect x="132" y="156" width="262" height="154" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="133" y="169" width="4" height="128" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="149" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="150" y="220" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Under investigation</text>
+<text x="150" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="214" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+<text x="150" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="214" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.1/30</text>
+<rect x="726" y="156" width="262" height="154" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="727" y="169" width="4" height="128" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="743" y="193" font-size="28" font-weight="700" fill="#f3f7fb" text-anchor="start">R2</text>
+<text x="744" y="220" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF</text>
+<text x="744" y="247" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="808" y="247" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+<text x="744" y="270" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="808" y="270" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.2/30</text>
+<text x="744" y="293" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo10</text>
+<text x="808" y="293" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.10.1/24</text>
+<text x="32" y="365" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="365" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="383" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="406" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="487.5" y="406" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result</text>
+<rect x="32" y="420" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="443" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">OSPF primary</text>
+<text x="487.5" y="443" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">OSPF [110/2]</text>
+<rect x="32" y="457" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="480" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">OSPF withdrawn</text>
+<text x="487.5" y="480" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Static [115/0]; transit-source ping 5/5</text>
+<rect x="32" y="494" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="517" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">After recovery</text>
+<text x="487.5" y="517" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">OSPF FULL/DR; loopback-source ping 5/5</text>
+<text x="32" y="556" font-size="14" font-weight="400" fill="#aec4d6" text-anchor="start">Source · verification.md</text>
+<rect x="630" y="543" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="641" y="556" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF</text>
+<rect x="704" y="543" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="715" y="556" font-size="14" font-weight="600" fill="#8bdeb9" text-anchor="start">EIGRP</text>
+<rect x="782" y="543" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="793" y="556" font-size="14" font-weight="600" fill="#f5bc75" text-anchor="start">Investigation / redistribution boundary</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="721" viewBox="0 0 1200 721" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 783" role="img" aria-labelledby="title desc" width="1200" height="783">
 <title id="title">15 / FLEXIBLE NETFLOW</title>
 <desc id="desc">PC1 eth0 connects to SW3-ACCESS Gi0/3. SW3 Gi0/2 connects to R1-CORE Gi1, where the IPv4 monitor observes ingress. R1 Loopback0 at 1.1.1.1 sources NetFlow v9 export to PC2 at 10.30.40.100 on UDP 2055. The dashed export path crosses the routed lab. R4-BRANCH Gi0/2 connects to PC2 eth0. Router-side cache, aging and export counters were verified. Collector reception and decoding were not tested.</desc>
 <style>
@@ -92,4 +92,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="624" width="1104" height="75" rx="12" class="note"/>
 <text x="66" y="656" class="note-title" text-anchor="start">REPORTED VERIFICATION</text>
 <text x="66" y="684" class="small" text-anchor="start">PC1 → PC2: 5/5 replies, 11.385 ms average. Collector reception and decoding remain untested.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="721" width="1200" height="62" fill="#101e30"/>
+<path d="M0 722H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="740" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="740" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="740" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="758" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

@@ -26,6 +26,8 @@ A campus LAN with separate user and server segments needs a stable default gatew
 
 ![Lab 19A campus topology showing dual LACP members, two HSRPv2 and PAT gateways, and two routed OSPF links to a simulated ISP](topology.svg)
 
+![Blue, amber and green portfolio palette](../../assets/topology-palette.svg)
+
 Independently authored engineering diagram based on the saved CML topology. [Addresses and wiring](topology.md) · [Topology PNG](topology.png)
 
 ### Logical overview

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="471" viewBox="0 0 1200 471" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 533" role="img" aria-labelledby="title desc" width="1200" height="533">
 <title id="title">16 / LOCAL SPAN</title>
 <desc id="desc">Historical local SPAN session 1 on SW3-ACCESS. R1-CORE Gi1 connects to SW3 Gi0/2, the bidirectional mirror source. SW3 Gi0/3 connects to PC1 eth0, the local mirror destination. The session record reports five captured packets, zero kernel drops, and a BGP unicast destined to R1. The test session was removed and PC1 returned to access VLAN 10.</desc>
 <style>
@@ -61,4 +61,12 @@ text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
 <rect x="48" y="374" width="1104" height="74" rx="12" class="note"/>
 <text x="66" y="406" class="note-title" text-anchor="start">REPORTED DELIVERED COPIES</text>
 <text x="66" y="434" class="small" text-anchor="start">Five packets, zero kernel drops. BGP unicast addressed to R1 was observed at PC1.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="471" width="1200" height="62" fill="#101e30"/>
+<path d="M0 472H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="490" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="490" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="490" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="508" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>

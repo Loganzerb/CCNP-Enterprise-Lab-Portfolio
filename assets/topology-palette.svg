@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="62" viewBox="0 0 460 62" role="img" aria-labelledby="title">
+<title id="title">Portfolio palette for an original topology image</title>
+<g aria-label="CCNP ENTERPRISE  /  ORIGINAL TOPOLOGY IMAGE" pointer-events="none">
+<rect x="0" y="0" width="460" height="62" fill="#101e30"/>
+<path d="M0 1H460" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="19" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="19" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="19" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="37" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">CCNP ENTERPRISE  /  ORIGINAL TOPOLOGY IMAGE</text>
+</g>
+</svg>

@@ -15,6 +15,8 @@ I configured an enterprise core to monitor an ISP-A loopback with IP SLA and tra
 
 ![Lab 20A topology with two VLANs, OSPF transit links, two BGP providers, and the IP SLA-tracked default route](topology.svg)
 
+![Blue, amber and green portfolio palette](../../assets/topology-palette.svg)
+
 This independently authored engineering diagram represents the saved CML topology.
 
 [Port map and topology diagram](topology.md) · [Topology PNG](topology.png) · [Selected implementation settings](configs/README.md)

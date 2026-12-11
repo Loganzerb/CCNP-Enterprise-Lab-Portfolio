@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="732" viewBox="0 0 1200 732" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 794" role="img" aria-labelledby="title description" width="1200" height="794">
   <title id="title">11 / GRE AND IPSEC</title>
   <desc id="description">R2-EDGE-A GigabitEthernet0/1 at 198.51.100.1/30 physically connects to R4-BRANCH GigabitEthernet0/0 at 198.51.100.2/30. A separate gold dashed overlay connects the two Tunnel0 interfaces at 10.255.24.1/30 and 10.255.24.2/30. The routers protect GRE traffic with IKEv2 and ESP transport mode. On the original CML test, the protected tunnel ping returned 5 of 5 replies, with five encapsulations, encryptions, decapsulations, decryptions and integrity verifications and zero crypto send or receive errors.</desc>
   <style>
@@ -59,4 +59,12 @@
     <text x="637" y="597" class="small" text-anchor="start">5 integrity verifications · replay protection enabled</text>
     <text x="637" y="627" class="small" text-anchor="start">Send errors 0 · receive errors 0</text>
   <text x="48" y="711" class="small" text-anchor="start">Solid cyan identifies the physical WAN. Gold dashes show the protected GRE relationship.</text>
+<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
+<rect x="0" y="732" width="1200" height="62" fill="#101e30"/>
+<path d="M0 733H1200" fill="none" stroke="#344b61" stroke-width="1"/>
+<rect x="32" y="751" width="7" height="24" rx="2" fill="#9ccbfa"/>
+<rect x="47" y="751" width="7" height="24" rx="2" fill="#f5bc75"/>
+<rect x="62" y="751" width="7" height="24" rx="2" fill="#8bdeb9"/>
+<text x="88" y="769" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+</g>
 </svg>
