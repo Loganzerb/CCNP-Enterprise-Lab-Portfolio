@@ -1,29 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1112" role="img" aria-labelledby="title desc" width="1200" height="1112">
-<title id="title">FHRP campus · HSRP and VRRP</title>
-<desc id="desc">CORE-R1 connects through OSPF process 10 to DIST-A and DIST-B. The distribution devices share a LACP EtherChannel and redundant trunks to ACCESS1. PC-A is in VLAN 10 and PC-B in VLAN 20. Healthy HSRP prefers DIST-A for VLAN 10 and DIST-B for VLAN 20; later VRRP reuses VLAN 20.</desc>
-<style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.line-label {font-size:18px;fill:#c0d3df;paint-order:stroke;stroke:#061e32;stroke-width:8px;stroke-linejoin:round}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.card .cyan {stroke-width:3} .foot {fill:#0c273c;stroke:#456276;stroke-width:1}
-</style>
-<rect class="bg" width="1200" height="1050"/>
-<text x="48" y="59" class="heading" text-anchor="start">FHRP campus · HSRP and VRRP</text>
-<text x="48" y="94" class="subtitle" text-anchor="start">Healthy HSRP placement · later VRRP exercises reuse VLAN 20</text>
-<polyline points="490,225 320,330" class="link cyan"/><polyline points="710,225 880,330" class="link cyan"/><polyline points="480,395 720,395" class="link gold"/><polyline points="320,470 320,540 480,540 480,625" class="link gold"/><polyline points="880,470 880,540 720,540 720,625" class="link gold"/><polyline points="480,750 330,835" class="link muted"/><polyline points="720,750 870,835" class="link muted"/><rect x="214.9" y="254" width="138.2" height="28" rx="3" fill="#061e32"/><text x="284" y="275" class="line-label" text-anchor="middle">10.255.0.0/30</text><rect x="846.9" y="254" width="138.2" height="28" rx="3" fill="#061e32"/><text x="916" y="275" class="line-label" text-anchor="middle">10.255.0.4/30</text><rect x="540.3" y="348" width="119.4" height="28" rx="3" fill="#061e32"/><text x="600" y="369" class="line-label" text-anchor="middle">Po10 · LACP</text><rect x="530.9" y="405" width="138.2" height="28" rx="3" fill="#061e32"/><text x="600" y="426" class="line-label" text-anchor="middle">Gi0/2 + Gi0/3</text><rect x="208.6" y="487" width="128.8" height="28" rx="3" fill="#061e32"/><text x="273" y="508" class="line-label" text-anchor="middle">DIST-A Gi0/1</text><rect x="862.6" y="487" width="128.8" height="28" rx="3" fill="#061e32"/><text x="927" y="508" class="line-label" text-anchor="middle">DIST-B Gi0/1</text><rect x="403.5" y="579" width="63.0" height="28" rx="3" fill="#061e32"/><text x="435" y="600" class="line-label" text-anchor="middle">Gi0/0</text><rect x="733.5" y="579" width="63.0" height="28" rx="3" fill="#061e32"/><text x="765" y="600" class="line-label" text-anchor="middle">Gi0/1</text><rect x="318.6" y="783" width="128.8" height="28" rx="3" fill="#061e32"/><text x="383" y="804" class="line-label" text-anchor="middle">Gi0/2 → eth0</text><rect x="752.6" y="783" width="128.8" height="28" rx="3" fill="#061e32"/><text x="817" y="804" class="line-label" text-anchor="middle">Gi0/3 → eth0</text><rect x="440" y="125" width="320" height="100" rx="12" class="card"/><path d="M458 126H742" class="cyan"/><text x="600.0" y="161" class="device" text-anchor="middle">CORE-R1</text><text x="600.0" y="191" class="label" text-anchor="middle">Lo0 · 10.255.255.1/32</text><rect x="160" y="330" width="320" height="140" rx="12" class="card"/><path d="M178 331H462" class="cyan"/><text x="320.0" y="366" class="device" text-anchor="middle">DIST-A</text><text x="320.0" y="396" class="label" text-anchor="middle">VLAN 10 · 10.10.10.2</text><text x="320.0" y="423" class="label" text-anchor="middle">VLAN 20 · 10.20.20.2</text><text x="320.0" y="450" class="label" text-anchor="middle">HSRP Active · VLAN 10</text><rect x="720" y="330" width="320" height="140" rx="12" class="card"/><path d="M738 331H1022" class="cyan"/><text x="880.0" y="366" class="device" text-anchor="middle">DIST-B</text><text x="880.0" y="396" class="label" text-anchor="middle">VLAN 10 · 10.10.10.3</text><text x="880.0" y="423" class="label" text-anchor="middle">VLAN 20 · 10.20.20.3</text><text x="880.0" y="450" class="label" text-anchor="middle">HSRP Active · VLAN 20</text><rect x="440" y="625" width="320" height="125" rx="12" class="card"/><path d="M458 626H742" class="gold"/><text x="600.0" y="661" class="device" text-anchor="middle">ACCESS1</text><text x="600.0" y="691" class="label" text-anchor="middle">Trunks · VLANs 10, 20, 99</text><text x="600.0" y="718" class="label" text-anchor="middle">Native VLAN · 99</text><rect x="180" y="835" width="300" height="125" rx="12" class="card"/><path d="M198 836H462" class="muted"/><text x="330.0" y="871" class="device" text-anchor="middle">PC-A · VLAN 10</text><text x="330.0" y="901" class="label" text-anchor="middle">10.10.10.10/24</text><text x="330.0" y="928" class="label" text-anchor="middle">Gateway · 10.10.10.1</text><rect x="720" y="835" width="300" height="125" rx="12" class="card"/><path d="M738 836H1002" class="muted"/><text x="870.0" y="871" class="device" text-anchor="middle">PC-B · VLAN 20</text><text x="870.0" y="901" class="label" text-anchor="middle">10.20.20.10/24</text><text x="870.0" y="928" class="label" text-anchor="middle">Gateway · 10.20.20.1</text>
-<rect x="48" y="975" width="1104" height="52" rx="8" class="foot"/>
-<text x="70" y="1007" class="small" text-anchor="start">Cyan: routed OSPF 10 uplinks   |   Gold: trunks and EtherChannel   |   Roles change during the tests.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1050" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1051H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1069" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1069" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1069" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1087" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1468" viewBox="0 0 1120 1468" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Campus gateway redundancy</title>
+<desc id="diagram-desc">The campus lab splits healthy HSRP roles across VLANs 10 and 20 and later reuses VLAN 20 for VRRP. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1468" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  07 FHRP</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Campus gateway redundancy</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">The campus lab splits healthy HSRP roles across VLANs 10 and 20 and later reuses VLAN 20 for VRRP.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF 10 uplinks</text>
+<rect x="172" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="183" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Gateway peers and trunks</text>
+<rect x="381" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="392" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 10 and 20 access</text>
+<polyline points="538,349 538,445 170,445 170,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="538,349 538,445 170,445 170,461" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="538" cy="349" r="3.5" fill="#9ccbfa"/>
+<circle cx="170" cy="461" r="3.5" fill="#9ccbfa"/>
+<polyline points="582,349 582,445 950,445 950,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,349 582,445 950,445 950,461" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="349" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="461" r="3.5" fill="#9ccbfa"/>
+<polyline points="282,551 838,551" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,551 838,551" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="551" r="3.5" fill="#f5bc75"/>
+<circle cx="838" cy="551" r="3.5" fill="#f5bc75"/>
+<polyline points="170,642 170,738 538,738 538,754" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,642 170,738 538,738 538,754" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="642" r="3.5" fill="#f5bc75"/>
+<circle cx="538" cy="754" r="3.5" fill="#f5bc75"/>
+<polyline points="950,642 950,738 582,738 582,754" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,642 950,738 582,738 582,754" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="642" r="3.5" fill="#f5bc75"/>
+<circle cx="582" cy="754" r="3.5" fill="#f5bc75"/>
+<polyline points="538,891 538,987 170,987 170,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="538,891 538,987 170,987 170,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="538" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="170" cy="1003" r="3.5" fill="#8bdeb9"/>
+<polyline points="582,891 582,987 950,987 950,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,891 582,987 950,987 950,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="1003" r="3.5" fill="#8bdeb9"/>
+<rect x="294.5" y="433" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="450" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
+<rect x="708.0" y="433" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="450" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="509.5" y="539" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="556" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Po10 · LACP</text>
+<rect x="274.5" y="726" width="159" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="743" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/0 trunk</text>
+<rect x="687.5" y="726" width="157" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="743" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/1 trunk</text>
+<rect x="298.5" y="975" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ eth0</text>
+<rect x="710.5" y="975" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/3 ↔ eth0</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">CORE-R1</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Upstream test router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.255.1/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.0.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.0.5/30</text>
+</g>
+<g transform="translate(58 461)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">FHRP-DIST-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">HSRP Active · VLAN 10</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Vlan10</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.2/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Vlan20</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.2/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.0.2/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Po10</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/2 and Gi0/3</text>
+</g>
+<g transform="translate(838 461)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">FHRP-DIST-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">HSRP Active · VLAN 20</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Vlan10</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.3/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Vlan20</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.3/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.0.6/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Po10</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gi0/2 and Gi0/3</text>
+</g>
+<g transform="translate(448 754)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">FHRP-ACCESS-1</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus access switch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Trunk VLANs</text>
+<text x="116" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10, 20, 99</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Native VLAN</text>
+<text x="116" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">99</text>
+</g>
+<g transform="translate(58 1003)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 10 endpoint</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.10/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Virtual gateway</text>
+<text x="135" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.1</text>
+</g>
+<g transform="translate(838 1003)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 20 endpoint</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.10/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Virtual gateway</text>
+<text x="135" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.1</text>
+</g>
+<text x="32" y="1212" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1212" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1230" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1253" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1253" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1267" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1290" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Healthy HSRP</text>
+<text x="344" y="1290" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Both campus clients reached CORE-R1&#x27;s loopback in the retained baseline.</text>
+<rect x="32" y="1306" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1329" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VRRP election</text>
+<text x="344" y="1329" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">DIST-B became Master at 120 and DIST-A stayed Backup at 100 on VLAN 20.</text>
+<rect x="32" y="1345" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1368" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VRRP gateway failure</text>
+<text x="344" y="1368" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">After DIST-A took over, PC-B received 5/5 replies.</text>
+<text x="44" y="1408" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">HSRP and VRRP results are separate stages. The retained probes do not isolate takeover duration.</text>
+<text x="32" y="1438" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="topology.md"><text x="172" y="1438" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
+<a href="verification/hsrp.md"><text x="283" y="1438" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/hsrp.md</text></a>
+<a href="verification/vrrp.md"><text x="442" y="1438" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/vrrp.md</text></a>
 </g>
 </svg>

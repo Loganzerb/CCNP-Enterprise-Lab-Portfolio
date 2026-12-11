@@ -2,7 +2,7 @@
 
 ![Five-router EIGRP AS 100 topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 The diagram shows six router-to-router EIGRP links in one routing domain, AS 100. R1 reaches R4 through R2 or R3; the distribution routers also connect directly. R5 has one upstream neighbor, R4.
 

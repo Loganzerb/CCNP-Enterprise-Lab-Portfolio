@@ -29,7 +29,7 @@ For source-selection behavior, read [Case 01 — A backup takes over, but recove
 
 ![NTP physical topology: R1 connects to R2; R2, R3 and R4 share VLAN 1 through SW1](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 | Device | Responsibility |
 |---|---|

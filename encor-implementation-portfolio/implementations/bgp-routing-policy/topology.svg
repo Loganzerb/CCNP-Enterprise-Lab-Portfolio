@@ -1,94 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 797" role="img" aria-labelledby="title desc" width="1200" height="797">
-<title id="title">08 / BGP ROUTING POLICY</title>
-<desc id="desc">AS 65000 has loopback iBGP sessions among R1, R2, and R3. R2 reaches R4 in AS 65100 over the 198.51.100.0/30 cable. R3 reaches R5 in AS 65200 over the 203.0.113.0/30 cable. R2 applies FILTER-OUT toward R4. The historical record reports one received campus prefix at R4 while the session stayed Established.</desc>
-<style>
-svg {font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
-.network {font-size:18px;font-weight:700;fill:#63ceda}
-.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
-.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
-</style>
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
-    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
-  </marker>
-</defs>
-<rect class="bg" width="1200" height="735"/>
-<text x="48" y="60" class="heading" text-anchor="start">08 / BGP ROUTING POLICY</text>
-<text x="48" y="96" class="subtitle" text-anchor="start">Loopback-sourced iBGP, two eBGP links, and an outbound branch prefix filter</text>
-<path d="M49 129H86" class="link"/>
-<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
-<path d="M247 129H284" class="logical"/>
-<text x="295" y="135" class="small" text-anchor="start">Logical iBGP session</text>
-<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · saved CML topology</text>
-<path d="M500 277V308H206V346 M700 277V308H994V346 M364 401H836" class="logical"/>
-<g class="physical-link" id="l8" data-a="R2-EDGE-A:Gi0/1" data-b="R4-BRANCH:Gi0/0">
-<title>R2-EDGE-A:Gi0/1 to R4-BRANCH:Gi0/0</title>
-<path d="M206 452V561" class="link"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1179" viewBox="0 0 1120 1179" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">BGP routing policy</title>
+<desc id="diagram-desc">AS 65000 uses loopback iBGP and two eBGP peerings. R2 retains an outbound campus-prefix filter. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1179" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">BGP routing policy</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">AS 65000 uses loopback iBGP and two eBGP peerings. R2 retains an outbound campus-prefix filter.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Enterprise iBGP mesh</text>
+<rect x="210" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="221" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Branch export filter</text>
+<rect x="374" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="385" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">External peers</text>
+<path d="M502 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="529" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="538,305 538,401 170,401 170,417" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="538,305 538,401 170,401 170,417" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="538" cy="305" r="3.5" fill="#9ccbfa"/>
+<circle cx="170" cy="417" r="3.5" fill="#9ccbfa"/>
+<polyline points="582,305 582,401 950,401 950,417" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,305 582,401 950,401 950,417" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="582" cy="305" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="417" r="3.5" fill="#9ccbfa"/>
+<polyline points="282,521 838,521" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,521 838,521" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="282" cy="521" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="521" r="3.5" fill="#9ccbfa"/>
+<polyline points="170,624 170,736" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,624 170,736" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="624" r="3.5" fill="#f5bc75"/>
+<circle cx="170" cy="736" r="3.5" fill="#f5bc75"/>
+<polyline points="950,624 950,736" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,624 950,736" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="624" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="736" r="3.5" fill="#8bdeb9"/>
+<rect x="291.0" y="389" width="126" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="406" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Loopback iBGP</text>
+<rect x="703.0" y="389" width="126" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="406" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Loopback iBGP</text>
+<rect x="497.0" y="509" width="126" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="526" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Loopback iBGP</text>
+<rect x="179.0" y="668" width="196" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="277" y="685" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">eBGP · filtered outbound</text>
+<rect x="958.5" y="668" width="55" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="986" y="685" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">eBGP</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">AS 65000 · core peer</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
 </g>
-<g class="physical-link" id="l9" data-a="R3-EDGE-B:Gi0/1" data-b="R5-ISP:Gi0/0">
-<title>R3-EDGE-B:Gi0/1 to R5-ISP:Gi0/0</title>
-<path d="M994 452V561" class="link"/>
+<g transform="translate(58 417)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">AS 65000 · branch edge</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">FILTER-OUT</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Permit 10.30.10.0/24</text>
+<text x="18" y="184" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">iBGP</text>
+<text x="76" y="184" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Next-hop-self</text>
 </g>
-<text x="338" y="332" class="small" text-anchor="middle">iBGP</text>
-<text x="862" y="332" class="small" text-anchor="middle">iBGP</text>
-<text x="600" y="388" class="small" text-anchor="middle">iBGP · Loopback0 full mesh</text>
-<text x="223" y="480" class="network" text-anchor="start">eBGP · 198.51.100.0/30</text>
-<text x="223" y="505" class="small" text-anchor="start">Gi0/1 ↔ Gi0/0</text>
-<text x="977" y="480" class="network" text-anchor="end">eBGP · 203.0.113.0/30</text>
-<text x="977" y="505" class="small" text-anchor="end">Gi0/1 ↔ Gi0/0</text>
-<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
-<rect x="430" y="171" width="340" height="106" rx="12" class="card"/>
-<path d="M446 172H754" class="accent"/>
-<text x="448" y="205" class="device" text-anchor="start">R1-CORE</text>
-<text x="448" y="234" class="small" text-anchor="start">Enterprise AS 65000</text>
-<text x="448" y="258" class="small" text-anchor="start">Lo0 1.1.1.1/32</text>
+<g transform="translate(838 417)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-EDGE-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">AS 65000 · provider edge</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">iBGP</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Next-hop-self</text>
 </g>
-<g class="device-card" data-cml-id="n1" data-device="R2-EDGE-A">
-<rect x="48" y="346" width="316" height="106" rx="12" class="card"/>
-<path d="M64 347H348" class="accent"/>
-<text x="66" y="380" class="device" text-anchor="start">R2-EDGE-A</text>
-<text x="66" y="409" class="small" text-anchor="start">AS 65000 · Lo0 2.2.2.2/32</text>
-<text x="66" y="433" class="small" text-anchor="start">eBGP source 198.51.100.1</text>
+<g transform="translate(58 736)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">AS 65100 · branch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
 </g>
-<g class="device-card" data-cml-id="n2" data-device="R3-EDGE-B">
-<rect x="836" y="346" width="316" height="106" rx="12" class="card"/>
-<path d="M852 347H1136" class="accent"/>
-<text x="854" y="380" class="device" text-anchor="start">R3-EDGE-B</text>
-<text x="854" y="409" class="small" text-anchor="start">AS 65000 · Lo0 3.3.3.3/32</text>
-<text x="854" y="433" class="small" text-anchor="start">eBGP source 203.0.113.1</text>
+<g transform="translate(838 736)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-ISP</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">AS 65200 · provider</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.2/30</text>
 </g>
-<rect x="444" y="444" width="312" height="106" rx="12" class="note"/>
-<text x="462" y="476" class="note-title" text-anchor="start">R2 → R4 · FILTER-OUT</text>
-<text x="462" y="504" class="small" text-anchor="start">CAMPUS-ONLY · 10.30.10.0/24</text>
-<text x="462" y="528" class="small" text-anchor="start">Apply outbound in the IPv4 AF.</text>
-<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
-<rect x="48" y="561" width="316" height="102" rx="12" class="card"/>
-<path d="M64 562H348" class="accent"/>
-<text x="66" y="595" class="device" text-anchor="start">R4-BRANCH</text>
-<text x="66" y="624" class="small" text-anchor="start">Branch AS 65100</text>
-<text x="66" y="648" class="small" text-anchor="start">eBGP peer 198.51.100.2</text>
-</g>
-<g class="device-card" data-cml-id="n4" data-device="R5-ISP">
-<rect x="836" y="561" width="316" height="102" rx="12" class="card"/>
-<path d="M852 562H1136" class="accent"/>
-<text x="854" y="595" class="device" text-anchor="start">R5-ISP</text>
-<text x="854" y="624" class="small" text-anchor="start">Simulated ISP AS 65200</text>
-<text x="854" y="648" class="small" text-anchor="start">eBGP peer 203.0.113.2</text>
-</g>
-<rect x="47" y="681" width="1106" height="38" rx="12" class="note"/>
-<text x="67" y="707" class="small" text-anchor="start">Reported: R4 received only 10.30.10.0/24 after filtering. The eBGP session stayed Established.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="735" width="1200" height="62" fill="#101e30"/>
-<path d="M0 736H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="754" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="754" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="754" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="772" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="923" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="923" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="941" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="964" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="964" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="978" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1001" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Local selection</text>
+<text x="344" y="1001" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Weight 500 and local preference 200 each moved R1’s BGP best path to R3.</text>
+<rect x="32" y="1017" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1040" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">External attributes</text>
+<text x="344" y="1040" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 received four copies of AS 65000 in the AS path and MED 50 in separate trials.</text>
+<rect x="32" y="1056" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1079" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Retained prefix filter</text>
+<text x="344" y="1079" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R2–R4 stayed Established. R4 received only 10.30.10.0/24 via that session.</text>
+<text x="44" y="1119" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Best-path selection and RIB installation were distinct. External path competition and traffic steering were untested.</text>
+<text x="32" y="1149" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="1149" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="1149" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="1149" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

@@ -19,7 +19,7 @@ The weighted sample did **not** establish the configured 60/30/10 proportions. T
 
 ![GLBP logical topology](../topology-glbp.svg)
 
-[Original GLBP PNG](../topology-glbp.png)
+[GLBP topology PNG (2×)](../topology-glbp.png)
 
 ## Design objective
 

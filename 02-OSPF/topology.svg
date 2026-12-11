@@ -1,24 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 996" role="img" aria-labelledby="title desc" width="1200" height="996"><title id="title">02 / OSPF</title><desc id="desc">Five verified OSPF links across Area 0 and totally NSSA Area 10. O2 is the ABR. Transit subnet, port and endpoint addresses are shown. Extra configured wider-lab interfaces are omitted.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-</style><rect class="bg" width="1200.0" height="933.3333333333333" /><text x="32.0" y="39.33333333333333" class="heading">02 / OSPF</text><text x="32.0" y="62.666666666666664" class="subtitle">Five routers · Two areas · OSPFv2 process 1 baseline</text><rect x="32.0" y="86.66666666666666" width="1136.0" height="253.33333333333331" rx="10.666666666666666" class="region" /><rect x="32.0" y="366.66666666666663" width="1136.0" height="433.3333333333333" rx="10.666666666666666" class="region" /><polyline points="600.0,233.33333333333331 600.0,280.0" class="link cyan" /><polyline points="500.0,406.66666666666663 413.3333333333333,486.66666666666663" class="link cyan" /><polyline points="700.0,406.66666666666663 786.6666666666666,486.66666666666663" class="link cyan" /><polyline points="406.66666666666663,603.3333333333333 533.3333333333333,673.3333333333333" class="link cyan" /><polyline points="793.3333333333333,603.3333333333333 666.6666666666666,673.3333333333333" class="link cyan" /><rect x="480.0" y="126.66666666666666" width="240.0" height="106.66666666666666" rx="8.0" class="card" /><path d="M492.0 127.33333333333333H708.0" class="accent cyan" /><rect x="473.3333333333333" y="280.0" width="253.33333333333331" height="126.66666666666666" rx="8.0" class="card" /><path d="M485.3333333333333 280.66666666666663H714.6666666666666" class="accent cyan" /><rect x="226.66666666666666" y="486.66666666666663" width="266.66666666666663" height="116.66666666666666" rx="8.0" class="card" /><path d="M238.66666666666666 487.3333333333333H481.3333333333333" class="accent cyan" /><rect x="706.6666666666666" y="486.66666666666663" width="266.66666666666663" height="116.66666666666666" rx="8.0" class="card" /><path d="M718.6666666666666 487.3333333333333H961.3333333333333" class="accent cyan" /><rect x="473.3333333333333" y="673.3333333333333" width="253.33333333333331" height="116.66666666666666" rx="8.0" class="card" /><path d="M485.3333333333333 674.0H714.6666666666666" class="accent cyan" /><rect x="56.666666666666664" y="163.33333333333331" width="326.66666666666663" height="110.0" rx="6.666666666666666" class="note" /><rect x="53.33333333333333" y="670.0" width="340.0" height="96.66666666666666" rx="6.666666666666666" class="note" /><rect x="840.0" y="670.0" width="300.0" height="96.66666666666666" rx="6.666666666666666" class="note" /><rect x="32.0" y="859.3333333333333" width="1136.0" height="57.33333333333333" rx="5.333333333333333" class="note" /><text x="48.666666666666664" y="112.0" class="region-title" text-anchor="start">Area 0 · Backbone</text><text x="48.666666666666664" y="392.0" class="region-title" text-anchor="start">Area 10 · Totally NSSA</text><text x="48.666666666666664" y="411.3333333333333" class="small" text-anchor="start">O2: nssa no-summary · O3/O4/O5: nssa</text><text x="600.0" y="150.66666666666666" class="device" text-anchor="middle" style="font-size:24px">O1-CORE</text><text x="600.0" y="170.66666666666666" class="label" text-anchor="middle">RID / Lo0 10.100.1.1</text><text x="600.0" y="188.66666666666666" class="label" text-anchor="middle">Gi0/0  10.100.12.1</text><text x="600.0" y="304.0" class="device" text-anchor="middle" style="font-size:24px">O2-ABR</text><text x="600.0" y="324.0" class="label" text-anchor="middle">RID / Lo0 10.100.2.2</text><text x="600.0" y="342.0" class="label" text-anchor="middle">Gi0/0  10.100.12.2</text><text x="600.0" y="360.0" class="label" text-anchor="middle">Gi0/1  10.100.23.1</text><text x="600.0" y="378.0" class="label" text-anchor="middle">Gi0/2  10.100.24.1</text><text x="360.0" y="510.66666666666663" class="device" text-anchor="middle" style="font-size:24px">O3-BRANCH</text><text x="360.0" y="530.6666666666666" class="label" text-anchor="middle">RID / Lo0 10.100.3.3</text><text x="360.0" y="548.6666666666666" class="label" text-anchor="middle">Gi0/0  10.100.23.2</text><text x="360.0" y="566.6666666666666" class="label" text-anchor="middle">Gi0/1  10.100.35.1</text><text x="840.0" y="510.66666666666663" class="device" text-anchor="middle" style="font-size:24px">O4-EDGE</text><text x="840.0" y="530.6666666666666" class="label" text-anchor="middle">RID / Lo0 10.100.4.4</text><text x="840.0" y="548.6666666666666" class="label" text-anchor="middle">Gi0/0  10.100.24.2</text><text x="840.0" y="566.6666666666666" class="label" text-anchor="middle">Gi0/1  10.100.45.2</text><text x="600.0" y="697.3333333333333" class="device" text-anchor="middle" style="font-size:24px">O5-TRANSIT</text><text x="600.0" y="717.3333333333333" class="label" text-anchor="middle">RID / Lo0 10.100.5.5</text><text x="600.0" y="735.3333333333333" class="label" text-anchor="middle">Gi0/0  10.100.35.2</text><text x="600.0" y="753.3333333333333" class="label" text-anchor="middle">Gi0/1  10.100.45.1</text><text x="740.0" y="253.33333333333331" class="label" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">10.100.12.0/30</text><text x="740.0" y="270.66666666666663" class="small" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">Broadcast</text><text x="370.0" y="440.66666666666663" class="label" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">10.100.23.0/30</text><text x="370.0" y="458.0" class="small" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">Point-to-point</text><text x="830.0" y="440.66666666666663" class="label" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">10.100.24.0/30</text><text x="830.0" y="458.0" class="small" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">Broadcast</text><text x="403.3333333333333" y="641.3333333333333" class="label" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">10.100.35.0/30</text><text x="403.3333333333333" y="658.6666666666666" class="small" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">Point-to-point</text><text x="796.6666666666666" y="641.3333333333333" class="label" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">10.100.45.0/30</text><text x="796.6666666666666" y="658.6666666666666" class="small" text-anchor="middle" style=";paint-order:stroke;stroke:#061e32;stroke-width:5px;stroke-linejoin:round">Point-to-point</text><text x="71.33333333333333" y="186.0" class="note-heading" text-anchor="start">Area border advertisements</text><text x="71.33333333333333" y="206.0" class="small" text-anchor="start">O2 translates Type 7 to Type 5 LSAs</text><text x="71.33333333333333" y="224.0" class="small" text-anchor="start">Branch summary: 172.20.32.0/22</text><text x="71.33333333333333" y="242.0" class="small" text-anchor="start">Area 10 default: Type 3 from O2</text><text x="68.0" y="692.6666666666666" class="note-heading" text-anchor="start">Branch loopbacks</text><text x="68.0" y="712.6666666666666" class="small" text-anchor="start">172.20.32.0/24 – 172.20.35.0/24</text><text x="68.0" y="730.6666666666666" class="small" text-anchor="start">Summarized at O2 into Area 0</text><text x="68.0" y="748.6666666666666" class="small" text-anchor="start">Router loopbacks, not client LANs</text><text x="854.6666666666666" y="692.6666666666666" class="note-heading" text-anchor="start">External test prefixes at O4</text><text x="854.6666666666666" y="712.6666666666666" class="small" text-anchor="start">192.0.2.0/24 · 198.51.100.0/24</text><text x="854.6666666666666" y="730.6666666666666" class="small" text-anchor="start">Null0-backed static routes</text><text x="854.6666666666666" y="748.6666666666666" class="small" text-anchor="start">Type 7 LSAs within Area 10</text><text x="46.666666666666664" y="880.6666666666666" class="small" text-anchor="start">Broadcast baseline: O2 is DR on O1–O2; O4 is DR on O2–O4. All five links have captured FULL adjacencies.</text><text x="46.666666666666664" y="899.3333333333333" class="small" text-anchor="start">Additional configured links are outside this verified view. Routing state does not establish Internet access.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="934" width="1200" height="62" fill="#101e30"/>
-<path d="M0 935H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="953" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="953" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="953" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="971" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1490" viewBox="0 0 1120 1490" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">OSPF backbone and totally NSSA</title>
+<desc id="diagram-desc">An area border router summarizes branch routes and translates external LSAs between Areas 10 and 0. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1490" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  02 OSPF</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">OSPF backbone and totally NSSA</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">An area border router summarizes branch routes and translates external LSAs between Areas 10 and 0.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF Area 0</text>
+<rect x="148" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="159" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">ABR or ASBR</text>
+<rect x="268" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="279" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">OSPF Area 10</text>
+<polyline points="560,327 560,439" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,327 560,439" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="327" r="3.5" fill="#9ccbfa"/>
+<circle cx="560" cy="439" r="3.5" fill="#9ccbfa"/>
+<polyline points="538,620 538,716 170,716 170,732" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="538,620 538,716 170,716 170,732" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="538" cy="620" r="3.5" fill="#8bdeb9"/>
+<circle cx="170" cy="732" r="3.5" fill="#8bdeb9"/>
+<polyline points="582,620 582,716 950,716 950,732" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,620 582,716 950,716 950,732" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="620" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="732" r="3.5" fill="#8bdeb9"/>
+<polyline points="170,891 170,987 538,987 538,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,891 170,987 538,987 538,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="538" cy="1003" r="3.5" fill="#8bdeb9"/>
+<polyline points="950,891 950,987 582,987 582,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,891 950,987 582,987 582,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="582" cy="1003" r="3.5" fill="#8bdeb9"/>
+<rect x="568.5" y="371" width="147" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="642" y="388" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Area 0 · Broadcast</text>
+<rect x="324.0" y="704" width="186" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="417" y="721" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Area 10 · Point-to-point</text>
+<rect x="626.0" y="704" width="154" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="703" y="721" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Area 10 · Broadcast</text>
+<rect x="198.0" y="975" width="186" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="291" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Area 10 · Point-to-point</text>
+<rect x="736.0" y="975" width="186" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="829" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Area 10 · Point-to-point</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">O1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Area 0 backbone</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.1.1/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.12.1/30</text>
+</g>
+<g transform="translate(448 439)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">O2-ABR</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Area border router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.2.2/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.12.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.23.1/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.24.1/30</text>
+</g>
+<g transform="translate(58 732)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">O3-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Area 10 branch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.3.3/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.23.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.35.1/30</text>
+</g>
+<g transform="translate(838 732)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">O4-EDGE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Area 10 ASBR</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.4.4/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.24.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.45.2/30</text>
+</g>
+<g transform="translate(448 1003)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">O5-TRANSIT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Area 10 transit</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.5.5/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.35.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.45.1/30</text>
+</g>
+<text x="32" y="1234" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1234" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1252" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1275" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1275" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1289" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1312" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Adjacencies</text>
+<text x="344" y="1312" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">All five illustrated adjacencies reached FULL.</text>
+<rect x="32" y="1328" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1351" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Branch summary</text>
+<text x="344" y="1351" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">O1 installed 172.20.32.0/22 as O IA with metric 21.</text>
+<rect x="32" y="1367" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1390" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">NSSA translation</text>
+<text x="344" y="1390" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">O4 originated Type 7 for 192.0.2.0/24. O2 advertised Type 5 and O1 installed O E1.</text>
+<text x="44" y="1430" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Neighbor and equal-cost route evidence establishes control-plane state. Traffic distribution was not measured.</text>
+<text x="32" y="1460" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="topology.md"><text x="172" y="1460" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
+<a href="verification/README.md"><text x="283" y="1460" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

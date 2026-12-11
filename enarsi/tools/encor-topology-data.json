@@ -1,0 +1,1564 @@
+[
+  {
+    "svg": "01-EIGRP/topology.svg",
+    "title": "EIGRP AS 100 route diversity",
+    "description": "Two distribution paths carry the branch summary while a stub router serves the remote prefixes.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Core router", "at": [1, 0], "accent": "green", "details": [["Lo0", "10.1.1.1/32"], ["Gi0/0", "10.12.0.1/30"], ["Gi0/1", "10.13.0.1/30"]]},
+      {"id": "R2-DIST-A", "role": "Distribution A", "at": [0, 1], "accent": "blue", "details": [["Lo0", "10.2.2.2/32"], ["Gi0/0", "10.12.0.2/30"], ["Gi0/1", "10.23.0.2/30"], ["Gi0/2", "10.24.0.2/30"]]},
+      {"id": "R3-DIST-B", "role": "Distribution B", "at": [2, 1], "accent": "blue", "details": [["Lo0", "10.3.3.3/32"], ["Gi0/0", "10.13.0.2/30"], ["Gi0/1", "10.23.0.1/30"], ["Gi0/2", "10.34.0.1/30"]]},
+      {"id": "R4-BRANCH", "role": "Branch summarization", "at": [1, 2], "accent": "amber", "details": [["Gi0/0", "10.24.0.1/30"], ["Gi0/1", "10.34.0.2/30"], ["Gi0/2", "10.45.0.1/30"], ["Advertised", "172.16.40.0/22"]]},
+      {"id": "R5-REMOTE", "role": "Named EIGRP stub", "at": [1, 3], "accent": "green", "details": [["Gi0/0", "10.45.0.2/30"], ["Advertised", "172.16.48.0/22"]]}
+    ],
+    "links": [
+      ["R1-CORE", "R2-DIST-A", "Gi0/0 ↔ Gi0/0", "green"],
+      ["R1-CORE", "R3-DIST-B", "Gi0/1 ↔ Gi0/0", "green"],
+      ["R2-DIST-A", "R3-DIST-B", "Gi0/1 ↔ Gi0/1", "green"],
+      ["R2-DIST-A", "R4-BRANCH", "Gi0/2 ↔ Gi0/0", "green"],
+      ["R3-DIST-B", "R4-BRANCH", "Gi0/2 ↔ Gi0/1", "green"],
+      ["R4-BRANCH", "R5-REMOTE", "Gi0/2 ↔ Gi0/0", "green"]
+    ],
+    "legend": [
+      ["blue", "Distribution devices"],
+      ["amber", "Branch summary boundary"],
+      ["green", "EIGRP AS 100 links"]
+    ],
+    "evidence": [
+      ["Neighbor state", "Captures record all six EIGRP neighbor relationships."],
+      ["Route installation", "R1 installed two equal-cost paths to 172.16.40.0/22."],
+      ["Stub routing", "R5 learned its default through R4."]
+    ],
+    "sources": [
+      "01-EIGRP/topology.md",
+      "01-EIGRP/verification/README.md"
+    ],
+    "note": "Branch and remote prefixes are loopbacks. Routing captures do not establish endpoint delivery."
+  },
+  {
+    "svg": "02-OSPF/topology.svg",
+    "title": "OSPF backbone and totally NSSA",
+    "description": "An area border router summarizes branch routes and translates external LSAs between Areas 10 and 0.",
+    "nodes": [
+      {"id": "O1-CORE", "role": "Area 0 backbone", "at": [1, 0], "accent": "blue", "details": [["Lo0", "10.100.1.1/32"], ["Gi0/0", "10.100.12.1/30"]]},
+      {"id": "O2-ABR", "role": "Area border router", "at": [1, 1], "accent": "amber", "details": [["Lo0", "10.100.2.2/32"], ["Gi0/0", "10.100.12.2/30"], ["Gi0/1", "10.100.23.1/30"], ["Gi0/2", "10.100.24.1/30"]]},
+      {"id": "O3-BRANCH", "role": "Area 10 branch", "at": [0, 2], "accent": "green", "details": [["Lo0", "10.100.3.3/32"], ["Gi0/0", "10.100.23.2/30"], ["Gi0/1", "10.100.35.1/30"]]},
+      {"id": "O4-EDGE", "role": "Area 10 ASBR", "at": [2, 2], "accent": "amber", "details": [["Lo0", "10.100.4.4/32"], ["Gi0/0", "10.100.24.2/30"], ["Gi0/1", "10.100.45.2/30"]]},
+      {"id": "O5-TRANSIT", "role": "Area 10 transit", "at": [1, 3], "accent": "green", "details": [["Lo0", "10.100.5.5/32"], ["Gi0/0", "10.100.35.2/30"], ["Gi0/1", "10.100.45.1/30"]]}
+    ],
+    "links": [
+      ["O1-CORE", "O2-ABR", "Area 0 · Broadcast", "blue"],
+      ["O2-ABR", "O3-BRANCH", "Area 10 · Point-to-point", "green"],
+      ["O2-ABR", "O4-EDGE", "Area 10 · Broadcast", "green"],
+      ["O3-BRANCH", "O5-TRANSIT", "Area 10 · Point-to-point", "green"],
+      ["O4-EDGE", "O5-TRANSIT", "Area 10 · Point-to-point", "green"]
+    ],
+    "legend": [
+      ["blue", "OSPF Area 0"],
+      ["amber", "ABR or ASBR"],
+      ["green", "OSPF Area 10"]
+    ],
+    "evidence": [
+      ["Adjacencies", "All five illustrated adjacencies reached FULL."],
+      ["Branch summary", "O1 installed 172.20.32.0/22 as O IA with metric 21."],
+      ["NSSA translation", "O4 originated Type 7 for 192.0.2.0/24. O2 advertised Type 5 and O1 installed O E1."]
+    ],
+    "sources": [
+      "02-OSPF/topology.md",
+      "02-OSPF/verification/README.md"
+    ],
+    "note": "Neighbor and equal-cost route evidence establishes control-plane state. Traffic distribution was not measured."
+  },
+  {
+    "svg": "03-BGP/topology.svg",
+    "title": "BGP peering and route reflection",
+    "description": "The logical IPv4 view follows enterprise route reflection and external sessions across four autonomous systems.",
+    "nodes": [
+      {"id": "O1-CORE", "role": "Enterprise edge · AS 65000", "at": [0, 0], "accent": "blue", "details": [["Lo0", "10.100.1.1/32"], ["Gi0/2", "10.250.1.1/30"]]},
+      {"id": "O2-ABR", "role": "Route reflector · AS 65000", "at": [0, 1], "accent": "blue", "details": [["Lo0", "10.100.2.2/32"], ["Test prefix", "172.31.250.0/24"]]},
+      {"id": "O4-EDGE", "role": "Enterprise edge · AS 65000", "at": [0, 2], "accent": "blue", "details": [["Lo0", "10.100.4.4/32"], ["Gi0/3", "10.250.2.1/29"]]},
+      {"id": "B1-ISP-A", "role": "Provider A · AS 65100", "at": [1, 0], "accent": "amber", "details": [["Lo0", "10.255.1.1/32"], ["Gi0/0", "10.250.1.2/30"], ["Gi0/1", "10.250.3.1/30"], ["Gi0/2", "10.250.2.3/29"]]},
+      {"id": "B2-ISP-B", "role": "Provider B · AS 65200", "at": [1, 2], "accent": "amber", "details": [["Lo0", "10.255.2.2/32"], ["Gi0/0", "10.250.2.2/29"], ["Gi0/1", "10.250.4.1/30"]]},
+      {"id": "X1-OUTSIDE", "role": "Outside domain · AS 65300", "at": [2, 1], "accent": "green", "details": [["Lo0", "10.255.3.3/32"], ["Gi0/0", "10.250.3.2/30"], ["Gi0/1", "10.250.4.2/30"]]}
+    ],
+    "links": [
+      ["O1-CORE", "O2-ABR", "iBGP · Loopback0", "blue", "logical"],
+      ["O2-ABR", "O4-EDGE", "iBGP · Loopback0", "blue", "logical"],
+      ["O1-CORE", "B1-ISP-A", "Direct eBGP", "amber"],
+      ["O4-EDGE", "B1-ISP-A", "eBGP · Shared /29", "amber"],
+      ["O4-EDGE", "B2-ISP-B", "eBGP · Shared /29", "amber"],
+      ["B1-ISP-A", "X1-OUTSIDE", "Direct + multihop eBGP", "green"],
+      ["B2-ISP-B", "X1-OUTSIDE", "Direct eBGP", "green"]
+    ],
+    "legend": [
+      ["blue", "Enterprise iBGP"],
+      ["amber", "Provider edges"],
+      ["green", "Outside peering"]
+    ],
+    "evidence": [
+      ["Peer state", "The retained IPv4 summaries show all eight sessions established across the seven pairings."],
+      ["Next-hop failure case", "Sessions stayed established while an inaccessible next hop lost to the installed alternate."],
+      ["Forwarding probes", "Retained traces show responding hops without a successful destination reply."]
+    ],
+    "sources": [
+      "03-BGP/topology.md",
+      "03-BGP/verification/README.md",
+      "03-BGP/verification/neighbors/README.md"
+    ],
+    "note": "B1–X1’s loopback eBGP and direct eBGP share the underlay. Dedicated IPv6 and VRF verification was not retained."
+  },
+  {
+    "svg": "04-STP/topology.svg",
+    "title": "Rapid PVST+ campus redundancy",
+    "description": "Per-VLAN root preferences and redundant trunks define the saved campus design and its isolated test switch.",
+    "nodes": [
+      {"id": "SW1-DIST-A", "role": "Preferred root · VLAN 10/20", "at": [1, 0], "accent": "blue", "details": [["Priority", "24576"]]},
+      {"id": "SW2-ACCESS-A", "role": "Access switch A", "at": [0, 1], "accent": "green", "details": [["Distribution", "Gi0/0 and Gi0/1"], ["Peer trunk", "Gi0/2"], ["PC1 access", "Gi0/3 · VLAN 10"]]},
+      {"id": "SW3-ACCESS-B", "role": "Access switch B", "at": [2, 1], "accent": "green", "details": [["Distribution", "Gi0/0 and Gi0/1"], ["Peer trunk", "Gi0/2"], ["PC2 access", "Gi0/3 · VLAN 10"]]},
+      {"id": "PC1", "role": "Configured VLAN 10 host", "at": [0, 2], "accent": "green", "details": [["eth0", "192.168.10.11/24"]]},
+      {"id": "SW4-DIST-B", "role": "Preferred root · VLAN 30/40", "at": [1, 2], "accent": "blue", "details": [["Priority", "24576"], ["Test trunks", "Gi0/2 and Gi0/3"]]},
+      {"id": "PC2", "role": "Configured VLAN 10 host", "at": [2, 2], "accent": "green", "details": [["eth0", "192.168.10.12/24"]]},
+      {"id": "SW5-ROGUE", "role": "Controlled test switch", "at": [1, 3], "accent": "amber", "details": [["Trunks", "Gi0/0 and Gi0/1"], ["Saved mode", "Rapid PVST+ · long costs"]]}
+    ],
+    "links": [
+      ["SW1-DIST-A", "SW2-ACCESS-A", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS-B", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["SW2-ACCESS-A", "SW4-DIST-B", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["SW3-ACCESS-B", "SW4-DIST-B", "Gi0/1 ↔ Gi0/1", "blue"],
+      ["SW2-ACCESS-A", "SW3-ACCESS-B", "Gi0/2 ↔ Gi0/2", "blue"],
+      ["SW2-ACCESS-A", "PC1", "Gi0/3 ↔ eth0", "green"],
+      ["SW3-ACCESS-B", "PC2", "Gi0/3 ↔ eth0", "green"],
+      ["SW4-DIST-B", "SW5-ROGUE", "Gi0/2–3 ↔ Gi0/0–1", "amber"]
+    ],
+    "legend": [
+      ["blue", "Campus trunks · VLANs 10/20/30/40"],
+      ["amber", "Two independent test trunks"],
+      ["green", "Client access links"]
+    ],
+    "evidence": [
+      ["VLAN 10 root path", "SW3 Gi0/0 was Root/Forwarding and Gi0/2 was Alternate/Blocked."],
+      ["Temporary LACP test", "SW5 Po1 stayed in use and Root/Forwarding after losing one member."]
+    ],
+    "sources": [
+      "04-STP/CCNP_MASTERCLASS_STP.yaml",
+      "04-STP/verification/README.md"
+    ],
+    "note": "The topology shows saved wiring. Port roles vary by VLAN and experiment, and standalone endpoint pings were not retained."
+  },
+  {
+    "svg": "05-MSTP/topology.svg",
+    "title": "MST instances and PVST boundary",
+    "description": "A four-switch MST region uses distinct roots for its VLAN groups and a fifth switch for boundary tests.",
+    "nodes": [
+      {"id": "MST1-DIST-A", "role": "MSTI 1 preferred root", "at": [1, 0], "accent": "blue", "details": [["Priority", "24576"], ["Instance VLANs", "10, 20"]]},
+      {"id": "MST2-ACCESS-A", "role": "Internal region switch", "at": [0, 1], "accent": "green", "details": [["To distribution", "Gi0/0 and Gi0/1"], ["Peer trunk", "Gi0/2"]]},
+      {"id": "MST3-ACCESS-B", "role": "Internal region switch", "at": [2, 1], "accent": "green", "details": [["To distribution", "Gi0/0 and Gi0/1"], ["Peer trunk", "Gi0/2"]]},
+      {"id": "MST4-DIST-B", "role": "MSTI 2 preferred root", "at": [1, 2], "accent": "blue", "details": [["Priority", "24576"], ["Instance VLANs", "30, 40"]]},
+      {"id": "MST5-BOUNDARY", "role": "External test switch", "at": [1, 3], "accent": "amber", "details": [["Saved mode", "Rapid PVST+"], ["Earlier stage", "Separate MST region"]]}
+    ],
+    "links": [
+      ["MST1-DIST-A", "MST2-ACCESS-A", "Gi0/0 ↔ Gi0/0", "green"],
+      ["MST1-DIST-A", "MST3-ACCESS-B", "Gi0/1 ↔ Gi0/0", "green"],
+      ["MST2-ACCESS-A", "MST4-DIST-B", "Gi0/1 ↔ Gi0/0", "green"],
+      ["MST3-ACCESS-B", "MST4-DIST-B", "Gi0/1 ↔ Gi0/1", "green"],
+      ["MST2-ACCESS-A", "MST3-ACCESS-B", "Gi0/2 ↔ Gi0/2", "green"],
+      ["MST4-DIST-B", "MST5-BOUNDARY", "Gi0/2 ↔ Gi0/0", "amber"]
+    ],
+    "legend": [
+      ["blue", "Configured MST instance roots"],
+      ["amber", "Boundary trunk also allows VLAN 1"],
+      ["green", "CCNP_MST rev 1 · VLANs 10/20/30/40"]
+    ],
+    "evidence": [
+      ["MSTI root ports", "MST2 selected Gi0/0 for MSTI 1 and Gi0/1 for MSTI 2."],
+      ["External-root test", "MST4 Gi0/2 showed Root in MST0 and Master in the MST instances."],
+      ["PVST Simulation recovery", "The inferior-VLAN case records a clear log and zero remaining inconsistent entries."]
+    ],
+    "sources": [
+      "05-MSTP/topology.md",
+      "05-MSTP/CCNP_MASTERCLASS_MSTP.yaml",
+      "05-MSTP/verification/README.md"
+    ],
+    "note": "The external-root and PVST Simulation tests are different stages. No endpoint or throughput tests were retained."
+  },
+  {
+    "svg": "06-ETHERCHANNEL/topology.svg",
+    "title": "Static, LACP and PAgP EtherChannel",
+    "description": "Four switches combine bundled and independent trunks in the final classic PVST deployment.",
+    "nodes": [
+      {"id": "EC-SW1-DIST-A", "role": "Distribution A", "at": [0, 0], "accent": "blue", "details": [["Po10 members", "Gi0/0–1 · on"], ["Po20 members", "Gi0/2–3 · active"]]},
+      {"id": "EC-SW2-DIST-B", "role": "Distribution B", "at": [1, 0], "accent": "blue", "details": [["Po10 members", "Gi0/0–1 · on"], ["Po30 members", "Gi0/2–3 · desirable"]]},
+      {"id": "EC-SW3-ACCESS-A", "role": "Access switch A", "at": [0, 1], "accent": "green", "details": [["Po20 members", "Gi0/0–1 · passive"], ["Direct trunk", "Gi0/2"], ["PC-A access", "Gi0/3 · VLAN 10"]]},
+      {"id": "EC-SW4-ACCESS-B", "role": "Access switch B", "at": [1, 1], "accent": "green", "details": [["Po30 members", "Gi0/0–1 · auto"], ["Direct trunk", "Gi0/2"], ["Vlan10 target", "10.10.10.20/24"]]},
+      {"id": "PC-A", "role": "VLAN 10 test client", "at": [0, 2], "accent": "green", "details": [["eth0", "10.10.10.10/24"]]}
+    ],
+    "links": [
+      ["EC-SW1-DIST-A", "EC-SW2-DIST-B", "Po10 · Static", "blue"],
+      ["EC-SW1-DIST-A", "EC-SW3-ACCESS-A", "Po20 · LACP", "blue"],
+      ["EC-SW2-DIST-B", "EC-SW4-ACCESS-B", "Po30 · PAgP", "amber"],
+      ["EC-SW3-ACCESS-A", "EC-SW4-ACCESS-B", "Gi0/2 ↔ Gi0/2 trunk", "blue"],
+      ["EC-SW3-ACCESS-A", "PC-A", "Gi0/3 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "Bundle or direct trunk"],
+      ["amber", "Po30 blocked by STP at SW2"],
+      ["green", "Access tier and client link"]
+    ],
+    "evidence": [
+      ["Bundle membership", "Po10, Po20 and Po30 were in use with two bundled members each."],
+      ["VLAN forwarding", "SW2 Po30 was Alternate/Blocked for all five carried VLANs."],
+      ["Endpoint reachability", "PC-A received 10/10 replies from the SW4 Vlan10 SVI."]
+    ],
+    "sources": [
+      "06-ETHERCHANNEL/CML-LAB.yaml",
+      "06-ETHERCHANNEL/verification/README.md"
+    ],
+    "note": "Trunks allow VLANs 1, 10, 20, 30 and 99. Native VLAN 99. Captures do not measure member traffic distribution."
+  },
+  {
+    "svg": "07-FHRP/topology-campus.svg",
+    "png": "07-FHRP/topology.png",
+    "title": "Campus gateway redundancy",
+    "description": "The campus lab splits healthy HSRP roles across VLANs 10 and 20 and later reuses VLAN 20 for VRRP.",
+    "nodes": [
+      {"id": "CORE-R1", "role": "Upstream test router", "at": [1, 0], "accent": "blue", "details": [["Lo0", "10.255.255.1/32"], ["Gi0/0", "10.255.0.1/30"], ["Gi0/1", "10.255.0.5/30"]]},
+      {"id": "FHRP-DIST-A", "role": "HSRP Active · VLAN 10", "at": [0, 1], "accent": "amber", "details": [["Vlan10", "10.10.10.2/24"], ["Vlan20", "10.20.20.2/24"], ["Gi0/0", "10.255.0.2/30"], ["Po10", "Gi0/2 and Gi0/3"]]},
+      {"id": "FHRP-DIST-B", "role": "HSRP Active · VLAN 20", "at": [2, 1], "accent": "amber", "details": [["Vlan10", "10.10.10.3/24"], ["Vlan20", "10.20.20.3/24"], ["Gi0/0", "10.255.0.6/30"], ["Po10", "Gi0/2 and Gi0/3"]]},
+      {"id": "FHRP-ACCESS-1", "role": "Campus access switch", "at": [1, 2], "accent": "green", "details": [["Trunk VLANs", "10, 20, 99"], ["Native VLAN", "99"]]},
+      {"id": "PC-A", "role": "VLAN 10 endpoint", "at": [0, 3], "accent": "green", "details": [["eth0", "10.10.10.10/24"], ["Virtual gateway", "10.10.10.1"]]},
+      {"id": "PC-B", "role": "VLAN 20 endpoint", "at": [2, 3], "accent": "green", "details": [["eth0", "10.20.20.10/24"], ["Virtual gateway", "10.20.20.1"]]}
+    ],
+    "links": [
+      ["CORE-R1", "FHRP-DIST-A", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["CORE-R1", "FHRP-DIST-B", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["FHRP-DIST-A", "FHRP-DIST-B", "Po10 · LACP", "amber"],
+      ["FHRP-DIST-A", "FHRP-ACCESS-1", "Gi0/1 ↔ Gi0/0 trunk", "amber"],
+      ["FHRP-DIST-B", "FHRP-ACCESS-1", "Gi0/1 ↔ Gi0/1 trunk", "amber"],
+      ["FHRP-ACCESS-1", "PC-A", "Gi0/2 ↔ eth0", "green"],
+      ["FHRP-ACCESS-1", "PC-B", "Gi0/3 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "OSPF 10 uplinks"],
+      ["amber", "Gateway peers and trunks"],
+      ["green", "VLAN 10 and 20 access"]
+    ],
+    "evidence": [
+      ["Healthy HSRP", "Both campus clients reached CORE-R1's loopback in the retained baseline."],
+      ["VRRP election", "DIST-B became Master at 120 and DIST-A stayed Backup at 100 on VLAN 20."],
+      ["VRRP gateway failure", "After DIST-A took over, PC-B received 5/5 replies."]
+    ],
+    "sources": [
+      "07-FHRP/topology.md",
+      "07-FHRP/verification/hsrp.md",
+      "07-FHRP/verification/vrrp.md"
+    ],
+    "note": "HSRP and VRRP results are separate stages. The retained probes do not isolate takeover duration."
+  },
+  {
+    "svg": "07-FHRP/topology-glbp.svg",
+    "title": "GLBP gateway and forwarder roles",
+    "description": "Three routers serve one virtual gateway over a shared client segment, with separate upstream paths.",
+    "nodes": [
+      {"id": "CORE-R1", "role": "Upstream test router", "at": [1, 0], "accent": "blue", "details": [["Lo0", "10.255.255.1/32"], ["Gi0/0", "10.255.10.1/30"], ["Gi0/1", "10.255.10.5/30"], ["Gi0/2", "10.255.10.9/30"]]},
+      {"id": "GLBP-R1", "role": "AVG · AVF1", "at": [0, 1], "accent": "amber", "details": [["Gi0/0", "10.255.10.2/30"], ["Gi0/1", "10.30.30.2/24"], ["AVG priority", "130"]]},
+      {"id": "GLBP-R2", "role": "Standby AVG · AVF2", "at": [1, 1], "accent": "amber", "details": [["Gi0/0", "10.255.10.6/30"], ["Gi0/1", "10.30.30.3/24"], ["AVG priority", "110"]]},
+      {"id": "GLBP-R3", "role": "Listen · AVF3", "at": [2, 1], "accent": "amber", "details": [["Gi0/0", "10.255.10.10/30"], ["Gi0/1", "10.30.30.4/24"], ["AVG priority", "100"]]},
+      {"id": "VLAN segment", "role": "Shared Layer 2 · Group 30", "at": [1, 2], "accent": "green", "details": [["Client LAN", "10.30.30.0/24"], ["Virtual gateway", "10.30.30.1"]]},
+      {"id": "HOST-A", "role": "Client · Initial AVF1", "at": [0, 3], "accent": "green", "details": [["Gi0/0", "10.30.30.10/24"]]},
+      {"id": "HOST-B", "role": "Client · Initial AVF2", "at": [1, 3], "accent": "green", "details": [["Gi0/0", "10.30.30.20/24"]]},
+      {"id": "HOST-C", "role": "Client · Initial AVF3", "at": [2, 3], "accent": "green", "details": [["Gi0/0", "10.30.30.30/24"]]}
+    ],
+    "links": [
+      ["CORE-R1", "GLBP-R1", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["CORE-R1", "GLBP-R2", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["CORE-R1", "GLBP-R3", "Gi0/2 ↔ Gi0/0", "blue"],
+      ["GLBP-R1", "VLAN segment", "Gi0/1", "amber", "logical"],
+      ["GLBP-R2", "VLAN segment", "Gi0/1", "amber", "logical"],
+      ["GLBP-R3", "VLAN segment", "Gi0/1", "amber", "logical"],
+      ["VLAN segment", "HOST-A", "ARP · AVF1", "green", "logical"],
+      ["VLAN segment", "HOST-B", "ARP · AVF2", "green", "logical"],
+      ["VLAN segment", "HOST-C", "ARP · AVF3", "green", "logical"]
+    ],
+    "legend": [
+      ["blue", "OSPF 30 uplinks"],
+      ["amber", "GLBP peers"],
+      ["green", "Logical client segment"]
+    ],
+    "evidence": [
+      ["Initial round-robin", "Three clients received distinct AVF MACs and each completed 5/5 upstream probes."],
+      ["Gateway failure", "R2 became AVG while R3 took over AVF1 after R1 failed."],
+      ["Upstream tracking", "R1 remained AVG and withdrew AVF1 when weighting fell from 100 to 70."]
+    ],
+    "sources": [
+      "07-FHRP/topology.md",
+      "07-FHRP/verification/glbp.md"
+    ],
+    "note": "Dashed links represent shared access or ARP relationships. Weighted samples do not establish long-run traffic distribution."
+  },
+  {
+    "svg": "08-NAT/topology.svg",
+    "title": "NAT and PAT translation boundary",
+    "description": "Two inside hosts reach an outside server through the edge router and an ISP hop in separate NAT and PAT exercises.",
+    "nodes": [
+      {"id": "CLIENT-A", "role": "Inside client A", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.10.10.10/24"], ["Gateway", "10.10.10.1"]]},
+      {"id": "NAT-SW", "role": "Inside access switch", "at": [0, 1], "accent": "green", "details": [["VLAN 10", "Gi0/0–2"]]},
+      {"id": "NAT-EDGE", "role": "Translation boundary", "at": [1, 1], "accent": "amber", "details": [["Gi0/1 inside", "10.10.10.1/24"], ["Gi0/0 outside", "198.51.100.2/30"], ["Default via", "198.51.100.1"]]},
+      {"id": "ISP", "role": "Outside router", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "198.51.100.1/30"], ["Gi0/1", "203.0.113.1/24"]]},
+      {"id": "OUTSIDE-SRV", "role": "Outside IOSv endpoint", "at": [2, 0], "accent": "blue", "details": [["Gi0/0", "203.0.113.10/24"], ["Gateway", "203.0.113.1"]]},
+      {"id": "CLIENT-B", "role": "Inside client B", "at": [0, 2], "accent": "green", "details": [["Gi0/0", "10.10.10.20/24"], ["Guided extra IP", "10.10.10.30/24"]]}
+    ],
+    "links": [
+      ["CLIENT-A", "NAT-SW", "Gi0/0 ↔ Gi0/0", "green"],
+      ["NAT-SW", "CLIENT-B", "Gi0/1 ↔ Gi0/0", "green"],
+      ["NAT-SW", "NAT-EDGE", "Gi0/2 ↔ Gi0/1", "green"],
+      ["NAT-EDGE", "ISP", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["ISP", "OUTSIDE-SRV", "Gi0/1 ↔ Gi0/0", "blue"]
+    ],
+    "legend": [
+      ["blue", "Outside routed network"],
+      ["amber", "NAT inside/outside boundary"],
+      ["green", "Inside access VLAN 10"]
+    ],
+    "evidence": [
+      ["Dynamic NAT repair", "Both clients received 5/5 replies. Two separate globals used the full 192.0.2.10–11 pool."],
+      ["Interface PAT", "Both clients shared 198.51.100.2. Captures show simultaneous translations and successful pings."],
+      ["Return-path fault", "A PAT entry existed during 0/5 failure. The ISP route repair restored 5/5 replies."]
+    ],
+    "sources": [
+      "08-NAT/topology.md",
+      "08-NAT/configs/incident-02-original.yaml",
+      "08-NAT/verification/README.md"
+    ],
+    "note": "Dynamic NAT and interface PAT results are separate checkpoints. ISP return routing depends on the translation mode."
+  },
+  {
+    "svg": "09-DHCP/topology.svg",
+    "title": "DHCP relay and lease recovery",
+    "description": "A distribution switch relays DHCP for two user VLANs to a server in the services VLAN.",
+    "nodes": [
+      {"id": "CLIENT-A", "role": "VLAN 10 DHCP client", "at": [0, 0], "accent": "green", "details": [["Observed lease", "10.10.10.21/24"], ["Gateway", "10.10.10.1"]]},
+      {"id": "DIST-SW", "role": "Layer 3 relay and gateway", "at": [1, 1], "accent": "amber", "details": [["Vlan10", "10.10.10.1/24"], ["Vlan20", "10.10.20.1/24"], ["Vlan99", "10.99.99.1/24"], ["DHCP helper", "10.99.99.50"]]},
+      {"id": "DHCP-SRV", "role": "Lease server", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.99.99.50/24"], ["Default via", "10.99.99.1"]]},
+      {"id": "CLIENT-B", "role": "VLAN 20 DHCP client", "at": [0, 2], "accent": "green", "details": [["Final lease", "10.10.20.23/24"], ["Gateway", "10.10.20.1"]]}
+    ],
+    "links": [
+      ["CLIENT-A", "DIST-SW", "Gi0/0 ↔ Gi0/0 · V10", "green"],
+      ["CLIENT-B", "DIST-SW", "Gi0/0 ↔ Gi0/1 · V20", "green"],
+      ["DIST-SW", "DHCP-SRV", "Gi0/2 ↔ Gi0/0 · V99", "blue"]
+    ],
+    "legend": [
+      ["blue", "Services VLAN 99"],
+      ["amber", "DHCP relay and gateways"],
+      ["green", "Client VLANs 10 and 20"]
+    ],
+    "evidence": [
+      ["Relayed DHCP exchange", "The server logged Discover, Offer, Request and ACK via 10.10.20.1 for CLIENT-B’s .22 lease."],
+      ["Lease and reachability", "CLIENT-B finished Bound at 10.10.20.23 with a matching server binding and 5/5 remote replies."]
+    ],
+    "sources": [
+      "09-DHCP/topology.md",
+      "09-DHCP/configs/captured-dhcp-pools.txt",
+      "09-DHCP/verification/README.md"
+    ],
+    "note": "The pools advertise a DNS option. Resolver access and natural T1/T2 expiration were outside the recorded checks."
+  },
+  {
+    "svg": "10-NTP/topology.svg",
+    "title": "NTP hierarchy and source recovery",
+    "description": "Primary and backup local clocks supply R2, which distributes time to a client over a shared LAN.",
+    "nodes": [
+      {"id": "R1-NTP-SOURCE-A", "role": "Primary local clock", "at": [0, 1], "accent": "blue", "details": [["Gi0/0", "10.12.0.1/30"], ["NTP master", "Stratum 1"]]},
+      {"id": "R2-NTP-CORE", "role": "Time distribution", "at": [1, 1], "accent": "amber", "details": [["Gi0/0", "10.12.0.2/30"], ["Gi0/1", "10.20.0.1/24"], ["NTP servers", "10.12.0.1 · 10.20.0.4"]]},
+      {"id": "SW1-NTP-ACCESS", "role": "Layer 2 access switch", "at": [2, 1], "accent": "green", "details": [["VLAN 1 LAN", "10.20.0.0/24"], ["Unused", "Gi0/3 · shut down"]]},
+      {"id": "R3-NTP-CLIENT", "role": "Downstream time client", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "10.20.0.3/24"], ["NTP server", "10.20.0.1"], ["Later Lo0", "3.3.3.3/32"]]},
+      {"id": "R4-NTP-SOURCE-B", "role": "Backup local clock", "at": [2, 2], "accent": "blue", "details": [["Gi0/0", "10.20.0.4/24"], ["NTP master", "Stratum 3"]]}
+    ],
+    "links": [
+      ["R1-NTP-SOURCE-A", "R2-NTP-CORE", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["R2-NTP-CORE", "SW1-NTP-ACCESS", "Gi0/1 ↔ Gi0/0", "green"],
+      ["SW1-NTP-ACCESS", "R3-NTP-CLIENT", "Gi0/1 ↔ Gi0/0", "green"],
+      ["SW1-NTP-ACCESS", "R4-NTP-SOURCE-B", "Gi0/2 ↔ Gi0/0", "green"]
+    ],
+    "legend": [
+      ["blue", "Local time sources"],
+      ["amber", "Time distribution router"],
+      ["green", "Shared LAN and client"]
+    ],
+    "evidence": [
+      ["Synchronized hierarchy", "Recorded strata were R1 → R2 → R3 at 1 → 2 → 3 and backup R4 → R2 → R3 at 3 → 4 → 5."],
+      ["Later Lo0 source", "R3 source ping improved from 0/5 to 5/5 after R2 installed the 3.3.3.3/32 return route."],
+      ["UDP/123 repair", "Association reach began rebuilding after the filter repair."]
+    ],
+    "sources": [
+      "10-NTP/topology.md",
+      "10-NTP/CCNP_MASTERCLASS_LAB_September_18th.yaml",
+      "10-NTP/verification/README.md"
+    ],
+    "note": "The export predates the loopback and ACL stages. The later repairs lack a final synchronized-status capture."
+  },
+  {
+    "svg": "11-PBR/topology.svg",
+    "title": "Policy-based routing by source",
+    "description": "R2 applies an ingress route map to one source while the other source follows the installed OSPF path.",
+    "nodes": [
+      {"id": "R1-PBR-SOURCE", "role": "Probe source router", "at": [0, 1], "accent": "green", "details": [["Gi0/0", "10.12.1.1/24"], ["Lo0 · source A", "10.1.1.1/24"], ["Lo1 · source B", "10.11.11.11/24"]]},
+      {"id": "R2-PBR-POLICY", "role": "Ingress PBR router", "at": [1, 1], "accent": "amber", "details": [["Gi0/0", "10.12.1.2/24"], ["Gi0/1", "10.23.1.2/24"], ["Gi0/2", "10.24.1.2/24"], ["Gi0/0 policy", "PBR-TO-R3"]]},
+      {"id": "R3-PBR-ALT", "role": "Policy-selected hop", "at": [2, 0], "accent": "amber", "details": [["Gi0/0", "10.23.1.3/24"], ["Gi0/1", "10.34.1.3/24"]]},
+      {"id": "R4-PBR-PRIMARY", "role": "Normal next hop", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.24.1.4/24"], ["Gi0/1", "10.34.1.4/24"], ["Gi0/2", "10.45.1.4/24"]]},
+      {"id": "R5-PBR-DEST", "role": "Shared destination", "at": [2, 2], "accent": "green", "details": [["Gi0/0", "10.45.1.5/24"], ["Lo0", "10.5.5.5/24"]]}
+    ],
+    "links": [
+      ["R1-PBR-SOURCE", "R2-PBR-POLICY", "Gi0/0 ↔ Gi0/0", "green"],
+      ["R2-PBR-POLICY", "R3-PBR-ALT", "Gi0/1 ↔ Gi0/0", "amber"],
+      ["R2-PBR-POLICY", "R4-PBR-PRIMARY", "Gi0/2 ↔ Gi0/0", "blue"],
+      ["R3-PBR-ALT", "R4-PBR-PRIMARY", "Gi0/1 ↔ Gi0/1", "amber"],
+      ["R4-PBR-PRIMARY", "R5-PBR-DEST", "Gi0/2 ↔ Gi0/0", "green"]
+    ],
+    "legend": [
+      ["blue", "Normal next hop · OSPF 1 Area 0"],
+      ["amber", "Baseline policy detour"],
+      ["green", "Shared probe segments"]
+    ],
+    "evidence": [
+      ["Source-specific traces", "Final paired traces reported R3 for source A and the normal path through R4 for source B."],
+      ["Installed route", "The OSPF /32 route to 10.5.5.5 remained via R4 before and after baseline PBR."],
+      ["Route-map sequence test", "Deny 10 recorded zero policy-routed packets and permit 20 recorded 39."]
+    ],
+    "sources": [
+      "11-PBR/topology.md",
+      "11-PBR/verification/README.md",
+      "11-PBR/verification/04-route-map-sequencing.md"
+    ],
+    "note": "Every transit link is in OSPF Area 0. Traceroute samples do not measure application service or failover timing."
+  },
+  {
+    "svg": "12-MULTICAST/BIDIR-PIM/topology.svg",
+    "title": "Bidirectional PIM and DF election",
+    "description": "Two routers share the source LAN, and a cost change moves its designated forwarder while receiver delivery still branches at R3.",
+    "nodes": [
+      {"id": "SRC-HOST", "role": "Multicast sender", "at": [0, 1], "accent": "blue", "details": [["Gi0/0", "10.10.10.100/24"]]},
+      {"id": "Source LAN switch", "role": "Unmanaged Ethernet", "at": [1, 1], "accent": "blue", "details": [["Segment", "10.10.10.0/24"]]},
+      {"id": "R1-DF-A", "role": "Initial designated forwarder", "at": [1, 0], "accent": "amber", "details": [["Gi0/0", "10.13.0.1/30"], ["Gi0/1", "10.10.10.1/24"], ["Lo0", "1.1.1.1/32"]]},
+      {"id": "R2-DF-B", "role": "PIM DR and final DF", "at": [1, 2], "accent": "green", "details": [["Gi0/0", "10.10.10.2/24"], ["Gi0/1", "10.23.0.1/30"], ["Lo0", "2.2.2.2/32"]]},
+      {"id": "R3-BRANCH", "role": "Receiver branch router", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.13.0.2/30"], ["Gi0/1", "10.23.0.2/30"], ["Gi0/2", "10.34.0.1/30"], ["Gi0/3", "10.30.30.1/24"], ["Lo0", "3.3.3.3/32"]]},
+      {"id": "R4-RPA", "role": "Rendezvous-point address", "at": [2, 0], "accent": "blue", "details": [["Gi0/0", "10.34.0.2/30"], ["Lo0", "4.4.4.4/32"]]},
+      {"id": "RCV-HOST", "role": "Multicast receiver", "at": [2, 2], "accent": "blue", "details": [["Gi0/0", "10.30.30.100/24"]]}
+    ],
+    "links": [
+      ["SRC-HOST", "Source LAN switch", "Source LAN", "blue"],
+      ["Source LAN switch", "R1-DF-A", "Gi0/1 · Initial DF", "amber"],
+      ["Source LAN switch", "R2-DF-B", "Gi0/0 · Final DF", "green"],
+      ["R1-DF-A", "R3-BRANCH", "Gi0/0 ↔ Gi0/0", "amber"],
+      ["R2-DF-B", "R3-BRANCH", "Gi0/1 ↔ Gi0/1", "green"],
+      ["R3-BRANCH", "R4-RPA", "BIDIR upstream", "blue"],
+      ["R3-BRANCH", "RCV-HOST", "Receiver LAN", "blue"]
+    ],
+    "legend": [
+      ["blue", "Shared and receiver links"],
+      ["amber", "Initial DF branch"],
+      ["green", "Final DF branch"]
+    ],
+    "evidence": [
+      ["Designated forwarder", "After the OSPF cost change, both DF tables selected R2 at 10.10.10.2."],
+      ["Receiver tree", "R3 retained (*,239.100.100.100) with Gi0/3 toward the receiver."],
+      ["Delivery after change", "The completed 30-probe test recorded 29 replies from 10.30.30.100."]
+    ],
+    "sources": [
+      "12-MULTICAST/BIDIR-PIM/verification/04-df-transition.md"
+    ],
+    "note": "The probe ran after the DF change. The record does not measure traffic loss during the transition."
+  },
+  {
+    "svg": "12-MULTICAST/IGMPv2-v3/topology.svg",
+    "title": "IGMPv2, IGMPv3 and source selection",
+    "description": "The receiver LAN moves to IGMPv3 while retaining an ASM group and adding a separate source-specific membership.",
+    "nodes": [
+      {"id": "MCAST-SOURCE", "role": "Multicast sender", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.1.1.10/24"]]},
+      {"id": "R1-FHR", "role": "First-hop router", "at": [0, 1], "accent": "green", "details": [["Gi0/0", "10.1.1.1/24"], ["Gi0/1", "10.12.0.1/30"], ["Gi0/2", "10.13.0.1/30"]]},
+      {"id": "R2-RP", "role": "Rendezvous point", "at": [1, 0], "accent": "amber", "details": [["Gi0/0", "10.12.0.2/30"], ["Gi0/1", "10.24.0.1/30"], ["Lo0", "2.2.2.2/32"]]},
+      {"id": "R3-TRANSIT", "role": "Source-tree transit", "at": [1, 2], "accent": "green", "details": [["Gi0/0", "10.13.0.2/30"], ["Gi0/1", "10.34.0.1/30"]]},
+      {"id": "R4-LHR", "role": "IGMP querier", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.4.4.1/24"], ["Gi0/1", "10.24.0.2/30"], ["Gi0/2", "10.34.0.2/30"]]},
+      {"id": "MCAST-RECEIVER", "role": "Multicast receiver", "at": [2, 2], "accent": "blue", "details": [["Gi0/0", "10.4.4.10/24"]]}
+    ],
+    "links": [
+      ["MCAST-SOURCE", "R1-FHR", "Source LAN", "green"],
+      ["R1-FHR", "R2-RP", "Gi0/1 ↔ Gi0/0", "neutral"],
+      ["R1-FHR", "R3-TRANSIT", "Gi0/2 ↔ Gi0/0", "green"],
+      ["R2-RP", "R4-LHR", "ASM RP direction", "amber"],
+      ["R3-TRANSIT", "R4-LHR", "SSM source direction", "green"],
+      ["R4-LHR", "MCAST-RECEIVER", "Receiver LAN", "blue"]
+    ],
+    "legend": [
+      ["blue", "Receiver edge"],
+      ["amber", "RP branch"],
+      ["green", "Source direction"]
+    ],
+    "evidence": [
+      ["IGMPv2 membership", "Expiry removed the Gi0/0 branch. New reports from 10.4.4.10 restored it."],
+      ["IGMPv3 upgrade", "R4 Gi0/0 reported host and router version 3 and retained ASM group 239.1.1.1."],
+      ["Source-specific state", "R4 installed (10.1.1.10,232.1.1.1) toward R3 with Gi0/0 as the receiver branch."]
+    ],
+    "sources": [
+      "12-MULTICAST/IGMPv2-v3/verification/README.md"
+    ],
+    "note": "The drawing focuses on the receiver path and omits the R5 leaf. No SSM delivery transcript was supplied."
+  },
+  {
+    "svg": "12-MULTICAST/PIM-SM/topology.svg",
+    "title": "PIM sparse mode with a static RP",
+    "description": "A routed diamond separates the receiver's shared-tree path to the RP from its source-tree path through R3.",
+    "nodes": [
+      {"id": "MCAST-SOURCE", "role": "Multicast sender", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.1.1.10/24"]]},
+      {"id": "R1-FHR", "role": "First-hop router", "at": [0, 1], "accent": "green", "details": [["Gi0/0", "10.1.1.1/24"], ["Gi0/1", "10.12.0.1/30"], ["Gi0/2", "10.13.0.1/30"]]},
+      {"id": "R2-RP", "role": "Rendezvous point", "at": [1, 0], "accent": "amber", "details": [["Gi0/0", "10.12.0.2/30"], ["Gi0/1", "10.24.0.1/30"], ["Lo0", "2.2.2.2/32"]]},
+      {"id": "R3-TRANSIT", "role": "Source-tree transit", "at": [1, 2], "accent": "green", "details": [["Gi0/0", "10.13.0.2/30"], ["Gi0/1", "10.34.0.1/30"]]},
+      {"id": "R4-LHR", "role": "Last-hop router", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.4.4.1/24"], ["Gi0/1", "10.24.0.2/30"], ["Gi0/2", "10.34.0.2/30"]]},
+      {"id": "MCAST-RECEIVER", "role": "Multicast receiver", "at": [2, 2], "accent": "blue", "details": [["Gi0/0", "10.4.4.10/24"]]}
+    ],
+    "links": [
+      ["MCAST-SOURCE", "R1-FHR", "Source LAN", "green"],
+      ["R1-FHR", "R2-RP", "Gi0/1 ↔ Gi0/0", "neutral"],
+      ["R1-FHR", "R3-TRANSIT", "Gi0/2 ↔ Gi0/0", "green"],
+      ["R2-RP", "R4-LHR", "Shared-tree branch", "amber"],
+      ["R3-TRANSIT", "R4-LHR", "Source-tree branch", "green"],
+      ["R4-LHR", "MCAST-RECEIVER", "Receiver LAN", "blue"]
+    ],
+    "legend": [
+      ["blue", "Receiver edge"],
+      ["amber", "RP branch"],
+      ["green", "Source direction"]
+    ],
+    "evidence": [
+      ["Reverse-path lookup", "R4 selected Gi0/1 toward RP 2.2.2.2 and Gi0/2 toward source 10.1.1.10."],
+      ["Multicast route state", "Group 239.1.1.1 gained source-tree state with the receiver branch on Gi0/0."],
+      ["Multicast replies", "The baseline capture received replies from 10.4.4.10."]
+    ],
+    "sources": [
+      "12-MULTICAST/PIM-SM/verification/01-baseline.md"
+    ],
+    "note": "The baseline ping contains an initial timeout and duplicate replies of undetermined cause."
+  },
+  {
+    "svg": "12-MULTICAST/PIM-SM/topology-bsr.svg",
+    "title": "PIM bootstrap-router election",
+    "description": "R5 adds a second bootstrap-router candidate to the multicast diamond while R2 remains the final Candidate RP.",
+    "nodes": [
+      {"id": "MCAST-SOURCE", "role": "Multicast sender", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.1.1.10/24"]]},
+      {"id": "R1-FHR", "role": "First-hop router", "at": [0, 1], "accent": "green", "details": [["Gi0/0", "10.1.1.1/24"], ["Gi0/1", "10.12.0.1/30"], ["Gi0/2", "10.13.0.1/30"]]},
+      {"id": "R2-RP", "role": "Candidate RP", "at": [1, 0], "accent": "amber", "details": [["Gi0/0", "10.12.0.2/30"], ["Gi0/1", "10.24.0.1/30"], ["Lo0", "2.2.2.2/32"]]},
+      {"id": "R3-TRANSIT", "role": "Candidate BSR", "at": [1, 2], "accent": "blue", "details": [["Gi0/0", "10.13.0.2/30"], ["Gi0/1", "10.34.0.1/30"], ["Gi0/2", "10.35.0.1/30"], ["Lo0", "3.3.3.3/32"]]},
+      {"id": "R4-LHR", "role": "Last-hop router", "at": [2, 1], "accent": "blue", "details": [["Gi0/0", "10.4.4.1/24"], ["Gi0/1", "10.24.0.2/30"], ["Gi0/2", "10.34.0.2/30"]]},
+      {"id": "MCAST-RECEIVER", "role": "Multicast receiver", "at": [2, 2], "accent": "blue", "details": [["Gi0/0", "10.4.4.10/24"]]},
+      {"id": "R5-BSR2", "role": "Elected BSR", "at": [1, 3], "accent": "blue", "details": [["Gi0/0", "10.35.0.2/30"], ["Lo0", "5.5.5.5/32"], ["Priority", "20"]]}
+    ],
+    "links": [
+      ["MCAST-SOURCE", "R1-FHR", "Source LAN", "green"],
+      ["R1-FHR", "R2-RP", "Gi0/1 ↔ Gi0/0", "neutral"],
+      ["R1-FHR", "R3-TRANSIT", "Gi0/2 ↔ Gi0/0", "green"],
+      ["R2-RP", "R4-LHR", "Shared-tree branch", "amber"],
+      ["R3-TRANSIT", "R4-LHR", "Source-tree branch", "green"],
+      ["R4-LHR", "MCAST-RECEIVER", "Receiver LAN", "blue"],
+      ["R3-TRANSIT", "R5-BSR2", "Gi0/2 ↔ Gi0/0", "blue"]
+    ],
+    "legend": [
+      ["blue", "Receiver edge and BSR leaf"],
+      ["amber", "RP branch"],
+      ["green", "Source direction"]
+    ],
+    "evidence": [
+      ["BSR election", "R5 won at shared priority 20 using the higher candidate address, 5.5.5.5."],
+      ["RP mappings", "R2's Candidate RP mapping propagated after PIM was restored on the missing links."],
+      ["Forwarding state", "R4 showed both trees, with the source tree via R3 and the source pruned at R2."]
+    ],
+    "sources": [
+      "12-MULTICAST/PIM-SM/verification/README.md"
+    ],
+    "note": "Final roles follow the recorded repair. The saved checkpoint predates it, and no complete post-repair multicast ping was retained."
+  },
+  {
+    "svg": "13-VRF/topology.svg",
+    "title": "VRF isolation and shared services",
+    "description": "R1 separates overlapping CE prefixes in BLUE and RED while selectively leaking routes to a shared global service.",
+    "nodes": [
+      {"id": "BLUE-CE", "role": "BLUE customer edge", "at": [0, 0], "accent": "blue", "details": [["Gi0/0", "10.10.10.2/24"], ["Lo0", "172.16.100.1/32"], ["Lo10", "192.168.10.10/32"]]},
+      {"id": "RED-CE", "role": "RED customer edge", "at": [0, 1], "accent": "amber", "details": [["Gi0/0", "10.10.10.2/24"], ["Lo0", "172.16.100.1/32"], ["Lo20", "192.168.20.20/32"]]},
+      {"id": "R1-VRF", "role": "VRF-Lite router", "at": [1, 0], "accent": "blue", "details": [["Gi0/0 · BLUE", "10.10.10.1/24"], ["Gi0/1 · RED", "10.10.10.1/24"], ["Gi0/2 · Global", "172.16.50.1/24"]]},
+      {"id": "SHARED-SVC", "role": "Global service node", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "172.16.50.10/24"]]}
+    ],
+    "links": [
+      ["BLUE-CE", "R1-VRF", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["RED-CE", "R1-VRF", "Gi0/0 ↔ Gi0/1", "amber"],
+      ["R1-VRF", "SHARED-SVC", "Gi0/2 ↔ Gi0/0", "green"]
+    ],
+    "legend": [
+      ["blue", "BLUE routing context"],
+      ["amber", "RED routing context"],
+      ["green", "Shared global service"]
+    ],
+    "evidence": [
+      ["Identical prefixes", "Both VRFs installed 172.16.100.1/32 through 10.10.10.2 in independent tables."],
+      ["Shared service", "SHARED-SVC received 5/5 replies from each unique CE loopback."]
+    ],
+    "sources": [
+      "13-VRF/verification/02-identical-prefixes.md",
+      "13-VRF/verification/05-return-path.md"
+    ],
+    "note": "The three-node export predates the added service. The record has no final four-node export or separately initiated CE-to-service probe."
+  },
+  {
+    "svg": "14-GRE-IPSEC-TUNNELING/topology.svg",
+    "title": "GRE protected by IKEv1 IPsec",
+    "description": "A GRE overlay carries OSPF and private traffic across the WAN under transport-mode ESP protection.",
+    "nodes": [
+      {"id": "R1-VPN", "role": "Site A VPN endpoint", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "192.0.2.1/30"], ["Lo0", "10.10.10.1/24"], ["Tunnel0", "172.16.13.1/30"]]},
+      {"id": "R2-TRANSIT", "role": "WAN transit router", "at": [1, 1], "accent": "blue", "details": [["Gi0/0", "192.0.2.2/30"], ["Gi0/1", "198.51.100.1/30"]]},
+      {"id": "R3-VPN", "role": "Site B VPN endpoint", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"], ["Lo0", "10.30.30.1/24"], ["Tunnel0", "172.16.13.2/30"]]}
+    ],
+    "links": [
+      ["R1-VPN", "R2-TRANSIT", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["R2-TRANSIT", "R3-VPN", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["R1-VPN", "R3-VPN", "OSPF 10 · Area 0", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Physical WAN links"],
+      ["amber", "GRE over IPsec"],
+      ["green", "VPN endpoints"]
+    ],
+    "evidence": [
+      ["Private reachability", "R1 Lo0 to 10.30.30.1 returned 20/20 replies."],
+      ["Overlay routing", "R3 was FULL on R1 Tunnel0 at 172.16.13.2."],
+      ["ESP counters", "Encrypted and decrypted counts each rose by 29 with zero recorded errors."]
+    ],
+    "sources": [
+      "14-GRE-IPSEC-TUNNELING/verification/03-final-validation.md"
+    ],
+    "note": "The ESP counts include all selected traffic between samples. They are aggregate counters, and no throughput was measured."
+  },
+  {
+    "svg": "14-GRE-IPSEC-TUNNELING/topology-vti.svg",
+    "title": "Route-based IKEv2 IPsec VTI",
+    "description": "A native IPsec virtual tunnel interface carries OSPF and private traffic across the three-router WAN.",
+    "nodes": [
+      {"id": "R1-VPN", "role": "Site A VPN endpoint", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "192.0.2.1/30"], ["Lo0", "10.10.10.1/24"], ["Tunnel0", "172.16.13.1/30"]]},
+      {"id": "R2-TRANSIT", "role": "WAN transit router", "at": [1, 1], "accent": "blue", "details": [["Gi0/0", "192.0.2.2/30"], ["Gi0/1", "198.51.100.1/30"]]},
+      {"id": "R3-VPN", "role": "Site B VPN endpoint", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"], ["Lo0", "10.30.30.1/24"], ["Tunnel0", "172.16.13.2/30"]]}
+    ],
+    "links": [
+      ["R1-VPN", "R2-TRANSIT", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["R2-TRANSIT", "R3-VPN", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["R1-VPN", "R3-VPN", "OSPF 10 · Area 0", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Physical WAN links"],
+      ["amber", "Native IPsec VTI"],
+      ["green", "VPN endpoints"]
+    ],
+    "evidence": [
+      ["Tunnel and routing (reported)", "Tunnel0 was up/up and R3 reported R1 FULL over the VTI."],
+      ["Private reachability (reported)", "10.30.30.1 to 10.10.10.1 returned 10/10 replies."],
+      ["ESP (reported)", "Both SAs were active. R3 reported zero send and receive errors."]
+    ],
+    "sources": [
+      "14-GRE-IPSEC-TUNNELING/verification/07-vti.md"
+    ],
+    "note": "Runtime checks come from the VTI handoff. No forced VTI faults or throughput measurements were recorded."
+  },
+  {
+    "svg": "15-EEM/topology.svg",
+    "title": "Embedded Event Manager diagnostics",
+    "description": "EEM-R1 runs local diagnostic applets after a Gi1 down event or on manual invocation.",
+    "nodes": [
+      {"id": "EEM-R1", "role": "Local EEM execution", "at": [0, 0], "accent": "amber", "details": [["Gi1", "10.66.12.1/30"], ["Syslog", "GI1-DOWN-ALERT"], ["Manual", "MANUAL-DIAG"]]},
+      {"id": "R2-PEER", "role": "Connected test peer", "at": [1, 0], "accent": "green", "details": [["Gi0/0", "10.66.12.2/30"]]}
+    ],
+    "links": [
+      ["EEM-R1", "R2-PEER", "Gi1 ↔ Gi0/0", "blue"]
+    ],
+    "legend": [
+      ["blue", "Routed test link"],
+      ["amber", "Local event policy"],
+      ["green", "Lab peer"]
+    ],
+    "evidence": [
+      ["Syslog action (captured)", "After a Gi1 line-protocol down message, the applet logged Gi1 status and address."],
+      ["Manual action (reported)", "MANUAL-DIAG displayed an interface summary and logged completion."],
+      ["Watchdog (captured)", "Three supplied trigger times were roughly 60 seconds apart."]
+    ],
+    "sources": [
+      "15-EEM/verification/README.md"
+    ],
+    "note": "The watchdog applet was temporary. The original peer reachability had no retained ping transcript."
+  },
+  {
+    "svg": "16-NETFLOW/topology.svg",
+    "title": "Flexible NetFlow with a remote collector",
+    "description": "R1 measures ingress traffic on the routed path and exports flow records to a separate Alpine collector.",
+    "nodes": [
+      {"id": "R2-SOURCE", "role": "ICMP source", "at": [0, 0], "accent": "blue", "details": [["Gi0/0", "10.12.12.2/30"], ["Lo0", "10.10.10.10/32"]]},
+      {"id": "R1-FNF", "role": "Ingress flow exporter", "at": [1, 0], "accent": "amber", "details": [["Gi1", "10.12.12.1/30"], ["Gi2", "10.13.13.1/30"], ["Gi3", "10.30.30.1/30"]]},
+      {"id": "R3-DEST", "role": "ICMP destination", "at": [2, 0], "accent": "blue", "details": [["Gi0/0", "10.13.13.2/30"], ["Lo0", "10.20.20.20/32"]]},
+      {"id": "FNF-COLLECTOR", "role": "NetFlow v9 collector", "at": [1, 1], "accent": "green", "details": [["eth0 (lab)", "10.30.30.2/30"], ["UDP", "Port 2055"]]}
+    ],
+    "links": [
+      ["R2-SOURCE", "R1-FNF", "Gi0/0 ↔ Gi1", "blue"],
+      ["R1-FNF", "R3-DEST", "Gi2 ↔ Gi0/0", "blue"],
+      ["R1-FNF", "FNF-COLLECTOR", "Gi3 · NetFlow v9", "green"]
+    ],
+    "legend": [
+      ["blue", "Original routed traffic"],
+      ["amber", "Gi1 ingress monitor"],
+      ["green", "Flow-record export"]
+    ],
+    "evidence": [
+      ["Traffic test", "The endpoint loopback test returned 100/100 replies."],
+      ["Ingress flow cache", "R1 recorded one ICMP flow with 100 packets and 10,000 bytes."],
+      ["Collector export", "UDP 2055 arrived, with NetFlow v9 template 256 and decoded data fields."]
+    ],
+    "sources": [
+      "16-NETFLOW/verification/README.md"
+    ],
+    "note": "The collector address was assigned interactively and was absent from its saved startup script."
+  },
+  {
+    "svg": "17-SPAN-RSPAN-ERSPAN/topology.svg",
+    "title": "ERSPAN remote packet mirroring",
+    "description": "R1 forwards the original ICMP exchange while mirroring Gi1 traffic in GRE to a separate capture endpoint.",
+    "nodes": [
+      {"id": "R2-SOURCE", "role": "ICMP source", "at": [0, 0], "accent": "blue", "details": [["Gi0/0", "10.12.12.2/30"], ["Lo0", "10.10.10.10/32"]]},
+      {"id": "R1-ERSPAN", "role": "ERSPAN source", "at": [1, 0], "accent": "amber", "details": [["Gi1", "10.12.12.1/30"], ["Gi2", "10.13.13.1/30"], ["Gi3", "10.30.30.1/30"]]},
+      {"id": "R3-DEST", "role": "ICMP destination", "at": [2, 0], "accent": "blue", "details": [["Gi0/0", "10.13.13.2/30"], ["Lo0", "10.20.20.20/32"]]},
+      {"id": "ERSPAN-CAPTURE", "role": "GRE capture endpoint", "at": [1, 1], "accent": "green", "details": [["eth0 (lab)", "10.30.30.2/30"], ["GRE", "IP protocol 47"]]}
+    ],
+    "links": [
+      ["R2-SOURCE", "R1-ERSPAN", "Gi0/0 ↔ Gi1", "blue"],
+      ["R1-ERSPAN", "R3-DEST", "Gi2 ↔ Gi0/0", "blue"],
+      ["R1-ERSPAN", "ERSPAN-CAPTURE", "Gi3 · ERSPAN over GRE", "green"]
+    ],
+    "legend": [
+      ["blue", "Original routed traffic"],
+      ["amber", "Gi1 monitoring point"],
+      ["green", "Mirrored packets"]
+    ],
+    "evidence": [
+      ["Endpoint reachability (reported)", "The initial loopback test returned 100/100 replies."],
+      ["Mirror direction (captured)", "Session 1 showed Both on Gi1 after the bidirectional change."],
+      ["GRE payload (reported)", "The bidirectional sample included an ICMP request/reply pair."]
+    ],
+    "sources": [
+      "17-SPAN-RSPAN-ERSPAN/verification/README.md"
+    ],
+    "note": "The collector address was interactive. No PCAP was supplied, and Local SPAN and RSPAN delivery remain unverified."
+  },
+  {
+    "svg": "18-IP-SLA/topology.svg",
+    "title": "IP SLA with tracked WAN failover",
+    "description": "A pinned ICMP probe watches ISP-A while Track 10 controls the branch default route to the separate application test address.",
+    "nodes": [
+      {"id": "R1-BRANCH", "role": "SLA and route tracking", "at": [0, 1], "accent": "blue", "details": [["Gi1", "10.12.12.1/30"], ["Gi2", "10.13.13.1/30"], ["Lo0", "10.100.1.1/32"], ["Track", "10 · Primary default"]]},
+      {"id": "R2-ISP-A", "role": "Primary WAN provider", "at": [1, 0], "accent": "blue", "details": [["Gi0/0", "10.12.12.2/30"], ["Gi0/1", "10.24.24.1/30"]]},
+      {"id": "R3-ISP-B", "role": "Backup WAN provider", "at": [1, 2], "accent": "amber", "details": [["Gi0/0", "10.13.13.2/30"], ["Gi0/1", "10.34.34.1/30"]]},
+      {"id": "R4-TARGET", "role": "Probe and service targets", "at": [2, 1], "accent": "green", "details": [["Gi0/1", "10.24.24.2/30"], ["Gi0/0", "10.34.34.2/30"], ["Lo0 · Probe", "10.40.40.40/32"], ["Lo1 · Test", "10.40.40.41/32"]]}
+    ],
+    "links": [
+      ["R1-BRANCH", "R2-ISP-A", "Gi1 ↔ Gi0/0", "blue"],
+      ["R2-ISP-A", "R4-TARGET", "Gi0/1 ↔ Gi0/1", "blue"],
+      ["R1-BRANCH", "R3-ISP-B", "Gi2 ↔ Gi0/0", "amber"],
+      ["R3-ISP-B", "R4-TARGET", "Gi0/1 ↔ Gi0/0", "amber"]
+    ],
+    "legend": [
+      ["blue", "Primary and pinned probe"],
+      ["amber", "Floating backup"],
+      ["green", "Test loopbacks"]
+    ],
+    "evidence": [
+      ["Baseline", "SLA 10 reported OK at 3 ms. Track 10 was Up, and the primary default had distance 1."],
+      ["Remote outage", "Track went Down with R1 Gi1 up/up. The backup at distance 200 carried a 5/5 ping."],
+      ["Recovery", "Track returned Up. The restored default and traceroute selected ISP-A."]
+    ],
+    "sources": [
+      "18-IP-SLA/verification/README.md"
+    ],
+    "note": "Recovery evidence retained route and traceroute output. There was no recovery ping or measured failover interval."
+  },
+  {
+    "svg": "19-NETCONF-RESTCONF/topology.svg",
+    "title": "NETCONF and RESTCONF",
+    "description": "A directly connected Linux client changes the IOS XE interface description and checks the result through both APIs.",
+    "nodes": [
+      {"id": "LINUX-AUTOMATION", "role": "API client", "at": [0, 0], "accent": "green", "details": [["eth0", "192.0.2.20/24"], ["Client tools", "SSH · OpenSSL"]]},
+      {"id": "R1-AUTOMATION", "role": "IOS XE API server", "at": [1, 0], "accent": "blue", "details": [["Gi1", "192.0.2.10/24"], ["NETCONF", "SSH TCP 830"], ["RESTCONF", "HTTPS TCP 443"]]}
+    ],
+    "links": [
+      ["LINUX-AUTOMATION", "R1-AUTOMATION", "eth0 ↔ Gi1 · 192.0.2.0/24", "amber"]
+    ],
+    "legend": [
+      ["blue", "IOS XE management"],
+      ["amber", "Direct management LAN"],
+      ["green", "Automation client"]
+    ],
+    "evidence": [
+      ["Client reachability", "Linux-to-router ping returned 5/5 replies."],
+      ["NETCONF edit", "Merge returned <ok/>; API readback and CLI agreed."],
+      ["RESTCONF edit", "PATCH returned HTTP 204; GET and CLI confirmed the new description."]
+    ],
+    "sources": [
+      "19-NETCONF-RESTCONF/verification/README.md"
+    ],
+    "note": "HTTPS used a self-signed certificate. Fresh import and save/reboot persistence were unverified."
+  },
+  {
+    "svg": "20-AAA-DEVICE-SECURITY/topology.svg",
+    "title": "TACACS+ device access and recovery",
+    "description": "R1 sends TACACS+ over the internal link while Ubuntu uses a separate NAT link for external access.",
+    "nodes": [
+      {"id": "Connector NAT", "role": "CML external connector", "at": [0, 0], "accent": "green", "details": [["Network", "192.168.255.0/24"], ["CML bridge", "virbr0"]]},
+      {"id": "AAA-SERVER", "role": "Ubuntu TACACS+ server", "at": [1, 0], "accent": "amber", "details": [["NAT guest", "ens2 · DHCP"], ["AAA guest", "ens3 · 192.0.2.20/24"], ["Listener", "TCP 49"]]},
+      {"id": "R1-SEC", "role": "IOS XE TACACS+ client", "at": [2, 0], "accent": "blue", "details": [["Gi1", "192.0.2.10/24"], ["Central AAA", "VTY 0–4"], ["Local default", "VTY 5–156"]]}
+    ],
+    "links": [
+      ["Connector NAT", "AAA-SERVER", "Ubuntu NAT uplink", "green"],
+      ["AAA-SERVER", "R1-SEC", "Internal TACACS+", "blue"]
+    ],
+    "legend": [
+      ["blue", "Internal AAA network"],
+      ["amber", "Authorization and accounting"],
+      ["green", "NAT for Ubuntu"]
+    ],
+    "evidence": [
+      ["Centralized access", "TACACS+ group authentication passed. netadmin reached privilege 15."],
+      ["Command authorization", "netadmin entered configuration mode. nocuser was denied."],
+      ["Accounting and outage", "Server records showed selected EXEC and commands. Local SSH worked during outage."],
+      ["Ubuntu reboot", "The listener and network recovered, and the router authentication test passed again."]
+    ],
+    "sources": [
+      "20-AAA-DEVICE-SECURITY/verification/README.md"
+    ],
+    "note": "CML labels Ubuntu ens3/ens4. The guest observed ens2/ens3. The outage VTY slot and router reboot were unverified."
+  },
+  {
+    "svg": "21-ACCESS-CONTROL-LISTS/topology.svg",
+    "title": "Outbound ACL and service reachability",
+    "description": "A single outbound ACL on R1 Gi3 filters packets from two client networks toward the application test host.",
+    "nodes": [
+      {"id": "CLIENT-A", "role": "Client subnet A", "at": [0, 0], "accent": "blue", "details": [["eth0", "10.10.10.25/24"]]},
+      {"id": "CLIENT-B", "role": "Client subnet B", "at": [0, 1], "accent": "blue", "details": [["eth0", "10.20.20.25/24"]]},
+      {"id": "R1-ACL", "role": "Outbound ACL enforcement", "at": [1, 0], "accent": "amber", "details": [["Gi1", "10.10.10.1/24"], ["Gi2", "10.20.20.1/24"], ["Gi3", "172.16.40.1/24"], ["Gi3 OUT", "USERS-TO-SERVER"]]},
+      {"id": "APP-SERVER", "role": "Transport test host", "at": [2, 0], "accent": "green", "details": [["eth0", "172.16.40.10/24"]]}
+    ],
+    "links": [
+      ["CLIENT-A", "R1-ACL", "eth0 ↔ Gi1", "blue"],
+      ["CLIENT-B", "R1-ACL", "eth0 ↔ Gi2", "blue"],
+      ["R1-ACL", "APP-SERVER", "Gi3 OUT ↔ eth0", "amber"]
+    ],
+    "legend": [
+      ["blue", "Client networks"],
+      ["amber", "Filtered server egress"],
+      ["green", "Test endpoint"]
+    ],
+    "evidence": [
+      ["Final policy (saved)", "Gi3 OUT denies TCP 22 and UDP 5300 to 172.16.40.10 from both client networks."],
+      ["Regression (reported)", "SSH was denied from both clients. ICMP and TCP 443 remained reachable."],
+      ["Counters (reported)", "Matching totals came from the handoff, without per-test deltas or raw output."]
+    ],
+    "sources": [
+      "21-ACCESS-CONTROL-LISTS/verification/README.md"
+    ],
+    "note": "TCP 443 tested transport connectivity through Netcat. HTTPS or TLS was outside the lab evidence."
+  },
+  {
+    "svg": "22-CONTROL-PLANE-POLICING/topology.svg",
+    "title": "Control plane policing for SSH and OSPF",
+    "description": "An input policy protects R1's local SSH and OSPF traffic while transit traffic continues toward the application test host.",
+    "nodes": [
+      {"id": "CLIENT-A", "role": "SSH and transit test source", "at": [0, 0], "accent": "green", "details": [["eth0", "10.10.10.25/24"]]},
+      {"id": "R1-CoPP", "role": "Input control-plane policy", "at": [1, 0], "accent": "amber", "details": [["Gi1", "10.10.10.1/24"], ["Gi2", "10.1.12.1/30"], ["CP-SSH", "80 kbps"], ["CP-OSPF", "1 Mbps"]]},
+      {"id": "R2-PEER", "role": "OSPF peer", "at": [2, 0], "accent": "blue", "details": [["Gi1", "10.1.12.2/30"], ["Gi2", "172.16.40.1/24"]]},
+      {"id": "APP-TEST", "role": "Transit test destination", "at": [2, 1], "accent": "green", "details": [["eth0", "172.16.40.10/24"]]}
+    ],
+    "links": [
+      ["CLIENT-A", "R1-CoPP", "eth0 ↔ Gi1", "green"],
+      ["R1-CoPP", "R2-PEER", "OSPF 10 · Area 0", "blue"],
+      ["R2-PEER", "APP-TEST", "Gi2 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "OSPF adjacency"],
+      ["amber", "Local control-plane policy"],
+      ["green", "Endpoint test networks"]
+    ],
+    "evidence": [
+      ["SSH (reported)", "The 80 kbps policy allowed access. Recovery restored privilege 15."],
+      ["OSPF (reported)", "Conform transmit restored FULL adjacency and the remote route."],
+      ["Transit ICMP (reported)", "CLIENT-A to APP-TEST returned 10/10 replies after restoration."]
+    ],
+    "sources": [
+      "22-CONTROL-PLANE-POLICING/verification/README.md"
+    ],
+    "note": "Runtime values come from the handoff, with no raw transcripts or fresh execution of the sanitized export."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/vlan-trunking-dtp/topology.svg",
+    "title": "VLANs, trunking and DTP",
+    "description": "Campus trunks allow VLANs 10, 20, 30 and 99. The historical DTP exercise used the SW1–SW3 uplink.",
+    "nodes": [
+      {"id": "R2-EDGE-A", "role": "Campus edge router", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.30.10.2/24"]]},
+      {"id": "R3-EDGE-B", "role": "Campus edge router", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "10.30.10.3/24"]]},
+      {"id": "SW1-DIST-A", "role": "Distribution A", "at": [0, 1], "accent": "blue", "details": [["Po1", "Gi0/0 + Gi0/1"], ["Gi0/2", "DTP desirable"], ["Gi0/3", "VLAN 10 access"], ["Allowed", "10 / 20 / 30 / 99"]]},
+      {"id": "SW2-DIST-B", "role": "Distribution B", "at": [2, 1], "accent": "blue", "details": [["Po1", "Gi0/0 + Gi0/1"], ["Gi0/2", "Static 802.1Q"], ["Gi0/3", "VLAN 10 access"], ["Native", "VLAN 99"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 2], "accent": "amber", "details": [["Gi0/0", "Trunk settings to SW1"], ["Gi0/1", "Static 802.1Q"], ["Gi0/2–3", "VLAN 10 access"]]},
+      {"id": "R1-CORE", "role": "Campus core router", "at": [0, 3], "accent": "green", "details": [["Gi1", "10.30.10.1/24"]]},
+      {"id": "PC1-CLIENT", "role": "Campus test client", "at": [2, 3], "accent": "green", "details": [["eth0", "10.30.10.100/24"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "SW1-DIST-A", "VLAN 10 access", "green"],
+      ["R3-EDGE-B", "SW2-DIST-B", "VLAN 10 access", "green"],
+      ["SW1-DIST-A", "SW2-DIST-B", "Po1 · static trunk", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS", "Gi0/2 ↔ Gi0/0 · DTP", "amber"],
+      ["SW2-DIST-B", "SW3-ACCESS", "Gi0/2 ↔ Gi0/1 · static", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "VLAN 10 access", "green"],
+      ["SW3-ACCESS", "PC1-CLIENT", "VLAN 10 access", "green"]
+    ],
+    "legend": [
+      ["blue", "Static trunks"],
+      ["amber", "DTP exercise"],
+      ["green", "VLAN 10 access"]
+    ],
+    "evidence": [
+      ["Client reachability", "PC1 received 5/5 ICMP replies from each campus router."],
+      ["Trunk negotiation", "The session exercised static trunks and DTP desirable/auto."],
+      ["Peer mode", "The saved SW3 Gi0/0 mode still needs live inspection."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/vlan-trunking-dtp/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The export omits VLAN creation stanzas. VLAN 20 and VLAN 30 traffic tests were not reported."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/etherchannel/topology.svg",
+    "title": "EtherChannel",
+    "description": "Two parallel trunks form Port-channel1. The final checkpoint uses static bundling.",
+    "nodes": [
+      {"id": "SW1-DIST-A", "role": "Distribution switch", "at": [0, 0], "accent": "blue", "details": [["Gi0/0", "Po1 member"], ["Gi0/1", "Po1 member"], ["Po1", "Static 802.1Q trunk"], ["Native", "VLAN 99"]]},
+      {"id": "SW2-DIST-B", "role": "Distribution switch", "at": [1, 0], "accent": "blue", "details": [["Gi0/0", "Po1 member"], ["Gi0/1", "Po1 member"], ["Po1", "Static 802.1Q trunk"], ["Allowed", "VLANs 10, 20, 30, 99"]]}
+    ],
+    "links": [
+      ["SW1-DIST-A", "SW2-DIST-B", "Gi0/0 ↔ Gi0/0", "blue"],
+      ["SW1-DIST-A", "SW2-DIST-B", "Gi0/1 ↔ Gi0/1", "blue"]
+    ],
+    "legend": [
+      ["blue", "Physical Po1 members"],
+      ["amber", "Evidence boundary"],
+      ["green", "Recorded results"]
+    ],
+    "evidence": [
+      ["Bundle stages", "LACP active/passive, PAgP desirable/auto and static on/on were tested separately."],
+      ["LACP member loss", "Po1 stayed operational on the surviving link during the recorded fault."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/etherchannel/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "Final static-mode failover, interruption duration and load distribution were not reported."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/rapid-pvst-mst/topology.svg",
+    "title": "Rapid PVST+ and MST",
+    "description": "The campus triangle migrated to MST region CAMPUS, revision 1, with split root placement.",
+    "nodes": [
+      {"id": "SW1-DIST-A", "role": "Preferred root · MST 0/1", "at": [0, 0], "accent": "blue", "details": [["Gi0/0–1", "Po1 to SW2"], ["Gi0/2", "Trunk to SW3"], ["MST 1", "VLANs 10, 30, 99"], ["Priority", "24576 for MST 0/1"]]},
+      {"id": "SW2-DIST-B", "role": "Preferred root · MST 2", "at": [2, 0], "accent": "green", "details": [["Gi0/0–1", "Po1 to SW1"], ["Gi0/2", "Trunk to SW3"], ["MST 2", "VLAN 20"], ["Priority", "24576 for MST 2"]]},
+      {"id": "SW3-ACCESS", "role": "Access switch", "at": [1, 1], "accent": "amber", "details": [["Gi0/0", "Trunk to SW1"], ["Gi0/1", "Trunk to SW2"], ["Region", "CAMPUS · revision 1"]]}
+    ],
+    "links": [
+      ["SW1-DIST-A", "SW2-DIST-B", "Static Po1 trunk", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS", "Gi0/2 ↔ Gi0/0", "blue"],
+      ["SW2-DIST-B", "SW3-ACCESS", "Gi0/2 ↔ Gi0/1", "green"]
+    ],
+    "legend": [
+      ["blue", "MST 0/1 preferred root"],
+      ["amber", "Access layer"],
+      ["green", "MST 2 preferred root"]
+    ],
+    "evidence": [
+      ["Earlier Rapid PVST+", "An alternate path activated during uplink loss. The original path returned."],
+      ["MST state", "SW1 was root for instances 0/1 and SW2 for 2. No inconsistent ports were reported."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/rapid-pvst-mst/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The reported failure test used Rapid PVST+. A separate MST traffic failover was skipped."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/stp-protection/topology.svg",
+    "title": "Spanning-tree protection",
+    "description": "Root Guard faces down from distribution; Loop Guard faces up from access. Endpoint ports use BPDU Guard.",
+    "nodes": [
+      {"id": "R2-EDGE-A", "role": "Campus edge router", "at": [0, 0], "accent": "green", "details": [["Gi0/0", "10.30.10.2/24"]]},
+      {"id": "R3-EDGE-B", "role": "Campus edge router", "at": [2, 0], "accent": "green", "details": [["Gi0/0", "10.30.10.3/24"]]},
+      {"id": "SW1-DIST-A", "role": "Distribution protection", "at": [0, 1], "accent": "blue", "details": [["Po1", "Gi0/0 + Gi0/1"], ["Gi0/2", "Root Guard"], ["Gi0/3", "PortFast + BPDU Guard"]]},
+      {"id": "SW2-DIST-B", "role": "Distribution protection", "at": [2, 1], "accent": "amber", "details": [["Gi0/0", "Po1 + PortFast edge"], ["Gi0/2", "Root Guard"], ["Gi0/3", "PortFast + BPDU Guard"]]},
+      {"id": "SW3-ACCESS", "role": "Access protection", "at": [1, 2], "accent": "blue", "details": [["Gi0/0–1", "Loop Guard"], ["Gi0/2–3", "PortFast + BPDU Guard"]]},
+      {"id": "R1-CORE", "role": "Campus core router", "at": [0, 3], "accent": "green", "details": [["Gi1", "10.30.10.1/24"]]},
+      {"id": "PC1-CLIENT", "role": "Campus test client", "at": [2, 3], "accent": "green", "details": [["eth0", "10.30.10.100/24"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "SW1-DIST-A", "Guarded access", "green"],
+      ["R3-EDGE-B", "SW2-DIST-B", "Guarded access", "green"],
+      ["SW1-DIST-A", "SW2-DIST-B", "Static Po1 · review", "amber"],
+      ["SW1-DIST-A", "SW3-ACCESS", "Gi0/2 ↔ Gi0/0", "blue"],
+      ["SW2-DIST-B", "SW3-ACCESS", "Gi0/2 ↔ Gi0/1", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "Guarded access", "green"],
+      ["SW3-ACCESS", "PC1-CLIENT", "Guarded access", "green"]
+    ],
+    "legend": [
+      ["blue", "Protected trunks"],
+      ["amber", "PortFast on Po1 member"],
+      ["green", "Protected access"]
+    ],
+    "evidence": [
+      ["Port roles", "Saved configuration confirms Root Guard, Loop Guard and endpoint protections."],
+      ["Spanning tree", "The session reported stable operation. Deliberate guard triggers were skipped."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/stp-protection/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "SW2 Gi0/0 retains PortFast edge on a distribution-facing Po1 member. Its effect was not tested."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/hsrp-vrrp/topology.svg",
+    "title": "HSRP and VRRP",
+    "description": "Three routers share VLAN 10 with HSRPv2 group 10 at 10.30.10.254 and VRRP group 20 at 10.30.10.253.",
+    "nodes": [
+      {"id": "R2-EDGE-A", "role": "Second-priority gateway", "at": [0, 0], "accent": "amber", "details": [["Gi0/0", "10.30.10.2/24"], ["Priority", "HSRP 120 · VRRP 120"]]},
+      {"id": "R3-EDGE-B", "role": "Third-priority gateway", "at": [2, 0], "accent": "amber", "details": [["Gi0/0", "10.30.10.3/24"], ["Priority", "HSRP 100 · VRRP 100"]]},
+      {"id": "SW1-DIST-A", "role": "Campus distribution", "at": [0, 1], "accent": "blue", "details": [["Po1", "Gi0/0 + Gi0/1"], ["Gi0/2", "Trunk to SW3"], ["Gi0/3", "VLAN 10 to R2"]]},
+      {"id": "SW2-DIST-B", "role": "Campus distribution", "at": [2, 1], "accent": "blue", "details": [["Po1", "Gi0/0 + Gi0/1"], ["Gi0/2", "Trunk to SW3"], ["Gi0/3", "VLAN 10 to R3"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 2], "accent": "blue", "details": [["Gi0/0–1", "Trunks to SW1 and SW2"], ["Gi0/2", "VLAN 10 to R1"], ["Gi0/3", "VLAN 10 to PC1"]]},
+      {"id": "R1-CORE", "role": "Preferred gateway", "at": [0, 3], "accent": "amber", "details": [["Gi1", "10.30.10.1/24"], ["Priority", "HSRP 150 · VRRP 150"], ["HSRP", "1/3 s · preemption"]]},
+      {"id": "PC1-CLIENT", "role": "Campus test client", "at": [2, 3], "accent": "green", "details": [["eth0", "10.30.10.100/24"], ["Saved next hop", "10.30.10.1"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "SW1-DIST-A", "VLAN 10 access", "blue"],
+      ["R3-EDGE-B", "SW2-DIST-B", "VLAN 10 access", "blue"],
+      ["SW1-DIST-A", "SW2-DIST-B", "Static Po1 trunk", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS", "Gi0/2 ↔ Gi0/0", "blue"],
+      ["SW2-DIST-B", "SW3-ACCESS", "Gi0/2 ↔ Gi0/1", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "VLAN 10 access", "blue"],
+      ["SW3-ACCESS", "PC1-CLIENT", "VLAN 10 client", "green"]
+    ],
+    "legend": [
+      ["blue", "Campus VLAN path"],
+      ["amber", "Gateway participants"],
+      ["green", "Client segment"]
+    ],
+    "evidence": [
+      ["HSRPv2 and VRRP", "PC1 reached each applicable VIP after failover. Primary restoration was verified."],
+      ["Saved client gateway", "PC1 uses R1’s physical address, 10.30.10.1."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/hsrp-vrrp/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "Precise convergence and end-to-end traffic continuity were not measured."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/ospfv2-ospfv3/topology.svg",
+    "title": "Dual-stack OSPF",
+    "description": "Separate OSPFv2 and OSPFv3 processes numbered 10 connect areas 0, 10 and 20.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Area 0 core", "at": [1, 0], "accent": "blue", "details": [["Router ID", "1.1.1.1"], ["Gi1", "10.30.10.1/24"], ["Gi2", "10.30.12.1/30"], ["Gi3", "10.30.13.1/30"]]},
+      {"id": "R2-EDGE-A", "role": "Area 10 border router", "at": [0, 1], "accent": "amber", "details": [["Router ID", "2.2.2.2"], ["Gi0/0", "10.30.10.2/24"], ["Gi0/1", "198.51.100.1/30"], ["Gi0/2", "10.30.12.2/30"], ["Core IPv6", "2001:db8:30:12::/64"]]},
+      {"id": "VLAN 10", "role": "Area 0 broadcast LAN", "at": [1, 1], "accent": "blue", "details": [["IPv4", "10.30.10.0/24"], ["IPv6", "2001:db8:30:10::/64"]]},
+      {"id": "R3-EDGE-B", "role": "Area 20 border router", "at": [2, 1], "accent": "amber", "details": [["Router ID", "3.3.3.3"], ["Gi0/0", "10.30.10.3/24"], ["Gi0/1", "203.0.113.1/30"], ["Gi0/2", "10.30.13.2/30"], ["Core IPv6", "2001:db8:30:13::/64"]]},
+      {"id": "R4-BRANCH", "role": "Area 10 branch", "at": [0, 2], "accent": "green", "details": [["Router ID", "4.4.4.4"], ["Gi0/0", "198.51.100.2/30"], ["Area 10", "2001:db8:30:24::/64"], ["Gi0/2", "Passive server LAN"]]},
+      {"id": "R5-ISP", "role": "Area 20 provider", "at": [2, 2], "accent": "green", "details": [["Router ID", "5.5.5.5"], ["Gi0/0", "203.0.113.2/30"], ["Area 20", "2001:db8:30:35::/64"]]}
+    ],
+    "links": [
+      ["R1-CORE", "R2-EDGE-A", "Area 0 · Gi2 to Gi0/2", "blue"],
+      ["R1-CORE", "R3-EDGE-B", "Area 0 · Gi3 to Gi0/2", "blue"],
+      ["R1-CORE", "VLAN 10", "Gi1", "blue", "logical"],
+      ["R2-EDGE-A", "VLAN 10", "Gi0/0", "blue", "logical"],
+      ["R3-EDGE-B", "VLAN 10", "Gi0/0", "blue", "logical"],
+      ["R2-EDGE-A", "R4-BRANCH", "Area 10", "green"],
+      ["R3-EDGE-B", "R5-ISP", "Area 20", "green"]
+    ],
+    "legend": [
+      ["blue", "Area 0 participation"],
+      ["amber", "Area border routers"],
+      ["green", "Nonbackbone areas"]
+    ],
+    "evidence": [
+      ["R1 neighbor state", "Four FULL neighbors reported. Counts by address family were not supplied."],
+      ["Route learning", "Dual-stack route learning was reported."],
+      ["PC1 to PC2", "IPv4 5/5 replies, 5.081 ms average RTT. IPv6 5/5 replies, 7.368 ms average RTT."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/ospfv2-ospfv3/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The R4–R5 interconnect was outside OSPF. Failure tests and ECMP traffic distribution were skipped."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/ospf-summarization/topology.svg",
+    "title": "OSPF inter-area summarization",
+    "description": "The two area border routers advertise IPv4 aggregates toward Area 0 under OSPF process 10.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Area 0 core · summary view", "at": [1, 0], "accent": "blue", "details": [["Via R2", "10.31.40.0/22"], ["Via R3", "10.31.48.0/21"]]},
+      {"id": "R2-EDGE-A", "role": "Area 10 border router", "at": [0, 1], "accent": "amber", "details": [["Gi0/1", "198.51.100.1/30"], ["Area range", "10.31.40.0/22"]]},
+      {"id": "R3-EDGE-B", "role": "Area 20 border router", "at": [2, 1], "accent": "amber", "details": [["Gi0/1", "203.0.113.1/30"], ["Area range", "10.31.48.0/21"]]},
+      {"id": "R4-BRANCH", "role": "Area 10 source routes", "at": [0, 2], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"], ["Lo10", "10.31.40.1/32"], ["Lo11", "10.31.41.1/32"], ["Lo12", "10.31.42.1/32"]]},
+      {"id": "R5-ISP", "role": "Area 20 source routes", "at": [2, 2], "accent": "green", "details": [["Gi0/0", "203.0.113.2/30"], ["Lo10", "10.31.50.1/32"], ["Lo11", "10.31.51.1/32"], ["Lo12", "10.31.52.1/32"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "R1-CORE", "10.31.40.0/22 summary", "amber", "logical"],
+      ["R3-EDGE-B", "R1-CORE", "10.31.48.0/21 summary", "amber", "logical"],
+      ["R2-EDGE-A", "R4-BRANCH", "Area 10", "green"],
+      ["R3-EDGE-B", "R5-ISP", "Area 20", "green"]
+    ],
+    "legend": [
+      ["blue", "Backbone view"],
+      ["amber", "ABRs and advertisements"],
+      ["green", "Component prefixes"]
+    ],
+    "evidence": [
+      ["Summary propagation", "Both IPv4 summaries propagated."],
+      ["Component visibility", "Covered /32s were suppressed outside their source areas."],
+      ["Route choice", "Equal-cost paths remained for applicable routes. Next-hop counts were not supplied."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/ospf-summarization/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "IPv6 summarization, route filtering and ECMP traffic distribution were outside the recorded checks."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/bgp-routing-policy/topology.svg",
+    "title": "BGP routing policy",
+    "description": "AS 65000 uses loopback iBGP and two eBGP peerings. R2 retains an outbound campus-prefix filter.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "AS 65000 · core peer", "at": [1, 0], "accent": "blue", "details": [["Lo0", "1.1.1.1/32"]]},
+      {"id": "R2-EDGE-A", "role": "AS 65000 · branch edge", "at": [0, 1], "accent": "amber", "details": [["Lo0", "2.2.2.2/32"], ["Gi0/1", "198.51.100.1/30"], ["FILTER-OUT", "Permit 10.30.10.0/24"], ["iBGP", "Next-hop-self"]]},
+      {"id": "R3-EDGE-B", "role": "AS 65000 · provider edge", "at": [2, 1], "accent": "blue", "details": [["Lo0", "3.3.3.3/32"], ["Gi0/1", "203.0.113.1/30"], ["iBGP", "Next-hop-self"]]},
+      {"id": "R4-BRANCH", "role": "AS 65100 · branch", "at": [0, 2], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"]]},
+      {"id": "R5-ISP", "role": "AS 65200 · provider", "at": [2, 2], "accent": "green", "details": [["Gi0/0", "203.0.113.2/30"]]}
+    ],
+    "links": [
+      ["R1-CORE", "R2-EDGE-A", "Loopback iBGP", "blue", "logical"],
+      ["R1-CORE", "R3-EDGE-B", "Loopback iBGP", "blue", "logical"],
+      ["R2-EDGE-A", "R3-EDGE-B", "Loopback iBGP", "blue", "logical"],
+      ["R2-EDGE-A", "R4-BRANCH", "eBGP · filtered outbound", "amber"],
+      ["R3-EDGE-B", "R5-ISP", "eBGP", "green"]
+    ],
+    "legend": [
+      ["blue", "Enterprise iBGP mesh"],
+      ["amber", "Branch export filter"],
+      ["green", "External peers"]
+    ],
+    "evidence": [
+      ["Local selection", "Weight 500 and local preference 200 each moved R1’s BGP best path to R3."],
+      ["External attributes", "R4 received four copies of AS 65000 in the AS path and MED 50 in separate trials."],
+      ["Retained prefix filter", "R2–R4 stayed Established. R4 received only 10.30.10.0/24 via that session."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/bgp-routing-policy/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "Best-path selection and RIB installation were distinct. External path competition and traffic steering were untested."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/nat-pat/topology.svg",
+    "title": "NAT and PAT",
+    "description": "Four historical source translation trials used one campus client and R2’s outside interface.",
+    "nodes": [
+      {"id": "PC1-CLIENT", "role": "Inside client", "at": [0, 0], "accent": "green", "details": [["eth0", "10.30.10.100/24"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 0], "accent": "blue", "details": [["Gi0/3", "Access VLAN 10"], ["Gi0/0", "Trunk to SW1"]]},
+      {"id": "SW1-DIST-A", "role": "Campus distribution", "at": [2, 0], "accent": "blue", "details": [["Gi0/2", "Trunk to SW3"], ["Gi0/3", "Access VLAN 10"]]},
+      {"id": "R2-EDGE-A", "role": "Historical NAT boundary", "at": [2, 1], "accent": "amber", "details": [["Gi0/0 inside", "10.30.10.2/24"], ["Gi0/1 outside", "198.51.100.1/30"]]},
+      {"id": "R4-BRANCH", "role": "Outside link peer", "at": [0, 1], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"]]}
+    ],
+    "links": [
+      ["PC1-CLIENT", "SW3-ACCESS", "eth0 ↔ Gi0/3", "green"],
+      ["SW3-ACCESS", "SW1-DIST-A", "Gi0/0 ↔ Gi0/2", "blue"],
+      ["SW1-DIST-A", "R2-EDGE-A", "Gi0/3 ↔ Gi0/0", "blue"],
+      ["R2-EDGE-A", "R4-BRANCH", "Outside · 198.51.100.0/30", "amber"]
+    ],
+    "legend": [
+      ["blue", "Campus switching"],
+      ["amber", "Translation boundary"],
+      ["green", "Test network endpoints"]
+    ],
+    "evidence": [
+      ["Static and dynamic NAT", "5/5 each. Static: 198.51.100.100. Dynamic pool: 198.51.100.100–198.51.100.110."],
+      ["Interface and pool PAT", "5/5 each, using 198.51.100.1 and 198.51.100.100 respectively."],
+      ["Reported counters", "40 NAT hits, 40 CEF-translated packets and zero NAT misses."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/nat-pat/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The final checkpoint omits NAT and temporary test routes. The remote probe destination is unrecorded and multi-client behavior is untested."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/vrf-lite/topology.svg",
+    "title": "VRF-Lite with overlapping addresses",
+    "description": "R4 binds the same IPv4 loopback address to separate CORPORATE and GUEST routing tables.",
+    "nodes": [
+      {"id": "R4-BRANCH", "role": "Local IPv4 lookup", "at": [1, 0], "accent": "blue", "details": [["Global", "Separate route table"]]},
+      {"id": "CORPORATE", "role": "IPv4 routing context", "at": [0, 1], "accent": "green", "details": [["RD", "65000:10"], ["Lo100", "172.16.10.1/24"], ["Null0 route", "192.168.100.0/24"]]},
+      {"id": "GUEST", "role": "IPv4 routing context", "at": [2, 1], "accent": "amber", "details": [["RD", "65000:20"], ["Lo200", "172.16.10.1/24"], ["Null0 route", "192.168.200.0/24"]]}
+    ],
+    "links": [
+      ["R4-BRANCH", "CORPORATE", "Lo100 VRF binding", "green", "logical"],
+      ["R4-BRANCH", "GUEST", "Lo200 VRF binding", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Branch routing platform"],
+      ["amber", "Guest VRF"],
+      ["green", "Corporate VRF"]
+    ],
+    "evidence": [
+      ["CORPORATE lookup", "5/5 local replies from 172.16.10.1."],
+      ["GUEST lookup", "5/5 local replies from 172.16.10.1."],
+      ["Global lookup", "0/5 replies from 172.16.10.1, as expected."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/vrf-lite/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "Tests covered local routing-context isolation. Inter-router VRF forwarding and route leaking were untested."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/gre-ipsec/topology.svg",
+    "title": "GRE over IPsec",
+    "description": "R2 and R4 route over a point-to-point GRE tunnel protected by IKEv2 and transport-mode ESP.",
+    "nodes": [
+      {"id": "R2-EDGE-A", "role": "Enterprise GRE endpoint", "at": [0, 0], "accent": "blue", "details": [["Gi0/1", "198.51.100.1/30"], ["Tunnel0", "10.255.24.1/30"], ["IP MTU", "1400 · TCP MSS 1360"]]},
+      {"id": "R4-BRANCH", "role": "Branch GRE endpoint", "at": [1, 0], "accent": "blue", "details": [["Gi0/0", "198.51.100.2/30"], ["Tunnel0", "10.255.24.2/30"], ["IP MTU", "1400 · TCP MSS 1360"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "R4-BRANCH", "WAN · 198.51.100.0/30", "blue"],
+      ["R2-EDGE-A", "R4-BRANCH", "Tunnel0 · 10.255.24.0/30", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Physical WAN"],
+      ["amber", "Protected GRE overlay"],
+      ["green", "Recorded results"]
+    ],
+    "evidence": [
+      ["Security associations", "Crypto session UP-ACTIVE with two IPsec SAs. IKEv2 READY."],
+      ["Protected probes", "Tunnel0 ping 5/5. Five packets encrypted and five decrypted."],
+      ["ESP counters", "Five integrity verifications. Zero send or receive errors."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/gre-ipsec/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The checkpoint omits IPsec PFS. Throughput, path MTU behavior, rekey and recovery were unverified."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/ntp/topology.svg",
+    "title": "Authenticated NTP",
+    "description": "R2 uses a loopback-sourced client association to R1 with trusted MD5 key ID 10.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Internal NTP source", "at": [0, 0], "accent": "blue", "details": [["Lo0", "1.1.1.1/32"], ["Gi2", "10.30.12.1/30"], ["Source", "NTP master stratum 3"]]},
+      {"id": "R2-EDGE-A", "role": "Configured NTP client", "at": [1, 0], "accent": "amber", "details": [["Lo0", "2.2.2.2/32"], ["Gi0/2", "10.30.12.2/30"], ["Server", "1.1.1.1 · key ID 10"]]}
+    ],
+    "links": [
+      ["R1-CORE", "R2-EDGE-A", "Core transit 10.30.12.0/30", "blue"],
+      ["R2-EDGE-A", "R1-CORE", "NTP · UDP 123", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Physical core transit"],
+      ["amber", "Configured association"],
+      ["green", "Recorded results"]
+    ],
+    "evidence": [
+      ["Loopback reachability", "R2-to-R1 sourced ping: 5/5 replies."],
+      ["Client transmission", "RSPAN captured one NTP client packet from 2.2.2.2 to 1.1.1.1."],
+      ["Operational NTP", "Authenticated exchange, synchronization and R2 stratum remain unverified."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/ntp/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ]
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/flexible-netflow/topology.svg",
+    "title": "Flexible NetFlow",
+    "description": "R1 monitors IPv4 campus ingress and exports aged flow records to the PC2 branch endpoint.",
+    "nodes": [
+      {"id": "PC1-CLIENT", "role": "Campus traffic source", "at": [0, 0], "accent": "blue", "details": [["eth0", "10.30.10.100/24"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 0], "accent": "blue", "details": [["Gi0/3", "VLAN 10 to PC1"], ["Gi0/2", "VLAN 10 to R1"]]},
+      {"id": "R1-CORE", "role": "Monitor and exporter", "at": [2, 0], "accent": "amber", "details": [["Gi1 input", "10.30.10.1/24"], ["Export Lo0", "1.1.1.1/32"], ["Aging", "60 s active · 15 s inactive"], ["Templates", "60 s timeout"]]},
+      {"id": "R4-BRANCH", "role": "Branch router", "at": [1, 1], "accent": "blue", "details": [["Gi0/2", "10.30.40.1/24"]]},
+      {"id": "PC2-SERVER", "role": "Configured export target", "at": [2, 1], "accent": "green", "details": [["eth0", "10.30.40.100/24"], ["Transport", "UDP 2055 · v9 reported"]]}
+    ],
+    "links": [
+      ["PC1-CLIENT", "SW3-ACCESS", "eth0 ↔ Gi0/3", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "Gi0/2 ↔ Gi1", "blue"],
+      ["R1-CORE", "PC2-SERVER", "Export over routed lab", "amber", "logical"],
+      ["R4-BRANCH", "PC2-SERVER", "Gi0/2 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "Physical campus links"],
+      ["amber", "Monitor and export"],
+      ["green", "Branch endpoint"]
+    ],
+    "evidence": [
+      ["PC1 to PC2", "5/5 ICMP replies, 11.385 ms average RTT."],
+      ["R1 cache", "54 flows added, 47 aged and 7 current. The test ICMP flow was absent from the snapshot."],
+      ["R1 export", "51 packets sent (1,940 bytes) and 47 records exported (1,363 bytes)."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/flexible-netflow/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The recorded counters establish router-side export. Receiver arrival and template decoding were untested."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-local-span.svg",
+    "title": "Local SPAN",
+    "description": "Historical session 1 copied both directions of SW3 Gi0/2 to the directly attached PC1 analyzer.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Monitored campus router", "at": [0, 0], "accent": "blue", "details": [["Gi1", "10.30.10.1/24"]]},
+      {"id": "SW3-ACCESS", "role": "SPAN source switch", "at": [1, 0], "accent": "amber", "details": [["Gi0/2", "Source · both directions"], ["Gi0/3", "Destination mirror port"]]},
+      {"id": "PC1-CLIENT", "role": "Local analyzer", "at": [2, 0], "accent": "green", "details": [["eth0", "Capture interface"]]}
+    ],
+    "links": [
+      ["R1-CORE", "SW3-ACCESS", "Gi1 ↔ Gi0/2", "blue"],
+      ["SW3-ACCESS", "PC1-CLIENT", "Gi0/3 → eth0 copies", "green"]
+    ],
+    "legend": [
+      ["blue", "Monitored traffic link"],
+      ["amber", "Mirror configuration"],
+      ["green", "Analyzer link"]
+    ],
+    "evidence": [
+      ["Analyzer capture", "Five packets captured with zero kernel drops."],
+      ["Mirror evidence", "PC1 captured BGP unicast addressed to R1."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The final export confirms session removal and PC1 access VLAN 10 restored."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-rspan.svg",
+    "title": "Remote SPAN",
+    "description": "Historical session 1 sent copies from SW1 across remote-span VLAN 999 to SW3 and PC1.",
+    "nodes": [
+      {"id": "R2-EDGE-A", "role": "Monitored campus router", "at": [0, 0], "accent": "blue", "details": [["Gi0/0", "10.30.10.2/24"]]},
+      {"id": "SW1-DIST-A", "role": "RSPAN source switch", "at": [1, 0], "accent": "amber", "details": [["Gi0/3", "Source · both directions"], ["Gi0/2", "RSPAN VLAN 999 trunk"]]},
+      {"id": "SW3-ACCESS", "role": "RSPAN destination switch", "at": [2, 0], "accent": "amber", "details": [["Gi0/0", "RSPAN VLAN 999 trunk"], ["Gi0/3", "Destination mirror port"]]},
+      {"id": "PC1-CLIENT", "role": "Remote analyzer", "at": [2, 1], "accent": "green", "details": [["eth0", "Capture interface"]]}
+    ],
+    "links": [
+      ["R2-EDGE-A", "SW1-DIST-A", "Gi0/0 ↔ Gi0/3", "blue"],
+      ["SW1-DIST-A", "SW3-ACCESS", "VLAN 999 · Gi0/2 to 0/0", "amber"],
+      ["SW3-ACCESS", "PC1-CLIENT", "Gi0/3 → eth0 copies", "green"]
+    ],
+    "legend": [
+      ["blue", "Monitored traffic link"],
+      ["amber", "RSPAN VLAN transport"],
+      ["green", "Analyzer link"]
+    ],
+    "evidence": [
+      ["Analyzer capture", "Five packets captured with zero kernel drops."],
+      ["Mirror evidence", "VLAN 999 forwarded. PC1 captured an NTP client packet from 2.2.2.2 to 1.1.1.1."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The final export omits both mirror sessions and VLAN 999. Trunk VLANs 10, 20, 30 and 99 were restored."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-erspan.svg",
+    "title": "Encapsulated Remote SPAN",
+    "description": "Historical session 1 mirrored both directions of R1 Gi1 and sent GRE-encapsulated copies to PC2.",
+    "nodes": [
+      {"id": "SW3-ACCESS", "role": "Campus access switch", "at": [0, 0], "accent": "blue", "details": [["Gi0/2", "Access VLAN 10"]]},
+      {"id": "R1-CORE", "role": "ERSPAN source router", "at": [1, 0], "accent": "amber", "details": [["Gi1", "10.30.10.1/24"], ["Origin Lo0", "1.1.1.1/32"], ["Session", "ID 100 · MTU 1464"]]},
+      {"id": "PC2-SERVER", "role": "Routed analyzer", "at": [1, 1], "accent": "green", "details": [["eth0", "10.30.40.100/24"]]},
+      {"id": "R4-BRANCH", "role": "Branch router", "at": [0, 1], "accent": "blue", "details": [["Gi0/2", "10.30.40.1/24"]]}
+    ],
+    "links": [
+      ["SW3-ACCESS", "R1-CORE", "Gi0/2 ↔ Gi1", "blue"],
+      ["R1-CORE", "PC2-SERVER", "GRE over routed lab", "amber", "logical"],
+      ["R4-BRANCH", "PC2-SERVER", "Gi0/2 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "Physical source and branch"],
+      ["amber", "GRE mirror transport"],
+      ["green", "Analyzer link"]
+    ],
+    "evidence": [
+      ["Analyzer capture", "Five packets captured with zero kernel drops."],
+      ["Outer packet", "IPv4 protocol 47 (GRE), GRE type 0x88BE and sequence numbers 253–257."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "ERSPAN ID and inner frames were not decoded. Offline inspection found no session in the final export."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/ip-sla-object-tracking/topology.svg",
+    "title": "IP SLA and object tracking",
+    "description": "On R1, SLA 10 probes 10.30.12.2 and track 10 controls the primary route to 10.30.40.100/32.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Tracked route selector", "at": [1, 0], "accent": "blue", "details": [["Gi2", "10.30.12.1/30"], ["Gi3", "10.30.13.1/30"], ["Echo timer", "5 s frequency"], ["Threshold", "500 ms · timeout 1 s"]]},
+      {"id": "R2-EDGE-A", "role": "Primary next hop · AD 1", "at": [0, 1], "accent": "blue", "details": [["Gi0/2", "10.30.12.2/30"], ["Gi0/1", "198.51.100.1/30"]]},
+      {"id": "R3-EDGE-B", "role": "Floating next hop · AD 10", "at": [2, 1], "accent": "amber", "details": [["Gi0/2", "10.30.13.2/30"], ["Gi0/1", "203.0.113.1/30"]]},
+      {"id": "R4-BRANCH", "role": "Branch router", "at": [0, 2], "accent": "green", "details": [["Gi0/0", "198.51.100.2/30"], ["Gi0/1", "192.0.2.1/30"], ["Gi0/2", "10.30.40.1/24"]]},
+      {"id": "R5-ISP", "role": "Simulated provider", "at": [2, 2], "accent": "neutral", "details": [["Gi0/0", "203.0.113.2/30"], ["Gi0/1", "192.0.2.2/30"]]},
+      {"id": "PC2-SERVER", "role": "Route test destination", "at": [0, 3], "accent": "green", "details": [["eth0", "10.30.40.100/24"]]}
+    ],
+    "links": [
+      ["R1-CORE", "R2-EDGE-A", "Tracked primary · AD 1", "blue"],
+      ["R1-CORE", "R3-EDGE-B", "Floating route · AD 10", "amber"],
+      ["R2-EDGE-A", "R4-BRANCH", "Gi0/1 ↔ Gi0/0", "neutral"],
+      ["R3-EDGE-B", "R5-ISP", "Gi0/1 ↔ Gi0/0", "neutral"],
+      ["R4-BRANCH", "R5-ISP", "Physical interconnect", "neutral"],
+      ["R4-BRANCH", "PC2-SERVER", "Gi0/2 ↔ eth0", "green"]
+    ],
+    "legend": [
+      ["blue", "Tracked primary"],
+      ["amber", "Floating next hop"],
+      ["green", "Branch destination"]
+    ],
+    "evidence": [
+      ["Baseline", "SLA OK, track up. Next hop 10.30.12.2, AD 1. PC2 5/5, average 3 ms."],
+      ["Gi2 shut", "SLA timed out, track down. Next hop 10.30.13.2, AD 10. PC2 5/5, average 5 ms."],
+      ["Gi2 restored", "SLA OK, track up. Next hop 10.30.12.2, AD 1. PC2 5/5, average 4 ms."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "Transition duration, established-flow continuity and physical WAN independence were unmeasured."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/ssh-aaa/topology.svg",
+    "title": "SSH and local AAA",
+    "description": "R1 used SSHv2 to sign in to R2 and verify local authentication and privileged EXEC authorization.",
+    "nodes": [
+      {"id": "R1-CORE", "role": "Management test client", "at": [0, 0], "accent": "green", "details": [["Gi1", "10.30.10.1/24"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 0], "accent": "blue", "details": [["Gi0/2", "Access VLAN 10"], ["Gi0/0", "Trunk to SW1"]]},
+      {"id": "R2-EDGE-A", "role": "Managed router", "at": [0, 1], "accent": "amber", "details": [["Gi0/0", "10.30.10.2/24"], ["VTY 0–4", "SSH v2 only"], ["Local AAA", "Login + EXEC"]]},
+      {"id": "SW1-DIST-A", "role": "Campus distribution", "at": [1, 1], "accent": "blue", "details": [["Gi0/2", "Trunk to SW3"], ["Gi0/3", "Access VLAN 10"]]}
+    ],
+    "links": [
+      ["R1-CORE", "SW3-ACCESS", "Gi1 ↔ Gi0/2", "blue"],
+      ["SW3-ACCESS", "SW1-DIST-A", "Gi0/0 ↔ Gi0/2", "blue"],
+      ["SW1-DIST-A", "R2-EDGE-A", "Gi0/3 ↔ Gi0/0", "blue"],
+      ["R1-CORE", "R2-EDGE-A", "Recorded SSH session", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Selected campus links"],
+      ["amber", "SSH and AAA test"],
+      ["green", "Management client"]
+    ],
+    "evidence": [
+      ["Authentication and EXEC", "SSH login and local EXEC authorization succeeded."],
+      ["Privilege", "The connected session reported privilege level 15."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/ssh-aaa/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ],
+    "note": "The test preceded the later VTY ACL. Layer 2 forwarding path and VTY ACL enforcement remain unverified."
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/acls-copp/topology.svg",
+    "title": "ACLs and control plane policing",
+    "description": "R2 filters management and router-local ICMP. R4 filters server-bound transit traffic.",
+    "nodes": [
+      {"id": "PC1-CLIENT", "role": "Campus test client", "at": [0, 0], "accent": "green", "details": [["eth0", "10.30.10.100/24"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 0], "accent": "blue", "details": [["Gi0/3", "Access VLAN 10"], ["Gi0/2", "Access VLAN 10"], ["Gi0/0", "Trunk to SW1"]]},
+      {"id": "SW1-DIST-A", "role": "Campus distribution", "at": [2, 0], "accent": "blue", "details": [["Gi0/2", "Trunk to SW3"], ["Gi0/3", "Access VLAN 10"]]},
+      {"id": "R1-CORE", "role": "ICMP probe source", "at": [1, 1], "accent": "green", "details": [["Gi1", "10.30.10.1/24"]]},
+      {"id": "R2-EDGE-A", "role": "Management and CoPP", "at": [2, 1], "accent": "amber", "details": [["Gi0/0", "10.30.10.2/24"], ["Gi0/1", "198.51.100.1/30"], ["VTY 0–4", "Permit 10.30.10.0/24"], ["CoPP input", "8 kbps · 1,500 B burst"]]},
+      {"id": "R4-BRANCH", "role": "Server-bound ACL", "at": [2, 2], "accent": "amber", "details": [["Gi0/0", "198.51.100.2/30"], ["Gi0/2 out", "10.30.40.1/24"], ["Branch ACL", "Block campus TCP/23"]]},
+      {"id": "PC2-SERVER", "role": "Transit test destination", "at": [1, 2], "accent": "green", "details": [["eth0", "10.30.40.100/24"]]}
+    ],
+    "links": [
+      ["PC1-CLIENT", "SW3-ACCESS", "eth0 ↔ Gi0/3", "blue"],
+      ["SW3-ACCESS", "SW1-DIST-A", "Gi0/0 ↔ Gi0/2", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "Gi0/2 ↔ Gi1", "blue"],
+      ["SW1-DIST-A", "R2-EDGE-A", "Gi0/3 ↔ Gi0/0", "blue"],
+      ["R1-CORE", "R2-EDGE-A", "Router-local ICMP probe", "amber", "logical"],
+      ["R2-EDGE-A", "R4-BRANCH", "Gi0/1 ↔ Gi0/0", "blue"],
+      ["R4-BRANCH", "PC2-SERVER", "Outbound branch ACL", "amber"]
+    ],
+    "legend": [
+      ["blue", "Selected physical links"],
+      ["amber", "Enforcement points"],
+      ["green", "Probe endpoints"]
+    ],
+    "evidence": [
+      ["R4 branch ACL", "The PC1-to-PC2 TCP/23 probe matched the deny once. Permit counter: 205."],
+      ["R2 control plane", "100 matched, with 50 conformed and 50 exceeded. Echo replies: 50/100."],
+      ["Separate transit test", "R1-to-PC2 ping returned 5/5 replies, 3 ms average RTT."],
+      ["R2 management ACL", "The permitted-source SSH test failed for an unconfirmed reason. Other trials were skipped."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/acls-copp/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ]
+  },
+  {
+    "svg": "encor-implementation-portfolio/implementations/netconf-restconf/topology.svg",
+    "title": "NETCONF and RESTCONF",
+    "description": "R1 initializes model-driven management over SSH and HTTPS with local authentication settings.",
+    "nodes": [
+      {"id": "PC1-CLIENT", "role": "Illustrative campus client", "at": [0, 0], "accent": "green", "details": [["eth0", "10.30.10.100/24"]]},
+      {"id": "SW3-ACCESS", "role": "Campus access", "at": [1, 0], "accent": "blue", "details": [["Gi0/3", "Access VLAN 10"], ["Gi0/2", "Access VLAN 10"]]},
+      {"id": "R1-CORE", "role": "IOS XE management plane", "at": [2, 0], "accent": "blue", "details": [["Gi1", "10.30.10.1/24"], ["Access", "SSH v2 · local AAA"]]},
+      {"id": "NETCONF", "role": "Configured R1 service", "at": [1, 1], "accent": "amber", "details": [["Transport", "SSH · TCP 830"], ["Enablement", "NETCONF-YANG"]]},
+      {"id": "RESTCONF", "role": "Configured R1 service", "at": [2, 1], "accent": "amber", "details": [["Transport", "HTTPS · TCP 443"], ["HTTP auth", "Local database"], ["Cleartext HTTP", "Disabled"]]}
+    ],
+    "links": [
+      ["PC1-CLIENT", "SW3-ACCESS", "eth0 ↔ Gi0/3", "blue"],
+      ["SW3-ACCESS", "R1-CORE", "Gi0/2 ↔ Gi1", "blue"],
+      ["R1-CORE", "NETCONF", "Service binding", "amber", "logical"],
+      ["R1-CORE", "RESTCONF", "Service binding", "amber", "logical"]
+    ],
+    "legend": [
+      ["blue", "Physical campus links"],
+      ["amber", "Configured services"],
+      ["green", "Campus client"]
+    ],
+    "evidence": [
+      ["YANG management", "All eight reported processes were Running on R1."],
+      ["NETCONF client", "Client authentication was incomplete. XML exchange remains unverified."],
+      ["RESTCONF client", "Client API communication was skipped."]
+    ],
+    "sources": [
+      "encor-implementation-portfolio/implementations/netconf-restconf/README.md",
+      "encor-implementation-portfolio/topology.md",
+      "encor-implementation-portfolio/verification.md"
+    ]
+  }
+]

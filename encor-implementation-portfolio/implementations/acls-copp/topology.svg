@@ -1,144 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1178" role="img" aria-labelledby="title desc" width="1200" height="1178">
-  <title id="title">20 / ACLs AND CONTROL PLANE POLICING</title>
-  <desc id="desc">Seven-device physical subset from the campus and branch. PC1 connects to SW3, then SW1 connects to R2. R1 Gi1 connects to SW3 Gi0/2. R2 connects to R4, and R4 connects to PC2. A gold dashed line represents ICMP from R1 to R2's own IP for the CoPP test. The R2 policer classified 100 packets, transmitted 50, and dropped 50. Server-directed transit ICMP independently received five replies.</desc>
-  <style>
-    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
-    .bg {fill:#061e32}
-    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-    text {fill:#f3f7fa}
-    .heading {font-size:32px;font-weight:700}
-    .subtitle {font-size:21px;fill:#b9cfdf}
-    .device {font-size:23px;font-weight:700}
-    .small {font-size:19px;fill:#c0d3df}
-    .port {font-size:18px;fill:#c0d3df}
-    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
-    .note-heading {font-size:21px;font-weight:700;fill:#e5bb6d}
-    .link {fill:none;stroke:#63ceda;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-    .accent {fill:none;stroke:#63ceda;stroke-width:3}
-    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
-    .rule {stroke:#456276;stroke-width:1}
-    .bar-conform {fill:#63ceda}
-    .bar-exceed {fill:#e5bb6d}
-    .bar-label {fill:#061e32;font-size:22px;font-weight:700}
-  </style>
-  <defs><marker id="logical-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
-  <rect class="bg" width="1200" height="1116"/>
-  <text x="48" y="56" class="heading" text-anchor="start">20 / ACLs AND CONTROL PLANE POLICING</text>
-  <text x="48" y="93" class="subtitle" text-anchor="start">Management access, branch transit filtering, and router-local policing occupy distinct enforcement points.</text>
-  <path class="rule" d="M48 117H1152"/>
-  <path class="link" d="M224 383H270" data-kind="physical-link" data-a="PC1-CLIENT:eth0" data-b="SW3-ACCESS:Gi0/3"/>
-  <path class="link" d="M451 383H498" data-kind="physical-link" data-a="SW3-ACCESS:Gi0/0" data-b="SW1-DIST-A:Gi0/2"/>
-  <path class="link" d="M689 383H747" data-kind="physical-link" data-a="SW1-DIST-A:Gi0/3" data-b="R2-EDGE-A:Gi0/0"/>
-  <path class="link" d="M360 434V550" data-kind="physical-link" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1"/>
-  <path class="link" d="M832 434V550" data-kind="physical-link" data-a="R2-EDGE-A:Gi0/1" data-b="R4-BRANCH:Gi0/0"/>
-  <path class="link" d="M924 606H984" data-kind="physical-link" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0"/>
-  <path class="logical" d="M451 571H581V486H782V434" marker-end="url(#logical-arrow)"/>
-  <g>
-  <rect class="note" x="48" y="139" width="528" height="133" rx="12"/>
-  <text x="68" y="172" class="note-heading" text-anchor="start">R2 · VTY-MGMT</text>
-  <text x="68" y="200" class="small" text-anchor="start">VTY 0–4 inbound · permit 10.30.10.0/24</text>
-  <text x="68" y="225" class="small" text-anchor="start">Explicit deny any with logging.</text>
-  <text x="68" y="250" class="small" text-anchor="start">Attachment inspected. Enforcement remains unverified.</text>
-  </g>
-  <g>
-  <rect class="note" x="601" y="139" width="551" height="133" rx="12"/>
-  <text x="621" y="172" class="note-heading" text-anchor="start">R4 · BRANCH-FILTER</text>
-  <text x="621" y="200" class="small" text-anchor="start">Gi0/2 outbound · deny TCP/23 from 10.30.10.0/24</text>
-  <text x="621" y="225" class="small" text-anchor="start">Target 10.30.40.100 · permit remaining IPv4</text>
-  <text x="621" y="250" class="small" text-anchor="start">1 deny match · 205 matches on the permit entry.</text>
-  </g>
-  <g data-device="PC1-CLIENT" data-node-definition="alpine">
-  <rect class="card" x="48" y="322" width="176" height="112" rx="12"/>
-  <path class="accent" d="M65 323H207"/>
-  <text x="136" y="358" class="device" text-anchor="middle">PC1-CLIENT</text>
-  <text x="136" y="386" class="small" text-anchor="middle">Alpine</text>
-  <text x="136" y="410" class="small" text-anchor="middle">10.30.10.100/24</text>
-  </g>
-  <g data-device="SW3-ACCESS" data-node-definition="iosvl2">
-  <rect class="card" x="270" y="322" width="181" height="112" rx="12"/>
-  <path class="accent" d="M287 323H434"/>
-  <text x="360.5" y="358" class="device" text-anchor="middle">SW3-ACCESS</text>
-  <text x="360.5" y="386" class="small" text-anchor="middle">IOSvL2 access</text>
-  </g>
-  <g data-device="SW1-DIST-A" data-node-definition="iosvl2">
-  <rect class="card" x="498" y="322" width="191" height="112" rx="12"/>
-  <path class="accent" d="M515 323H672"/>
-  <text x="593.5" y="358" class="device" text-anchor="middle">SW1-DIST-A</text>
-  <text x="593.5" y="386" class="small" text-anchor="middle">IOSvL2 distribution</text>
-  </g>
-  <g data-device="R2-EDGE-A" data-node-definition="iosv">
-  <rect class="card" x="747" y="322" width="211" height="112" rx="12"/>
-  <path class="accent" d="M764 323H941"/>
-  <text x="852.5" y="358" class="device" text-anchor="middle">R2-EDGE-A</text>
-  <text x="852.5" y="386" class="small" text-anchor="middle">IOSv · CoPP input</text>
-  <text x="852.5" y="410" class="small" text-anchor="middle">10.30.10.2</text>
-  </g>
-  <g data-device="R1-CORE" data-node-definition="csr1000v">
-  <rect class="card" x="270" y="550" width="181" height="112" rx="12"/>
-  <path class="accent" d="M287 551H434"/>
-  <text x="360.5" y="586" class="device" text-anchor="middle">R1-CORE</text>
-  <text x="360.5" y="614" class="small" text-anchor="middle">CSR1000v</text>
-  <text x="360.5" y="638" class="small" text-anchor="middle">10.30.10.1</text>
-  </g>
-  <g data-device="R4-BRANCH" data-node-definition="iosv">
-  <rect class="card" x="711" y="550" width="213" height="112" rx="12"/>
-  <path class="accent" d="M728 551H907"/>
-  <text x="817.5" y="586" class="device" text-anchor="middle">R4-BRANCH</text>
-  <text x="817.5" y="614" class="small" text-anchor="middle">IOSv · branch</text>
-  <text x="817.5" y="638" class="small" text-anchor="middle">ACL toward PC2</text>
-  </g>
-  <g data-device="PC2-SERVER" data-node-definition="alpine">
-  <rect class="card" x="984" y="550" width="168" height="112" rx="12"/>
-  <path class="accent" d="M1001 551H1135"/>
-  <text x="1068" y="586" class="device" text-anchor="middle">PC2-SERVER</text>
-  <text x="1068" y="614" class="small" text-anchor="middle">Alpine</text>
-  <text x="1068" y="638" class="small" text-anchor="middle">10.30.40.100/24</text>
-  </g>
-  <text x="230" y="373" class="port" text-anchor="start">eth0</text>
-  <text x="265" y="410" class="port" text-anchor="end">Gi0/3</text>
-  <text x="458" y="373" class="port" text-anchor="start">Gi0/0</text>
-  <text x="493" y="410" class="port" text-anchor="end">Gi0/2</text>
-  <text x="695" y="373" class="port" text-anchor="start">Gi0/3</text>
-  <text x="741" y="410" class="port" text-anchor="end">Gi0/0</text>
-  <text x="346" y="459" class="port" text-anchor="end">Gi0/2</text>
-  <text x="346" y="535" class="port" text-anchor="end">Gi1</text>
-  <text x="845" y="460" class="port" text-anchor="start">Gi0/1</text>
-  <text x="845" y="536" class="port" text-anchor="start">Gi0/0</text>
-  <text x="845" y="497" class="port" text-anchor="start">198.51.100.0/30</text>
-  <text x="931" y="595" class="port" text-anchor="start">Gi0/2</text>
-  <text x="978" y="630" class="port" text-anchor="end">eth0</text>
-  <text x="665" y="474" class="gold" text-anchor="middle">Router-local ICMP to R2</text>
-  <g>
-  <rect class="note" x="48" y="692" width="1104" height="228" rx="12"/>
-  <text x="68" y="725" class="note-heading" text-anchor="start">R2 · COPP-POLICY CLASSIFIED 100 ICMP ECHO REQUESTS</text>
-  <text x="68" y="753" class="small" text-anchor="start">CIR 8,000 bps · normal burst 1,500 bytes · 101,400 classified bytes</text>
-  </g>
-  <rect class="bar-conform" x="70" y="782" width="530" height="52" rx="0"/>
-  <rect class="bar-exceed" x="600" y="782" width="530" height="52" rx="0"/>
-  <text x="335" y="815" class="bar-label" text-anchor="middle">50 conformed · transmit</text>
-  <text x="865" y="815" class="bar-label" text-anchor="middle">50 exceeded · drop</text>
-  <text x="335" y="865" class="small" text-anchor="middle">50,700 bytes</text>
-  <text x="865" y="865" class="small" text-anchor="middle">50,700 bytes</text>
-  <text x="70" y="894" class="gold" text-anchor="start">50 replies · 4 ms average RTT</text>
-  <text x="1129" y="894" class="gold" text-anchor="end">50 unanswered requests matched the drop count</text>
-  <g>
-  <rect class="note" x="48" y="945" width="1104" height="115" rx="12"/>
-  <text x="68" y="978" class="note-heading" text-anchor="start">SEPARATE TRANSIT PROBE</text>
-  <text x="68" y="1006" class="small" text-anchor="start">R1 campus source 10.30.10.1 to PC2 10.30.40.100 · 5/5 replies · 3 ms average RTT</text>
-  <text x="68" y="1031" class="small" text-anchor="start">The CoPP class matches traffic to R2 itself. The branch test targets a routed server destination.</text>
-  </g>
-  <path class="link" d="M48 1086H88"/>
-  <text x="102" y="1091" class="small" text-anchor="start">Physical link</text>
-  <path class="logical" d="M257 1086H297"/>
-  <text x="311" y="1091" class="small" text-anchor="start">Logical relationship</text>
-  <text x="1152" y="1091" class="small" text-anchor="end">Saved topology · reported counters</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1116" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1117H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1135" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1135" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1135" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1153" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1418" viewBox="0 0 1120 1418" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">ACLs and control plane policing</title>
+<desc id="diagram-desc">R2 filters management and router-local ICMP. R4 filters server-bound transit traffic. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1418" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">ACLs and control plane policing</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R2 filters management and router-local ICMP. R4 filters server-bound transit traffic.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Selected physical links</text>
+<rect x="216" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="227" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Enforcement points</text>
+<rect x="382" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="393" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Probe endpoints</text>
+<path d="M527 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="554" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="282,270 448,270" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,270 448,270" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="270" r="3.5" fill="#9ccbfa"/>
+<circle cx="448" cy="270" r="3.5" fill="#9ccbfa"/>
+<polyline points="672,270 838,270" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,270 838,270" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="270" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="270" r="3.5" fill="#9ccbfa"/>
+<polyline points="560,349 560,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,349 560,461" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="349" r="3.5" fill="#9ccbfa"/>
+<circle cx="560" cy="461" r="3.5" fill="#9ccbfa"/>
+<polyline points="950,349 950,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,349 950,461" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="349" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="461" r="3.5" fill="#9ccbfa"/>
+<polyline points="672,577 838,577" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,577 838,577" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="672" cy="577" r="3.5" fill="#f5bc75"/>
+<circle cx="838" cy="577" r="3.5" fill="#f5bc75"/>
+<polyline points="950,694 950,806" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,694 950,806" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="694" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="806" r="3.5" fill="#9ccbfa"/>
+<polyline points="838,898 672,898" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="838,898 672,898" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="838" cy="898" r="3.5" fill="#f5bc75"/>
+<circle cx="672" cy="898" r="3.5" fill="#f5bc75"/>
+<rect x="309.5" y="258" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="275" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">eth0 ↔ Gi0/3</text>
+<rect x="695.5" y="258" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="275" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/2</text>
+<rect x="568.5" y="393" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="619" y="410" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/2 ↔ Gi1</text>
+<rect x="958.5" y="393" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1018" y="410" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/3 ↔ Gi0/0</text>
+<rect x="738.5" y="565" width="33" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="582" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">L5</text>
+<rect x="959.0" y="738" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1017" y="755" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="738.5" y="886" width="33" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="903" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">L7</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC1-CLIENT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus test client</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.100/24</text>
+</g>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW3-ACCESS</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus access</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Trunk to SW1</text>
+</g>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-DIST-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus distribution</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Trunk to SW3</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
+</g>
+<g transform="translate(448 461)">
+<rect x="0" y="0" width="224" height="233" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="207" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">ICMP probe source</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.1/24</text>
+</g>
+<g transform="translate(838 461)">
+<rect x="0" y="0" width="224" height="233" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="207" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Management and CoPP</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.2/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">VTY 0–4</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Permit 10.30.10.0/24</text>
+<text x="18" y="184" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">CoPP input</text>
+<text x="18" y="206" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">8 kbps · 1,500 B burst</text>
+</g>
+<g transform="translate(838 806)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Server-bound ACL</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2 out</text>
+<text x="93" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.1/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Branch ACL</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Block campus TCP/23</text>
+</g>
+<g transform="translate(448 806)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC2-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Transit test destination</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.100/24</text>
+</g>
+<text x="32" y="1063" font-size="18" font-weight="600" fill="#f3f7fb" text-anchor="start">Link labels</text>
+<text x="32" y="1089" font-size="16" font-weight="700" fill="#f5bc75" text-anchor="start">L5</text>
+<text x="76" y="1089" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">R1-CORE  ↔  R2-EDGE-A  ·  Router-local ICMP probe</text>
+<text x="32" y="1115" font-size="16" font-weight="700" fill="#f5bc75" text-anchor="start">L7</text>
+<text x="76" y="1115" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">R4-BRANCH  ↔  PC2-SERVER  ·  Outbound branch ACL</text>
+<text x="32" y="1152" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1152" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1170" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1193" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1193" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1207" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1230" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">R4 branch ACL</text>
+<text x="344" y="1230" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The PC1-to-PC2 TCP/23 probe matched the deny once. Permit counter: 205.</text>
+<rect x="32" y="1246" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1269" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">R2 control plane</text>
+<text x="344" y="1269" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">100 matched, with 50 conformed and 50 exceeded. Echo replies: 50/100.</text>
+<rect x="32" y="1285" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1308" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Separate transit test</text>
+<text x="344" y="1308" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1-to-PC2 ping returned 5/5 replies, 3 ms average RTT.</text>
+<rect x="32" y="1324" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1347" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">R2 management ACL</text>
+<text x="344" y="1347" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The permitted-source SSH test failed for an unconfirmed reason. Other trials were skipped.</text>
+<text x="32" y="1388" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="1388" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="1388" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="1388" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

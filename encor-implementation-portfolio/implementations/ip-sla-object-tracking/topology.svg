@@ -1,138 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 997" role="img" aria-labelledby="title desc" width="1200" height="997">
-  <title id="title">17 / IP SLA AND OBJECT TRACKING</title>
-  <desc id="desc">Six-device physical subset. R1 Gi2 connects to R2 Gi0/2 and R1 Gi3 to R3 Gi0/2. R2 Gi0/1 connects to R4 Gi0/0, R3 Gi0/1 to R5 Gi0/0, and R4 Gi0/1 to R5 Gi0/1. R4 Gi0/2 connects to PC2 eth0. The dashed logical path indicates SLA 10 echo requests from R1 Gi2 to R2. Three recorded phases show route via R2, then R3, then R2 with five successful replies in each phase. Downstream links are physical and do not identify captured packet paths.</desc>
-  <style>
-    svg {font-family:Arial,Helvetica,sans-serif;background:#061e32}
-    .bg {fill:#061e32}
-    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-    text {fill:#f3f7fa}
-    .heading {font-size:32px;font-weight:700}
-    .subtitle {font-size:21px;fill:#b9cfdf}
-    .device {font-size:23px;font-weight:700}
-    .small {font-size:19px;fill:#c0d3df}
-    .port {font-size:18px;fill:#c0d3df}
-    .gold {font-size:19px;font-weight:700;fill:#e5bb6d}
-    .note-heading {font-size:21px;font-weight:700;fill:#e5bb6d}
-    .link {fill:none;stroke:#63ceda;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-    .accent {fill:none;stroke:#63ceda;stroke-width:3}
-    .logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
-    .rule {stroke:#456276;stroke-width:1}
-    .bar-conform {fill:#63ceda}
-    .bar-exceed {fill:#e5bb6d}
-    .bar-label {fill:#061e32;font-size:22px;font-weight:700}
-  </style>
-  <defs><marker id="logical-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
-  <rect class="bg" width="1200" height="935"/>
-  <text x="48" y="56" class="heading" text-anchor="start">17 / IP SLA AND OBJECT TRACKING</text>
-  <text x="48" y="93" class="subtitle" text-anchor="start">A tracked host route moved traffic to a floating next hop, then restored the primary route.</text>
-  <path class="rule" d="M48 117H1152"/>
-  <path class="link" d="M288 333H326V259H390" data-kind="physical-link" data-a="R1-CORE:Gi2" data-b="R2-EDGE-A:Gi0/2"/>
-  <path class="link" d="M288 393H326V488H390" data-kind="physical-link" data-a="R1-CORE:Gi3" data-b="R3-EDGE-B:Gi0/2"/>
-  <path class="link" d="M585 259H742" data-kind="physical-link" data-a="R2-EDGE-A:Gi0/1" data-b="R4-BRANCH:Gi0/0"/>
-  <path class="link" d="M585 488H742" data-kind="physical-link" data-a="R3-EDGE-B:Gi0/1" data-b="R5-ISP:Gi0/0"/>
-  <path class="link" d="M820 317V430" data-kind="physical-link" data-a="R4-BRANCH:Gi0/1" data-b="R5-ISP:Gi0/1"/>
-  <path class="link" d="M914 259H991" data-kind="physical-link" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0"/>
-  <path class="logical" d="M169 302V167H495V201" marker-end="url(#logical-arrow)"/>
-  <g data-device="R1-CORE" data-node-definition="csr1000v">
-  <rect class="card" x="48" y="302" width="240" height="126" rx="12"/>
-  <path class="accent" d="M65 303H271"/>
-  <text x="168" y="338" class="device" text-anchor="middle">R1-CORE</text>
-  <text x="168" y="366" class="small" text-anchor="middle">CSR1000v · route selector</text>
-  <text x="168" y="390" class="small" text-anchor="middle">Gi2: 10.30.12.1</text>
-  <text x="168" y="414" class="small" text-anchor="middle">Gi3: 10.30.13.1</text>
-  </g>
-  <g data-device="R2-EDGE-A" data-node-definition="iosv">
-  <rect class="card" x="390" y="201" width="195" height="116" rx="12"/>
-  <path class="accent" d="M407 202H568"/>
-  <text x="487.5" y="237" class="device" text-anchor="middle">R2-EDGE-A</text>
-  <text x="487.5" y="265" class="small" text-anchor="middle">IOSv · primary</text>
-  <text x="487.5" y="289" class="small" text-anchor="middle">10.30.12.2</text>
-  </g>
-  <g data-device="R3-EDGE-B" data-node-definition="iosv">
-  <rect class="card" x="390" y="430" width="195" height="116" rx="12"/>
-  <path class="accent" d="M407 431H568"/>
-  <text x="487.5" y="466" class="device" text-anchor="middle">R3-EDGE-B</text>
-  <text x="487.5" y="494" class="small" text-anchor="middle">IOSv · backup</text>
-  <text x="487.5" y="518" class="small" text-anchor="middle">10.30.13.2</text>
-  </g>
-  <g data-device="R4-BRANCH" data-node-definition="iosv">
-  <rect class="card" x="742" y="201" width="172" height="116" rx="12"/>
-  <path class="accent" d="M759 202H897"/>
-  <text x="828" y="237" class="device" text-anchor="middle">R4-BRANCH</text>
-  <text x="828" y="265" class="small" text-anchor="middle">IOSv · branch</text>
-  <text x="828" y="289" class="small" text-anchor="middle">Gi0/2: 10.30.40.1</text>
-  </g>
-  <g data-device="R5-ISP" data-node-definition="iosv">
-  <rect class="card" x="742" y="430" width="172" height="116" rx="12"/>
-  <path class="accent" d="M759 431H897"/>
-  <text x="828" y="466" class="device" text-anchor="middle">R5-ISP</text>
-  <text x="828" y="494" class="small" text-anchor="middle">IOSv · ISP</text>
-  </g>
-  <g data-device="PC2-SERVER" data-node-definition="alpine">
-  <rect class="card" x="991" y="201" width="161" height="116" rx="12"/>
-  <path class="accent" d="M1008 202H1135"/>
-  <text x="1071.5" y="237" class="device" text-anchor="middle">PC2-SERVER</text>
-  <text x="1071.5" y="265" class="small" text-anchor="middle">Alpine</text>
-  <text x="1071.5" y="289" class="small" text-anchor="middle">10.30.40.100/24</text>
-  </g>
-  <text x="332" y="152" class="gold" text-anchor="middle">IP SLA 10 · echo to 10.30.12.2</text>
-  <text x="295" y="322" class="port" text-anchor="start">Gi2</text>
-  <text x="380" y="248" class="port" text-anchor="end">Gi0/2</text>
-  <text x="295" y="382" class="port" text-anchor="start">Gi3</text>
-  <text x="380" y="477" class="port" text-anchor="end">Gi0/2</text>
-  <text x="307" y="275" class="small" text-anchor="end">10.30.12.0/30</text>
-  <text x="307" y="473" class="small" text-anchor="end">10.30.13.0/30</text>
-  <text x="597" y="248" class="port" text-anchor="start">Gi0/1</text>
-  <text x="729" y="282" class="port" text-anchor="end">Gi0/0</text>
-  <text x="597" y="477" class="port" text-anchor="start">Gi0/1</text>
-  <text x="729" y="511" class="port" text-anchor="end">Gi0/0</text>
-  <text x="663" y="224" class="port" text-anchor="middle">198.51.100.0/30</text>
-  <text x="663" y="453" class="port" text-anchor="middle">203.0.113.0/30</text>
-  <text x="834" y="342" class="port" text-anchor="start">Gi0/1</text>
-  <text x="834" y="419" class="port" text-anchor="start">Gi0/1</text>
-  <text x="834" y="383" class="port" text-anchor="start">192.0.2.0/30</text>
-  <text x="926" y="247" class="port" text-anchor="start">Gi0/2</text>
-  <text x="980" y="283" class="port" text-anchor="end">eth0</text>
-  <text x="1032" y="346" class="small" text-anchor="middle">10.30.40.0/24</text>
-  <g>
-  <rect class="note" x="48" y="586" width="352" height="158" rx="12"/>
-  <text x="68" y="619" class="note-heading" text-anchor="start">BASELINE</text>
-  <text x="68" y="647" class="small" text-anchor="start">Gi2 in service · SLA OK · Track Up</text>
-  <text x="68" y="672" class="small" text-anchor="start">R2 10.30.12.2 · AD 1</text>
-  <text x="68" y="697" class="small" text-anchor="start">5/5 replies · 3 ms average RTT</text>
-  </g>
-  <g>
-  <rect class="note" x="424" y="586" width="352" height="158" rx="12"/>
-  <text x="444" y="619" class="note-heading" text-anchor="start">FAILURE</text>
-  <text x="444" y="647" class="small" text-anchor="start">Gi2 shut · SLA Timeout · Track Down</text>
-  <text x="444" y="672" class="small" text-anchor="start">R3 10.30.13.2 · AD 10</text>
-  <text x="444" y="697" class="small" text-anchor="start">5/5 replies · 5 ms average RTT</text>
-  </g>
-  <g>
-  <rect class="note" x="800" y="586" width="352" height="158" rx="12"/>
-  <text x="820" y="619" class="note-heading" text-anchor="start">RECOVERY</text>
-  <text x="820" y="647" class="small" text-anchor="start">Gi2 restored · SLA OK · Track Up</text>
-  <text x="820" y="672" class="small" text-anchor="start">R2 10.30.12.2 · AD 1</text>
-  <text x="820" y="697" class="small" text-anchor="start">5/5 replies · 4 ms average RTT</text>
-  </g>
-  <g>
-  <rect class="note" x="48" y="771" width="1104" height="109" rx="12"/>
-  <text x="68" y="804" class="note-heading" text-anchor="start">RECORDED FORWARDING · 15/15 REPLIES</text>
-  <text x="68" y="832" class="small" text-anchor="start">Host route tested to 10.30.40.100/32 in each settled state.</text>
-  <text x="68" y="857" class="small" text-anchor="start">The recorded tests verify next-hop changes. Transition duration was unmeasured.</text>
-  </g>
-  <path class="link" d="M48 905H88"/>
-  <text x="102" y="910" class="small" text-anchor="start">Physical link</text>
-  <path class="logical" d="M257 905H297"/>
-  <text x="311" y="910" class="small" text-anchor="start">Logical relationship</text>
-  <text x="1152" y="910" class="small" text-anchor="end">Saved topology · reported test phases</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="935" width="1200" height="62" fill="#101e30"/>
-<path d="M0 936H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="954" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="954" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="954" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="972" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1472" viewBox="0 0 1120 1472" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">IP SLA and object tracking</title>
+<desc id="diagram-desc">On R1, SLA 10 probes 10.30.12.2 and track 10 controls the primary route to 10.30.40.100/32. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1472" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">IP SLA and object tracking</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">On R1, SLA 10 probes 10.30.12.2 and track 10 controls the primary route to 10.30.40.100/32.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Tracked primary</text>
+<rect x="174" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="185" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Floating next hop</text>
+<rect x="326" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="337" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Branch destination</text>
+<polyline points="538,397 538,493 170,493 170,509" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="538,397 538,493 170,493 170,509" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="538" cy="397" r="3.5" fill="#9ccbfa"/>
+<circle cx="170" cy="509" r="3.5" fill="#9ccbfa"/>
+<polyline points="582,397 582,493 950,493 950,509" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,397 582,493 950,493 950,509" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="397" r="3.5" fill="#f5bc75"/>
+<circle cx="950" cy="509" r="3.5" fill="#f5bc75"/>
+<polyline points="170,646 170,758" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,646 170,758" fill="none" stroke="#aec4d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="646" r="3.5" fill="#aec4d6"/>
+<circle cx="170" cy="758" r="3.5" fill="#aec4d6"/>
+<polyline points="950,646 950,758" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,646 950,758" fill="none" stroke="#aec4d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="646" r="3.5" fill="#aec4d6"/>
+<circle cx="950" cy="758" r="3.5" fill="#aec4d6"/>
+<polyline points="282,838 838,838" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,838 838,838" fill="none" stroke="#aec4d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="838" r="3.5" fill="#aec4d6"/>
+<circle cx="838" cy="838" r="3.5" fill="#aec4d6"/>
+<polyline points="170,917 170,1029" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,917 170,1029" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="917" r="3.5" fill="#8bdeb9"/>
+<circle cx="170" cy="1029" r="3.5" fill="#8bdeb9"/>
+<rect x="327.5" y="481" width="179" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="417" y="498" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Tracked primary · AD 1</text>
+<rect x="616.5" y="481" width="173" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="703" y="498" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Floating route · AD 10</text>
+<rect x="179.0" y="690" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="237" y="707" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="959.0" y="690" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1017" y="707" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="475.0" y="826" width="170" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="843" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="middle">Physical interconnect</text>
+<rect x="178.5" y="961" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="234" y="978" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ eth0</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="207" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="181" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Tracked route selector</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.12.1/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi3</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.13.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Echo timer</text>
+<text x="101" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">5 s frequency</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Threshold</text>
+<text x="18" y="180" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">500 ms · timeout 1 s</text>
+</g>
+<g transform="translate(58 509)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Primary next hop · AD 1</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.12.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.1/30</text>
+</g>
+<g transform="translate(838 509)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-EDGE-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Floating next hop · AD 10</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.13.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.1/30</text>
+</g>
+<g transform="translate(58 758)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Branch router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">198.51.100.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.1/24</text>
+</g>
+<g transform="translate(838 758)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#aec4d6" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-ISP</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="start">Simulated provider</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">192.0.2.2/30</text>
+</g>
+<g transform="translate(58 1029)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC2-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Route test destination</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.100/24</text>
+</g>
+<text x="32" y="1216" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1216" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1234" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1257" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1257" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1271" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1294" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Baseline</text>
+<text x="344" y="1294" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SLA OK, track up. Next hop 10.30.12.2, AD 1. PC2 5/5, average 3 ms.</text>
+<rect x="32" y="1310" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1333" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi2 shut</text>
+<text x="344" y="1333" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SLA timed out, track down. Next hop 10.30.13.2, AD 10. PC2 5/5, average 5 ms.</text>
+<rect x="32" y="1349" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1372" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gi2 restored</text>
+<text x="344" y="1372" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SLA OK, track up. Next hop 10.30.12.2, AD 1. PC2 5/5, average 4 ms.</text>
+<text x="44" y="1412" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Transition duration, established-flow continuity and physical WAN independence were unmeasured.</text>
+<text x="32" y="1442" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="1442" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="1442" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="1442" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

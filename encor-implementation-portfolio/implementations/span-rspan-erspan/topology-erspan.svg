@@ -1,88 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 733" role="img" aria-labelledby="title desc" width="1200" height="733">
-<title id="title">16 / ERSPAN</title>
-<desc id="desc">Historical ERSPAN session 1 on R1-CORE. SW3-ACCESS Gi0/2 connects to R1 Gi1, the bidirectional mirror source. R1 sends GRE with outer source 1.1.1.1 and destination 10.30.40.100. R4-BRANCH Gi0/2 connects to PC2 eth0. PC2 reported five GRE packets, no kernel drops, protocol type 0x88BE and sequences 253 through 257. Inner frames and the embedded ERSPAN ID were not decoded. No ERSPAN session is retained in the finished export.</desc>
-<style>
-svg {font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-.note {fill:#0c273c;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df} .accent-text {font-size:18px;fill:#e5bb6d}
-.note-title {font-size:21px;font-weight:700;fill:#e5bb6d}
-.link,.accent {stroke:#63ceda;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.logical {stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
-</style>
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
-    <path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/>
-  </marker>
-</defs>
-<rect class="bg" width="1200" height="671"/>
-<text x="48" y="60" class="heading" text-anchor="start">16 / ERSPAN</text>
-<text x="48" y="96" class="subtitle" text-anchor="start">R1 encapsulates copies in GRE for remote inspection on PC2</text>
-<path d="M49 129H86" class="link"/>
-<text x="97" y="135" class="small" text-anchor="start">Physical link</text>
-<path d="M247 129H284" class="logical"/>
-<text x="295" y="135" class="small" text-anchor="start">Logical GRE path</text>
-<text x="1152" y="135" class="small" text-anchor="end">Engineering diagram · historical test</text>
-<g class="physical-link" id="l6" data-a="SW3-ACCESS:Gi0/2" data-b="R1-CORE:Gi1">
-<title>SW3-ACCESS:Gi0/2 to R1-CORE:Gi1</title>
-<path d="M302 233H473" class="link"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="865" viewBox="0 0 1120 865" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Encapsulated Remote SPAN</title>
+<desc id="diagram-desc">Historical session 1 mirrored both directions of R1 Gi1 and sent GRE-encapsulated copies to PC2. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="865" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Encapsulated Remote SPAN</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Historical session 1 mirrored both directions of R1 Gi1 and sent GRE-encapsulated copies to PC2.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Physical source and branch</text>
+<rect x="248" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="259" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">GRE mirror transport</text>
+<rect x="422" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="433" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Analyzer link</text>
+<path d="M542 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="569" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="372,270 748,270" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,270 748,270" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="270" r="3.5" fill="#9ccbfa"/>
+<circle cx="748" cy="270" r="3.5" fill="#9ccbfa"/>
+<polyline points="860,349 860,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="860,349 860,461" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="860" cy="349" r="3.5" fill="#f5bc75"/>
+<circle cx="860" cy="461" r="3.5" fill="#f5bc75"/>
+<polyline points="372,519 748,519" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,519 748,519" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="519" r="3.5" fill="#8bdeb9"/>
+<circle cx="748" cy="519" r="3.5" fill="#8bdeb9"/>
+<rect x="509.5" y="258" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="275" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/2 ↔ Gi1</text>
+<rect x="869.0" y="393" width="162" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="950" y="410" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">GRE over routed lab</text>
+<rect x="504.5" y="507" width="111" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="524" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ eth0</text>
+<g transform="translate(148 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW3-ACCESS</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Campus access switch</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Access VLAN 10</text>
 </g>
-<g class="physical-link" id="l11" data-a="R4-BRANCH:Gi0/2" data-b="PC2-SERVER:eth0">
-<title>R4-BRANCH:Gi0/2 to PC2-SERVER:eth0</title>
-<path d="M727 492H898" class="link"/>
+<g transform="translate(748 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">ERSPAN source router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.10.1/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Origin Lo0</text>
+<text x="100" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Session</text>
+<text x="79" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">ID 100 · MTU 1464</text>
 </g>
-<path d="M727 233H1025V434" class="logical" marker-end="url(#arrow)"/>
-<text x="387" y="219" class="small" text-anchor="middle">Gi0/2 ↔ Gi1</text>
-<text x="812" y="478" class="small" text-anchor="middle">Gi0/2 ↔ eth0</text>
-<text x="885" y="220" class="accent-text" text-anchor="middle">GRE across routed lab</text>
-<text x="1008" y="290" class="small" text-anchor="end">Outer source 1.1.1.1</text>
-<text x="1008" y="318" class="small" text-anchor="end">Destination 10.30.40.100</text>
-<text x="1008" y="346" class="small" text-anchor="end">IP protocol 47 · GRE type 0x88BE</text>
-<g class="device-card" data-cml-id="n7" data-device="SW3-ACCESS">
-<rect x="48" y="169" width="254" height="125" rx="12" class="card"/>
-<path d="M64 170H286" class="accent"/>
-<text x="66" y="203" class="device" text-anchor="start">SW3-ACCESS</text>
-<text x="66" y="232" class="small" text-anchor="start">IOSvL2</text>
-<text x="66" y="256" class="small" text-anchor="start">Gi0/2 toward R1</text>
+<g transform="translate(748 461)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">PC2-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Routed analyzer</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.100/24</text>
 </g>
-<g class="device-card" data-cml-id="n0" data-device="R1-CORE">
-<rect x="473" y="169" width="254" height="125" rx="12" class="card"/>
-<path d="M489 170H711" class="accent"/>
-<text x="491" y="203" class="device" text-anchor="start">R1-CORE</text>
-<text x="491" y="232" class="small" text-anchor="start">Gi1 · mirror source both</text>
-<text x="491" y="256" class="small" text-anchor="start">Session 1 · ERSPAN source</text>
+<g transform="translate(148 461)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Branch router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.40.1/24</text>
 </g>
-<g class="device-card" data-cml-id="n3" data-device="R4-BRANCH">
-<rect x="473" y="436" width="254" height="109" rx="12" class="card"/>
-<path d="M489 437H711" class="accent"/>
-<text x="491" y="470" class="device" text-anchor="start">R4-BRANCH</text>
-<text x="491" y="499" class="small" text-anchor="start">Gi0/2 · 10.30.40.1/24</text>
-<text x="491" y="523" class="small" text-anchor="start">Server LAN</text>
-</g>
-<g class="device-card" data-cml-id="n9" data-device="PC2-SERVER">
-<rect x="898" y="436" width="254" height="109" rx="12" class="card"/>
-<path d="M914 437H1136" class="accent"/>
-<text x="916" y="470" class="device" text-anchor="start">PC2-SERVER</text>
-<text x="916" y="499" class="small" text-anchor="start">eth0 · 10.30.40.100/24</text>
-<text x="916" y="523" class="small" text-anchor="start">GRE capture endpoint</text>
-</g>
-<rect x="48" y="352" width="381" height="193" rx="12" class="note"/>
-<text x="66" y="384" class="note-title" text-anchor="start">HISTORICAL SOURCE SESSION</text>
-<text x="66" y="412" class="small" text-anchor="start">Configured ERSPAN ID 100</text>
-<text x="66" y="436" class="small" text-anchor="start">Observed MTU 1464</text>
-<text x="66" y="460" class="small" text-anchor="start">Enabled after no shutdown</text>
-<text x="66" y="484" class="small" text-anchor="start">Finished export omits the session</text>
-<rect x="48" y="571" width="1104" height="79" rx="12" class="note"/>
-<text x="66" y="603" class="note-title" text-anchor="start">REPORTED ENCAPSULATED DELIVERY</text>
-<text x="66" y="631" class="small" text-anchor="start">Five GRE packets, zero kernel drops, sequences 253–257. The capture left the inner frames undecoded.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="671" width="1200" height="62" fill="#101e30"/>
-<path d="M0 672H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="690" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="690" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="690" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="708" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="648" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="648" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="666" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="689" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="689" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="703" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="726" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Analyzer capture</text>
+<text x="344" y="726" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Five packets captured with zero kernel drops.</text>
+<rect x="32" y="742" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="765" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Outer packet</text>
+<text x="344" y="765" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">IPv4 protocol 47 (GRE), GRE type 0x88BE and sequence numbers 253–257.</text>
+<text x="44" y="805" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">ERSPAN ID and inner frames were not decoded. Offline inspection found no session in the final export.</text>
+<text x="32" y="835" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="835" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="835" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="835" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

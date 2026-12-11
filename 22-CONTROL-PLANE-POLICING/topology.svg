@@ -1,38 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 962" role="img" aria-labelledby="title desc" width="1200" height="962">
-<title id="title">22 / Control Plane Policing</title>
-<desc id="desc">Four-node, three-link CML lab. CLIENT-A eth0 at 10.10.10.25/24 connects to R1-CoPP Gi1 at 10.10.10.1. R1 Gi2 at 10.1.12.1/30 connects to R2-PEER Gi1 at 10.1.12.2/30. R2 Gi2 at 172.16.40.1/24 connects to APP-TEST eth0 at 172.16.40.10/24. OSPF process 10, Area 0, runs between routers; endpoint-facing interfaces are passive. A logical R1 control-plane inset shows CP-PROTECT input, with SSH at 80000 bps and OSPF at 1000000 bps. Gold dashed arrows distinguish SSH terminating on R1 and OSPF from R2 from the blue physical transit path. The control-plane inset is not a fifth node. Illustration derived from saved configuration, not a runtime screenshot.</desc>
-<style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
-.port {font-size:19px;fill:#c0d3df} .cyan {stroke:#63ceda} .gold {stroke:#e5bb6d}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.logical {fill:none;stroke:#e5bb6d;stroke-width:2.5;stroke-dasharray:8 6}
-.accent {stroke-width:3;fill:none} .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:21px;font-weight:700;fill:#e5bb6d}
-</style><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker><marker id="dataarrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#63ceda" stroke-width="1.5"/></marker></defs>
-<rect class="bg" width="1200" height="900"/>
-<text x="48" y="58" class="heading">22 / CONTROL PLANE POLICING</text>
-<text x="48" y="95" class="subtitle">Protect R1's management and routing processes; verify the routed service</text>
-<path d="M282 440H338 M572 440H628 M862 440H918" class="link cyan"/>
-<path d="M165 345V210H320" class="logical" marker-end="url(#arrow)"/>
-<path d="M745 345V280" class="logical" marker-end="url(#arrow)"/>
-<path d="M455 280V345" class="logical"/>
-<rect x="320" y="140" width="480" height="140" rx="12" class="note"/>
-<text x="560" y="176" class="note-heading" text-anchor="middle">R1 CONTROL PLANE</text>
-<text x="560" y="211" class="label" text-anchor="middle">CP-PROTECT input</text>
-<text x="560" y="247" class="label" text-anchor="middle">SSH: 80 kbps   |   OSPF: 1 Mbps</text>
-<text x="180" y="180" class="small">SSH to R1</text>
-<text x="767" y="316" class="small">OSPF from R2</text>
-<rect x="48" y="345" width="234" height="190" rx="12" class="card"/><path d="M66 346H264" class="accent cyan"/><text x="165.0" y="383" class="device" text-anchor="middle">CLIENT-A</text><text x="165.0" y="421" class="label" text-anchor="middle">Alpine Desktop</text><text x="165.0" y="450" class="label" text-anchor="middle">10.10.10.25/24</text><text x="165.0" y="479" class="label" text-anchor="middle">GW: 10.10.10.1</text><rect x="338" y="345" width="234" height="190" rx="12" class="card"/><path d="M356 346H554" class="accent cyan"/><text x="455.0" y="383" class="device" text-anchor="middle">R1-CoPP</text><text x="455.0" y="421" class="label" text-anchor="middle">CSR1000v / 17.3.2</text><text x="455.0" y="450" class="label" text-anchor="middle">Gi1: 10.10.10.1</text><text x="455.0" y="479" class="label" text-anchor="middle">Gi2: 10.1.12.1</text><rect x="628" y="345" width="234" height="190" rx="12" class="card"/><path d="M646 346H844" class="accent cyan"/><text x="745.0" y="383" class="device" text-anchor="middle">R2-PEER</text><text x="745.0" y="421" class="label" text-anchor="middle">CSR1000v / 17.3.2</text><text x="745.0" y="450" class="label" text-anchor="middle">Gi1: 10.1.12.2</text><text x="745.0" y="479" class="label" text-anchor="middle">Gi2: 172.16.40.1</text><rect x="918" y="345" width="234" height="190" rx="12" class="card"/><path d="M936 346H1134" class="accent cyan"/><text x="1035.0" y="383" class="device" text-anchor="middle">APP-TEST</text><text x="1035.0" y="421" class="label" text-anchor="middle">Alpine Desktop</text><text x="1035.0" y="450" class="label" text-anchor="middle">172.16.40.10/24</text><text x="1035.0" y="479" class="label" text-anchor="middle">GW: 172.16.40.1</text><text x="292" y="422" class="port" text-anchor="start">eth0</text><text x="335" y="472" class="port" text-anchor="end">Gi1</text><text x="583" y="422" class="port" text-anchor="start">Gi2</text><text x="625" y="472" class="port" text-anchor="end">Gi1</text><text x="873" y="422" class="port" text-anchor="start">Gi2</text><text x="915" y="472" class="port" text-anchor="end">eth0</text><text x="165" y="570" class="small" text-anchor="middle">10.10.10.0/24</text><text x="600" y="570" class="small" text-anchor="middle">10.1.12.0/30 · OSPF 10 / Area 0</text><text x="1035" y="570" class="small" text-anchor="middle">172.16.40.0/24</text><rect x="48" y="615" width="1104" height="112" rx="10" class="note"/><text x="70" y="649" class="note-heading" text-anchor="start">TRANSIT SERVICE</text><text x="305" y="649" class="label" text-anchor="start">CLIENT-A → R1 → R2 → APP-TEST</text><text x="70" y="681" class="small" text-anchor="start">Blue links: physical wiring and routed traffic. Gold dashed arrows: traffic delivered to R1.</text><text x="70" y="708" class="small" text-anchor="start">CoPP acts at R1 control-plane input; these SSH/OSPF classes do not classify all transit traffic.</text><rect x="48" y="757" width="1104" height="112" rx="10" class="note"/><text x="70" y="791" class="note-heading" text-anchor="start">FINAL POLICY</text><text x="275" y="791" class="label" text-anchor="start">Both classes: conform transmit / exceed drop</text><text x="70" y="823" class="small" text-anchor="start">Endpoint-facing OSPF interfaces are passive. The R1 control-plane inset is not a fifth node.</text><text x="70" y="850" class="small" text-anchor="start">Saved CML configuration establishes wiring and policy; the diagram is not runtime evidence.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="900" width="1200" height="62" fill="#101e30"/>
-<path d="M0 901H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="919" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="919" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="919" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="937" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="949" viewBox="0 0 1120 949" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Control plane policing for SSH and OSPF</title>
+<desc id="diagram-desc">An input policy protects R1&#x27;s local SSH and OSPF traffic while transit traffic continues toward the application test host. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="949" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  22 CONTROL PLANE POLICING</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Control plane policing for SSH and OSPF</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">An input policy protects R1&#x27;s local SSH and OSPF traffic while transit traffic continues toward the application test host.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF adjacency</text>
+<rect x="171" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="182" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Local control-plane policy</text>
+<rect x="379" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="390" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Endpoint test networks</text>
+<polyline points="282,292 448,292" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,292 448,292" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="292" r="3.5" fill="#8bdeb9"/>
+<circle cx="448" cy="292" r="3.5" fill="#8bdeb9"/>
+<polyline points="672,292 838,292" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,292 838,292" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="292" r="3.5" fill="#9ccbfa"/>
+<circle cx="838" cy="292" r="3.5" fill="#9ccbfa"/>
+<polyline points="950,394 950,506" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,394 950,506" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="950" cy="394" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="506" r="3.5" fill="#8bdeb9"/>
+<rect x="318.5" y="280" width="93" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="297" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">eth0 ↔ Gi1</text>
+<rect x="688.0" y="280" width="134" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="297" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">OSPF 10 · Area 0</text>
+<rect x="959.0" y="438" width="96" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="1007" y="455" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi2 ↔ eth0</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="204" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="178" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">CLIENT-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">SSH and transit test</text>
+<text x="18" y="85" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">source</text>
+<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.25/24</text>
+</g>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="204" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="178" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CoPP</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Input control-plane</text>
+<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">policy</text>
+<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.1/24</text>
+<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.1.12.1/30</text>
+<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">CP-SSH</text>
+<text x="80" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">80 kbps</text>
+<text x="18" y="181" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">CP-OSPF</text>
+<text x="88" y="181" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1 Mbps</text>
+</g>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="204" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="178" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-PEER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF peer</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.1.12.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.40.1/24</text>
+</g>
+<g transform="translate(838 506)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">APP-TEST</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Transit test destination</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.40.10/24</text>
+</g>
+<text x="32" y="693" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="693" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="711" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="734" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="734" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="748" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="771" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">SSH (reported)</text>
+<text x="344" y="771" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The 80 kbps policy allowed access. Recovery restored privilege 15.</text>
+<rect x="32" y="787" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="810" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">OSPF (reported)</text>
+<text x="344" y="810" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Conform transmit restored FULL adjacency and the remote route.</text>
+<rect x="32" y="826" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="849" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Transit ICMP (reported)</text>
+<text x="344" y="849" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">CLIENT-A to APP-TEST returned 10/10 replies after restoration.</text>
+<text x="44" y="889" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Runtime values come from the handoff, with no raw transcripts or fresh execution of the sanitized export.</text>
+<text x="32" y="919" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="919" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

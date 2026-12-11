@@ -1,29 +1,180 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1112" role="img" aria-labelledby="title desc" width="1200" height="1112">
-<title id="title">GLBP · Gateway and forwarder roles</title>
-<desc id="desc">Three GLBP routers have independent OSPF process 30 paths to CORE-R1. All share client network 10.30.30.0/24 and virtual gateway 10.30.30.1. After preferred AVG placement, R1 is AVG and AVF1, R2 is Standby AVG and AVF2, and R3 is Listen and AVF3. Initial host assignments correspond to AVF1, AVF2, and AVF3. Access-switch wiring is abstracted.</desc>
-<style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.line-label {font-size:18px;fill:#c0d3df;paint-order:stroke;stroke:#061e32;stroke-width:8px;stroke-linejoin:round}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.card .cyan {stroke-width:3} .foot {fill:#0c273c;stroke:#456276;stroke-width:1}
-</style>
-<rect class="bg" width="1200" height="1050"/>
-<text x="48" y="59" class="heading" text-anchor="start">GLBP · Gateway and forwarder roles</text>
-<text x="48" y="94" class="subtitle" text-anchor="start">Healthy round-robin stage · preferred AVG placement after preemption</text>
-<polyline points="490,225 490,260 230,260 230,370" class="link cyan"/><polyline points="600,225 600,370" class="link cyan"/><polyline points="710,225 710,260 970,260 970,370" class="link cyan"/><polyline points="230,537 230,620 970,620 970,537" class="link gold"/><polyline points="600,537 600,620" class="link gold"/><polyline points="230,620 230,815" class="link muted"/><polyline points="600,620 600,815" class="link muted"/><polyline points="970,620 970,815" class="link muted"/><rect x="104.5" y="289" width="251.0" height="28" rx="3" fill="#061e32"/><text x="230" y="310" class="line-label" text-anchor="middle">R1 next hop · 10.255.10.1</text><rect x="474.5" y="289" width="251.0" height="28" rx="3" fill="#061e32"/><text x="600" y="310" class="line-label" text-anchor="middle">R2 next hop · 10.255.10.5</text><rect x="844.5" y="289" width="251.0" height="28" rx="3" fill="#061e32"/><text x="970" y="310" class="line-label" text-anchor="middle">R3 next hop · 10.255.10.9</text><rect x="198.5" y="321" width="63.0" height="28" rx="3" fill="#061e32"/><text x="230" y="342" class="line-label" text-anchor="middle">Gi0/0</text><rect x="568.5" y="321" width="63.0" height="28" rx="3" fill="#061e32"/><text x="600" y="342" class="line-label" text-anchor="middle">Gi0/0</text><rect x="938.5" y="321" width="63.0" height="28" rx="3" fill="#061e32"/><text x="970" y="342" class="line-label" text-anchor="middle">Gi0/0</text><rect x="451.0" y="564" width="298.0" height="28" rx="3" fill="#061e32"/><text x="600" y="585" class="line-label" text-anchor="middle">Shared Layer 2 · 10.30.30.0/24</text><rect x="418.1" y="650" width="363.8" height="28" rx="3" fill="#061e32"/><text x="600" y="671" class="line-label" text-anchor="middle">Group 30 · Virtual gateway 10.30.30.1</text><rect x="137.39999999999998" y="740" width="185.20000000000002" height="28" rx="3" fill="#061e32"/><text x="230" y="761" class="line-label" text-anchor="middle">Initial ARP → AVF1</text><rect x="507.4" y="740" width="185.20000000000002" height="28" rx="3" fill="#061e32"/><text x="600" y="761" class="line-label" text-anchor="middle">Initial ARP → AVF2</text><rect x="877.4" y="740" width="185.20000000000002" height="28" rx="3" fill="#061e32"/><text x="970" y="761" class="line-label" text-anchor="middle">Initial ARP → AVF3</text><rect x="440" y="125" width="320" height="100" rx="12" class="card"/><path d="M458 126H742" class="cyan"/><text x="600.0" y="161" class="device" text-anchor="middle">CORE-R1</text><text x="600.0" y="191" class="label" text-anchor="middle">Lo0 · 10.255.255.1/32</text><rect x="70" y="370" width="320" height="167" rx="12" class="card"/><path d="M88 371H372" class="cyan"/><text x="230.0" y="406" class="device" text-anchor="middle">GLBP-R1</text><text x="230.0" y="436" class="label" text-anchor="middle">Gi0/1 · 10.30.30.2/24</text><text x="230.0" y="463" class="label" text-anchor="middle">AVG · AVF1</text><text x="230.0" y="490" class="label" text-anchor="middle">AVG priority · 130</text><rect x="440" y="370" width="320" height="167" rx="12" class="card"/><path d="M458 371H742" class="cyan"/><text x="600.0" y="406" class="device" text-anchor="middle">GLBP-R2</text><text x="600.0" y="436" class="label" text-anchor="middle">Gi0/1 · 10.30.30.3/24</text><text x="600.0" y="463" class="label" text-anchor="middle">Standby AVG · AVF2</text><text x="600.0" y="490" class="label" text-anchor="middle">AVG priority · 110</text><rect x="810" y="370" width="320" height="167" rx="12" class="card"/><path d="M828 371H1112" class="cyan"/><text x="970.0" y="406" class="device" text-anchor="middle">GLBP-R3</text><text x="970.0" y="436" class="label" text-anchor="middle">Gi0/1 · 10.30.30.4/24</text><text x="970.0" y="463" class="label" text-anchor="middle">Listen · AVF3</text><text x="970.0" y="490" class="label" text-anchor="middle">AVG priority · 100</text><rect x="80" y="815" width="300" height="125" rx="12" class="card"/><path d="M98 816H362" class="muted"/><text x="230.0" y="851" class="device" text-anchor="middle">HOST-A · IOSv</text><text x="230.0" y="881" class="label" text-anchor="middle">10.30.30.10/24</text><text x="230.0" y="908" class="label" text-anchor="middle">Gateway · 10.30.30.1</text><rect x="440" y="815" width="320" height="125" rx="12" class="card"/><path d="M458 816H742" class="muted"/><text x="600.0" y="851" class="device" text-anchor="middle">HOST-B · IOSv</text><text x="600.0" y="881" class="label" text-anchor="middle">10.30.30.20/24</text><text x="600.0" y="908" class="label" text-anchor="middle">Gateway · 10.30.30.1</text><rect x="820" y="815" width="300" height="125" rx="12" class="card"/><path d="M838 816H1102" class="muted"/><text x="970.0" y="851" class="device" text-anchor="middle">HOST-C · IOSv</text><text x="970.0" y="881" class="label" text-anchor="middle">10.30.30.30/24</text><text x="970.0" y="908" class="label" text-anchor="middle">Gateway · 10.30.30.1</text>
-<rect x="48" y="975" width="1104" height="52" rx="8" class="foot"/>
-<text x="70" y="1007" class="small" text-anchor="start">Cyan: routed OSPF 30 uplinks   |   Gold: shared client segment   |   Access-switch wiring is abstracted.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1050" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1051H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1069" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1069" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1069" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1087" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1535" viewBox="0 0 1120 1535" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">GLBP gateway and forwarder roles</title>
+<desc id="diagram-desc">Three routers serve one virtual gateway over a shared client segment, with separate upstream paths. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1535" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  07 FHRP</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">GLBP gateway and forwarder roles</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Three routers serve one virtual gateway over a shared client segment, with separate upstream paths.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF 30 uplinks</text>
+<rect x="174" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="185" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">GLBP peers</text>
+<rect x="283" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="294" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Logical client segment</text>
+<path d="M468 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="495" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="517,371 517,467 170,467 170,483" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="517,371 517,467 170,467 170,483" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="517" cy="371" r="3.5" fill="#9ccbfa"/>
+<circle cx="170" cy="483" r="3.5" fill="#9ccbfa"/>
+<polyline points="560,371 560,483" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,371 560,483" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="371" r="3.5" fill="#9ccbfa"/>
+<circle cx="560" cy="483" r="3.5" fill="#9ccbfa"/>
+<polyline points="603,371 603,467 950,467 950,483" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="603,371 603,467 950,467 950,483" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="603" cy="371" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="483" r="3.5" fill="#9ccbfa"/>
+<polyline points="170,642 170,738 517,738 517,754" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,642 170,738 517,738 517,754" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="170" cy="642" r="3.5" fill="#f5bc75"/>
+<circle cx="517" cy="754" r="3.5" fill="#f5bc75"/>
+<polyline points="560,642 560,754" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,642 560,754" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="560" cy="642" r="3.5" fill="#f5bc75"/>
+<circle cx="560" cy="754" r="3.5" fill="#f5bc75"/>
+<polyline points="950,642 950,738 603,738 603,754" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="950,642 950,738 603,738 603,754" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="950" cy="642" r="3.5" fill="#f5bc75"/>
+<circle cx="603" cy="754" r="3.5" fill="#f5bc75"/>
+<polyline points="517,891 517,987 170,987 170,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="517,891 517,987 170,987 170,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="517" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="170" cy="1003" r="3.5" fill="#8bdeb9"/>
+<polyline points="560,891 560,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="560,891 560,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="560" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="560" cy="1003" r="3.5" fill="#8bdeb9"/>
+<polyline points="603,891 603,987 950,987 950,1003" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="603,891 603,987 950,987 950,1003" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="603" cy="891" r="3.5" fill="#8bdeb9"/>
+<circle cx="950" cy="1003" r="3.5" fill="#8bdeb9"/>
+<rect x="388.5" y="407" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="448" y="424" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
+<rect x="543.5" y="415" width="33" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="432" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">L2</text>
+<rect x="611.5" y="407" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="671" y="424" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/2 ↔ Gi0/0</text>
+<rect x="317.0" y="726" width="54" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="344" y="743" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1</text>
+<rect x="569.0" y="686" width="54" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="596" y="703" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1</text>
+<rect x="749.0" y="726" width="54" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="776" y="743" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1</text>
+<rect x="297.0" y="975" width="94" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="344" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">ARP · AVF1</text>
+<rect x="543.5" y="935" width="33" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="952" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">L8</text>
+<rect x="728.0" y="975" width="96" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="776" y="992" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">ARP · AVF3</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">CORE-R1</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Upstream test router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.255.1/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.5/30</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.9/30</text>
+</g>
+<g transform="translate(58 483)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">GLBP-R1</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">AVG · AVF1</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.2/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">AVG priority</text>
+<text x="112" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">130</text>
+</g>
+<g transform="translate(448 483)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">GLBP-R2</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Standby AVG · AVF2</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.6/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.3/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">AVG priority</text>
+<text x="112" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">110</text>
+</g>
+<g transform="translate(838 483)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">GLBP-R3</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Listen · AVF3</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.255.10.10/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.4/24</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">AVG priority</text>
+<text x="112" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">100</text>
+</g>
+<g transform="translate(448 754)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">VLAN segment</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Shared Layer 2 · Group 30</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Client LAN</text>
+<text x="101" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.0/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Virtual gateway</text>
+<text x="135" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.1</text>
+</g>
+<g transform="translate(58 1003)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">HOST-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Client · Initial AVF1</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.10/24</text>
+</g>
+<g transform="translate(448 1003)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">HOST-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Client · Initial AVF2</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.20/24</text>
+</g>
+<g transform="translate(838 1003)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">HOST-C</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Client · Initial AVF3</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.30.30/24</text>
+</g>
+<text x="32" y="1190" font-size="18" font-weight="600" fill="#f3f7fb" text-anchor="start">Link labels</text>
+<text x="32" y="1216" font-size="16" font-weight="700" fill="#9ccbfa" text-anchor="start">L2</text>
+<text x="76" y="1216" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">CORE-R1  ↔  GLBP-R2  ·  Gi0/1 ↔ Gi0/0</text>
+<text x="32" y="1242" font-size="16" font-weight="700" fill="#8bdeb9" text-anchor="start">L8</text>
+<text x="76" y="1242" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">VLAN segment  ↔  HOST-B  ·  ARP · AVF2</text>
+<text x="32" y="1279" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="1279" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="1297" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="1320" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="1320" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="1334" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1357" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Initial round-robin</text>
+<text x="344" y="1357" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Three clients received distinct AVF MACs and each completed 5/5 upstream probes.</text>
+<rect x="32" y="1373" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1396" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Gateway failure</text>
+<text x="344" y="1396" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R2 became AVG while R3 took over AVF1 after R1 failed.</text>
+<rect x="32" y="1412" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1435" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Upstream tracking</text>
+<text x="344" y="1435" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1 remained AVG and withdrew AVF1 when weighting fell from 100 to 70.</text>
+<text x="44" y="1475" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Dashed links represent shared access or ARP relationships. Weighted samples do not establish long-run traffic distribution.</text>
+<text x="32" y="1505" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="topology.md"><text x="172" y="1505" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
+<a href="verification/glbp.md"><text x="283" y="1505" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/glbp.md</text></a>
 </g>
 </svg>

@@ -71,7 +71,7 @@ The lab record confirms removal of both sessions and VLAN 999 and restoration of
 
 ![R1 mirrors both directions of Gi1, encapsulates copies from 1.1.1.1, and sends GRE to PC2 for capture](topology-erspan.svg)
 
-Engineering diagram of the historical test. The dashed arrow shows GRE delivery over the routed lab. [Topology PNG](topology-erspan.png)
+Engineering diagram of the historical test. The dashed link shows GRE delivery over the routed lab. [Topology PNG](topology-erspan.png)
 
 R1-CORE session 1 was an ERSPAN source on Gi1 in both directions. It set origin `1.1.1.1`, destination `10.30.40.100`, and ERSPAN ID 100. The observed session MTU was 1464 and the final test state was administratively enabled.
 

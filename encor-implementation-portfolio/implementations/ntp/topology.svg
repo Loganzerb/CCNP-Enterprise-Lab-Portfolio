@@ -1,65 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 728" role="img" aria-labelledby="title description" width="1200" height="728">
-  <title id="title">12 / NTP</title>
-  <desc id="description">R1-CORE is configured as the internal NTP master at stratum 3 and uses Loopback0 at 1.1.1.1/32. R2-EDGE-A is configured to reach 1.1.1.1 using key 10 and source Loopback0 at 2.2.2.2/32. The physical core-to-edge link joins R1 GigabitEthernet2 at 10.30.12.1/30 to R2 GigabitEthernet0/2 at 10.30.12.2/30. The original CML session reported 5/5 loopback ping replies. NTP authentication and synchronization are pending operational verification.</desc>
-  <style>
-    svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-    text {fill:#f3f7fa}
-    .bg {fill:#061e32}
-    .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-    .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-    .heading {font-size:31px;font-weight:700}
-    .subtitle {font-size:21px;fill:#b9cfdf}
-    .device {font-size:24px;font-weight:700}
-    .label {font-size:21px}
-    .small {font-size:19px;fill:#c0d3df}
-    .note-heading,.logical-label {font-size:21px;font-weight:700;fill:#e5bb6d}
-    .link,.logical,.accent {fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .link,.accent {stroke:#63ceda;stroke-width:3}
-    .logical {stroke:#e5bb6d;stroke-width:2.6;stroke-dasharray:8 6}
-  </style>
-  <rect class="bg" width="1200" height="666"/>
-  <text x="48" y="58" class="heading" text-anchor="start">12 / NTP</text>
-  <text x="48" y="95" class="subtitle" text-anchor="start">Internal time source and a configured loopback-sourced client association</text>
-  <path d="M386 224H814" class="logical" id="ntp-association" data-from="R2-EDGE-A:Loopback0" data-to="R1-CORE:Loopback0"/>
-  <path d="M386 353H814" class="link" id="core-edge-physical" data-from="R1-CORE:Gi2" data-to="R2-EDGE-A:Gi0/2"/>
-  <g id="r1-core">
-    <rect x="48" y="140" width="338" height="268" rx="12" class="card"/>
-    <path d="M66 141H368" class="accent"/>
-    <text x="217" y="180" class="device" text-anchor="middle">R1-CORE</text>
-    <text x="217" y="216" class="small" text-anchor="middle">CSR1000v · Internal time source</text>
-    <text x="217" y="259" class="label" text-anchor="middle">Loopback0 · 1.1.1.1/32</text>
-    <text x="217" y="294" class="small" text-anchor="middle">Configured master stratum 3</text>
-    <text x="217" y="357" class="label" text-anchor="middle">Gi2 · 10.30.12.1/30</text>
-    </g>
-  <g id="r2-edge-a">
-    <rect x="814" y="140" width="338" height="268" rx="12" class="card"/>
-    <path d="M832 141H1134" class="accent"/>
-    <text x="983" y="180" class="device" text-anchor="middle">R2-EDGE-A</text>
-    <text x="983" y="216" class="small" text-anchor="middle">IOSv · NTP client</text>
-    <text x="983" y="259" class="label" text-anchor="middle">Loopback0 · 2.2.2.2/32</text>
-    <text x="983" y="294" class="small" text-anchor="middle">Server 1.1.1.1 · source Loopback0</text>
-    <text x="983" y="357" class="label" text-anchor="middle">Gi0/2 · 10.30.12.2/30</text>
-    </g>
-  <text x="600" y="198" class="logical-label" text-anchor="middle">Configured NTP association</text>
-  <text x="600" y="256" class="small" text-anchor="middle">UDP/123 · trusted key 10</text>
-  <text x="600" y="283" class="small" text-anchor="middle">Legacy IOS MD5 authentication</text>
-  <text x="600" y="331" class="label" text-anchor="middle">Physical transit</text>
-  <text x="600" y="384" class="small" text-anchor="middle">10.30.12.0/30</text>
-  <rect x="48" y="446" width="537" height="159" rx="12" class="note"/>
-    <text x="70" y="482" class="note-heading" text-anchor="start">RECORDED IN CML</text>
-    <text x="70" y="520" class="label" text-anchor="start">Loopback-to-loopback IP ping 5/5</text>
-    <text x="70" y="557" class="small" text-anchor="start">Sourced reachability and return path confirmed</text>
-  <rect x="615" y="446" width="537" height="159" rx="12" class="note"/>
-    <text x="637" y="482" class="note-heading" text-anchor="start">OPERATIONAL CHECKS PENDING</text>
-    <text x="637" y="520" class="small" text-anchor="start">Authenticated NTP exchange</text>
-    <text x="637" y="557" class="small" text-anchor="start">R2 clock synchronization and local stratum</text>
-  <text x="48" y="645" class="small" text-anchor="start">Solid cyan shows a physical link. Gold dashes show the configured association between loopbacks.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="666" width="1200" height="62" fill="#101e30"/>
-<path d="M0 667H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="685" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="685" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="685" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="703" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="674" viewBox="0 0 1120 674" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Authenticated NTP</title>
+<desc id="diagram-desc">R2 uses a loopback-sourced client association to R1 with trusted MD5 key ID 10. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="674" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  IMPLEMENTATION CASE</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Authenticated NTP</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">R2 uses a loopback-sourced client association to R1 with trusted MD5 key ID 10.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Physical core transit</text>
+<rect x="200" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="211" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Configured association</text>
+<rect x="389" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="400" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Recorded results</text>
+<path d="M534 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="561" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
+<polyline points="372,261 748,261" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="372,261 748,261" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="372" cy="261" r="3.5" fill="#9ccbfa"/>
+<circle cx="748" cy="261" r="3.5" fill="#9ccbfa"/>
+<polyline points="748,304 372,304" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="748,304 372,304" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<circle cx="748" cy="304" r="3.5" fill="#f5bc75"/>
+<circle cx="372" cy="304" r="3.5" fill="#f5bc75"/>
+<rect x="460.5" y="249" width="199" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="266" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Core transit 10.30.12.0/30</text>
+<rect x="500.0" y="292" width="120" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="560" y="309" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">NTP · UDP 123</text>
+<g transform="translate(148 190)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Internal NTP source</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.12.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source</text>
+<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">NTP master stratum 3</text>
+</g>
+<g transform="translate(748 190)">
+<rect x="0" y="0" width="224" height="185" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="159" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-EDGE-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Configured NTP client</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.30.12.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Server</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1 · key ID 10</text>
+</g>
+<text x="32" y="447" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="447" font-size="13" font-weight="600" fill="#8bdeb9" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="465" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="488" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="488" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="502" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="525" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Loopback reachability</text>
+<text x="344" y="525" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R2-to-R1 sourced ping: 5/5 replies.</text>
+<rect x="32" y="541" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="564" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Client transmission</text>
+<text x="344" y="564" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">RSPAN captured one NTP client packet from 2.2.2.2 to 1.1.1.1.</text>
+<rect x="32" y="580" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="603" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational NTP</text>
+<text x="344" y="603" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Authenticated exchange, synchronization and R2 stratum remain unverified.</text>
+<text x="32" y="644" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="README.md"><text x="172" y="644" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">README.md</text></a>
+<a href="../../topology.md"><text x="281" y="644" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../topology.md</text></a>
+<a href="../../verification.md"><text x="417" y="644" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">../../verification.md</text></a>
 </g>
 </svg>

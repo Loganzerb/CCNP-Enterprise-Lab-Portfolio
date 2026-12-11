@@ -1,25 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1607" role="img" aria-labelledby="title desc" width="1200" height="1607"><title id="title">IGMP · Receiver membership and source selection</title><desc id="desc">Focused six-node view of the inherited seven-node multicast lab, omitting the R5 BSR leaf outside the traffic path. Original links and ports are retained. R4 Gi0/0 at 10.4.4.1/24 is the receiver LAN and IGMP querier; the IOSv receiver uses Gi0/0 at 10.4.4.10/24. R4 Gi0/1 faces RP 2.2.2.2 via 10.24.0.1; Gi0/2 faces source 10.1.1.10 via 10.34.0.1. IGMPv2 membership work and the subsequent IGMPv3 stage are separate exercises. In the later stage ASM group 239.1.1.1 remains present with EXCLUDE and an empty source list. SSM group 232.1.1.1 has INCLUDE/SSM state, but displayed source-list rows are empty; a separate multicast route names source 10.1.1.10. No SSM receiver-delivery test is retained. Gold marks the ASM RP direction, green the SSM source direction, and cyan the receiver LAN. These directions interpret state rather than packet traces.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-.green {stroke:#74d9b0} .violet {stroke:#b7a3db}
-</style><rect class="bg" width="1200" height="1545"/><text x="48" y="59" class="heading">IGMP · Receiver membership and source selection</text><text x="48" y="94" class="subtitle">Focused inherited topology · R5 BSR leaf omitted · Routing-state highlights</text><polyline points="600,265 600,380" class="link cyan"/><polyline points="480,495 350,650" class="link muted"/><polyline points="720,495 850,650" class="link green"/><polyline points="350,790 480,930" class="link gold"/><polyline points="850,790 720,930" class="link green"/><polyline points="600,1095 600,1215" class="link cyan"/><rect x="450" y="150" width="300" height="115" rx="12" class="card"/><path d="M468 151H732" class="accent cyan"/><rect x="450" y="380" width="300" height="115" rx="12" class="card"/><path d="M468 381H732" class="accent cyan"/><rect x="80" y="650" width="300" height="140" rx="12" class="card"/><path d="M98 651H362" class="accent gold"/><rect x="820" y="650" width="300" height="140" rx="12" class="card"/><path d="M838 651H1102" class="accent green"/><rect x="450" y="930" width="300" height="165" rx="12" class="card"/><path d="M468 931H732" class="accent cyan"/><rect x="450" y="1215" width="300" height="140" rx="12" class="card"/><path d="M468 1216H732" class="accent cyan"/><rect x="70" y="970" width="310" height="175" rx="10" class="note"/><rect x="820" y="970" width="310" height="260" rx="10" class="note"/><rect x="48" y="1406" width="1104" height="114" rx="8" class="note"/><rect x="617.15" y="266" width="65.7" height="28" rx="3" fill="#061e32"/><text x="650" y="287" class="port" text-anchor="middle">Gi0/0</text><rect x="617.15" y="347" width="65.7" height="28" rx="3" fill="#061e32"/><text x="650" y="368" class="port" text-anchor="middle">Gi0/0</text><rect x="397.15" y="504" width="65.7" height="28" rx="3" fill="#061e32"/><text x="430" y="525" class="port" text-anchor="middle">Gi0/1</text><rect x="277.15" y="617" width="65.7" height="28" rx="3" fill="#061e32"/><text x="310" y="638" class="port" text-anchor="middle">Gi0/0</text><rect x="737.15" y="504" width="65.7" height="28" rx="3" fill="#061e32"/><text x="770" y="525" class="port" text-anchor="middle">Gi0/2</text><rect x="857.15" y="617" width="65.7" height="28" rx="3" fill="#061e32"/><text x="890" y="638" class="port" text-anchor="middle">Gi0/0</text><rect x="277.15" y="804" width="65.7" height="28" rx="3" fill="#061e32"/><text x="310" y="825" class="port" text-anchor="middle">Gi0/1</text><rect x="397.15" y="897" width="65.7" height="28" rx="3" fill="#061e32"/><text x="430" y="918" class="port" text-anchor="middle">Gi0/1</text><rect x="857.15" y="804" width="65.7" height="28" rx="3" fill="#061e32"/><text x="890" y="825" class="port" text-anchor="middle">Gi0/1</text><rect x="737.15" y="897" width="65.7" height="28" rx="3" fill="#061e32"/><text x="770" y="918" class="port" text-anchor="middle">Gi0/2</text><rect x="617.15" y="1097" width="65.7" height="28" rx="3" fill="#061e32"/><text x="650" y="1118" class="port" text-anchor="middle">Gi0/0</text><rect x="617.15" y="1182" width="65.7" height="28" rx="3" fill="#061e32"/><text x="650" y="1203" class="port" text-anchor="middle">Gi0/0</text><rect x="755.615" y="304" width="128.77" height="29" rx="3" fill="#061e32"/><text x="820" y="326" class="small" text-anchor="middle">10.1.1.0/24</text><rect x="160.57999999999998" y="544" width="138.84" height="29" rx="3" fill="#061e32"/><text x="230" y="566" class="small" text-anchor="middle">10.12.0.0/30</text><rect x="920.58" y="544" width="138.84" height="29" rx="3" fill="#061e32"/><text x="990" y="566" class="small" text-anchor="middle">10.13.0.0/30</text><rect x="150.57999999999998" y="853" width="138.84" height="29" rx="3" fill="#061e32"/><text x="220" y="875" class="small" text-anchor="middle">10.24.0.0/30</text><rect x="920.58" y="853" width="138.84" height="29" rx="3" fill="#061e32"/><text x="990" y="875" class="small" text-anchor="middle">10.34.0.0/30</text><rect x="425.615" y="1141.0" width="128.77" height="29" rx="3" fill="#061e32"/><text x="490" y="1163.0" class="small" text-anchor="middle">10.4.4.0/24</text><text x="600.0" y="186" class="device" text-anchor="middle" style="font-size:24px">MCAST-SOURCE</text><text x="600.0" y="216" class="label" text-anchor="middle">10.1.1.10/24</text><text x="600.0" y="243" class="label" text-anchor="middle">IOSv endpoint</text><text x="600.0" y="416" class="device" text-anchor="middle" style="font-size:24px">R1-FHR</text><text x="600.0" y="446" class="label" text-anchor="middle">Source LAN gateway</text><text x="600.0" y="473" class="label" text-anchor="middle">Gi0/0 · 10.1.1.1/24</text><text x="230.0" y="686" class="device" text-anchor="middle" style="font-size:24px">R2-RP</text><text x="230.0" y="716" class="label" text-anchor="middle">ASM RP</text><text x="230.0" y="743" class="label" text-anchor="middle">Lo0 · 2.2.2.2/32</text><text x="230.0" y="770" class="label" text-anchor="middle">RP-facing branch</text><text x="970.0" y="686" class="device" text-anchor="middle" style="font-size:24px">R3-TRANSIT</text><text x="970.0" y="716" class="label" text-anchor="middle">Source-facing branch</text><text x="970.0" y="743" class="label" text-anchor="middle">R4 neighbor · 10.34.0.1</text><text x="970.0" y="770" class="label" text-anchor="middle">Native source-tree path</text><text x="600.0" y="966" class="device" text-anchor="middle" style="font-size:24px">R4-LHR</text><text x="600.0" y="996" class="label" text-anchor="middle">Querier · 10.4.4.1/24</text><text x="600.0" y="1023" class="label" text-anchor="middle">ASM direction · Gi0/1</text><text x="600.0" y="1050" class="label" text-anchor="middle">SSM direction · Gi0/2</text><text x="600.0" y="1077" class="label" text-anchor="middle">Receiver branch · Gi0/0</text><text x="600.0" y="1251" class="device" text-anchor="middle" style="font-size:24px">MCAST-RECEIVER</text><text x="600.0" y="1281" class="label" text-anchor="middle">10.4.4.10/24</text><text x="600.0" y="1308" class="label" text-anchor="middle">IOSv joins on Gi0/0</text><text x="600.0" y="1335" class="label" text-anchor="middle">IGMPv2 → IGMPv3 stages</text><text x="92" y="1004" class="note-heading" text-anchor="start">ASM membership</text><text x="92" y="1034" class="small" text-anchor="start">Group · 239.1.1.1</text><text x="92" y="1061" class="small" text-anchor="start">RP · 2.2.2.2</text><text x="92" y="1088" class="small" text-anchor="start">EXCLUDE; empty source list</text><text x="842" y="1004" class="note-heading" text-anchor="start">SSM state</text><text x="842" y="1034" class="small" text-anchor="start">(10.1.1.10, 232.1.1.1)</text><text x="842" y="1061" class="small" text-anchor="start">INCLUDE / SSM membership</text><text x="842" y="1088" class="small" text-anchor="start">Source-list rows are empty</text><text x="842" y="1115" class="small" text-anchor="start">The mroute names the source</text><text x="842" y="1142" class="small" text-anchor="start">No retained delivery test</text><text x="70" y="1438" class="small" text-anchor="start">Gold: ASM RP direction · Green: SSM source direction · Cyan: receiver LAN</text><text x="70" y="1466" class="small" text-anchor="start">IGMPv2 and IGMPv3 are successive stages; ASM membership persists in the later stage.</text><text x="70" y="1494" class="small" text-anchor="start">R5 is omitted from this focused view. SSM routing state does not establish receiver delivery.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1545" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1546H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1564" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1564" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1564" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1582" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1197" viewBox="0 0 1120 1197" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">IGMPv2, IGMPv3 and source selection</title>
+<desc id="diagram-desc">The receiver LAN moves to IGMPv3 while retaining an ASM group and adding a separate source-specific membership. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1197" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  12 MULTICAST</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">IGMPv2, IGMPv3 and source selection</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">The receiver LAN moves to IGMPv3 while retaining an ASM group and adding a separate source-specific membership.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Receiver edge</text>
+<rect x="160" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="171" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">RP branch</text>
+<rect x="262" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="273" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Source direction</text>
+<polyline points="170,349 170,445 148,445 148,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,349 170,445 148,445 148,461" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="349" r="3.5" fill="#8bdeb9"/>
+<circle cx="148" cy="461" r="3.5" fill="#8bdeb9"/>
+<polyline points="192,461 192,365 538,365 538,349" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="192,461 192,365 538,365 538,349" fill="none" stroke="#aec4d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="192" cy="461" r="3.5" fill="#aec4d6"/>
+<circle cx="538" cy="349" r="3.5" fill="#aec4d6"/>
+<polyline points="170,620 170,716 538,716 538,732" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,620 170,716 538,716 538,732" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="620" r="3.5" fill="#8bdeb9"/>
+<circle cx="538" cy="732" r="3.5" fill="#8bdeb9"/>
+<polyline points="582,349 582,445 950,445 950,461" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,349 582,445 950,445 950,461" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="349" r="3.5" fill="#f5bc75"/>
+<circle cx="950" cy="461" r="3.5" fill="#f5bc75"/>
+<polyline points="582,732 582,636 928,636 928,620" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,732 582,636 928,636 928,620" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="732" r="3.5" fill="#8bdeb9"/>
+<circle cx="928" cy="620" r="3.5" fill="#8bdeb9"/>
+<polyline points="972,620 972,716 950,716 950,732" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="972,620 972,716 950,716 950,732" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="972" cy="620" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="732" r="3.5" fill="#9ccbfa"/>
+<rect x="59.0" y="385" width="102" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="110" y="402" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Source LAN</text>
+<rect x="307.0" y="353" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="370" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<rect x="294.5" y="704" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="721" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ Gi0/0</text>
+<rect x="631.5" y="433" width="143" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="703" y="450" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">ASM RP direction</text>
+<rect x="611.0" y="624" width="170" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="696" y="641" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">SSM source direction</text>
+<rect x="849.5" y="656" width="113" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="906" y="673" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Receiver LAN</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">MCAST-SOURCE</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Multicast sender</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.1.1.10/24</text>
+</g>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-RP</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Rendezvous point</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.0.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.24.0.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2/32</text>
+</g>
+<g transform="translate(58 461)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-FHR</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">First-hop router</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.1.1.1/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.0.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.0.1/30</text>
+</g>
+<g transform="translate(838 461)">
+<rect x="0" y="0" width="224" height="159" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="133" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-LHR</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IGMP querier</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.4.4.1/24</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.24.0.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.0.2/30</text>
+</g>
+<g transform="translate(448 732)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-TRANSIT</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Source-tree transit</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.0.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.0.1/30</text>
+</g>
+<g transform="translate(838 732)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">MCAST-RECEIVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Multicast receiver</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.4.4.10/24</text>
+</g>
+<text x="32" y="941" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="941" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="959" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="982" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="982" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="996" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1019" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">IGMPv2 membership</text>
+<text x="344" y="1019" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Expiry removed the Gi0/0 branch. New reports from 10.4.4.10 restored it.</text>
+<rect x="32" y="1035" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1058" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">IGMPv3 upgrade</text>
+<text x="344" y="1058" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 Gi0/0 reported host and router version 3 and retained ASM group 239.1.1.1.</text>
+<rect x="32" y="1074" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1097" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Source-specific state</text>
+<text x="344" y="1097" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4 installed (10.1.1.10,232.1.1.1) toward R3 with Gi0/0 as the receiver branch.</text>
+<text x="44" y="1137" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The drawing focuses on the receiver path and omits the R5 leaf. No SSM delivery transcript was supplied.</text>
+<text x="32" y="1167" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="1167" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

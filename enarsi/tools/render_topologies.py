@@ -327,8 +327,14 @@ def diagram(folder, metadata, measure):
 
 CHECK_TEXT = """
 () => {
-    const boxes = [...document.querySelectorAll('svg text')].map(node =>
-        ({value: node.textContent, box: node.getBBox()}));
+    const boxes = [...document.querySelectorAll('svg text')].map(node => {
+        const {x, y, width, height} = node.getBBox();
+        const matrix = node.getCTM();
+        const start = new DOMPoint(x, y).matrixTransform(matrix);
+        const end = new DOMPoint(x + width, y + height).matrixTransform(matrix);
+        return {value: node.textContent, box: {x: start.x, y: start.y,
+            width: end.x - start.x, height: end.y - start.y}};
+    });
     const height = document.querySelector('svg').height.baseVal.value;
     const width = document.querySelector('svg').width.baseVal.value;
     const problems = [];

@@ -15,7 +15,7 @@ The diagram is derived from the saved CML wiring and configuration. It is an eng
 | R2-PEER | Gi2 | `172.16.40.1/24` | APP-TEST eth0 |
 | APP-TEST | eth0 | `172.16.40.10/24` | R2 Gi2; default gateway `172.16.40.1` |
 
-The four nodes are two CSR1000v routers using IOS XE 17.3.2 and two Alpine Desktop endpoints. Only three physical links are present; the R1 control-plane inset is a logical role within R1, not a fifth device.
+The four nodes are two CSR1000v routers using IOS XE 17.3.2 and two Alpine Desktop endpoints. The three physical links connect the four devices. R1's card identifies the local control-plane policy and its two traffic classes.
 
 ## Control plane and transit traffic
 

@@ -4,7 +4,7 @@ The four-switch main region provides multiple internal paths. A fifth switch cre
 
 ![MSTP topology](topology.svg)
 
-[Original topology PNG](topology.png)
+[Topology PNG (2×)](topology.png)
 
 ## Physical wiring
 

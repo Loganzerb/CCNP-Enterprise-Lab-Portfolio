@@ -2,7 +2,7 @@
 
 ![BSR topology and final connected roles](topology-bsr.svg)
 
-[Original topology PNG](topology-bsr.png)
+[Topology PNG](topology-bsr.png)
 
 The original six-node diamond gains **R5-BSR2**, connected only to R3. Seven IOSv nodes model five multicast routers and two endpoints. OSPF area 0 provides reachability; the test remains source `10.1.1.10`, group `239.1.1.1`, receiver `10.4.4.10`.
 
@@ -22,7 +22,7 @@ Loopback0 supplies R2's RP address `2.2.2.2/32` and the candidate BSR addresses 
 
 ## Read the diagram
 
-Gold identifies the R2–R4 shared-tree branch; green identifies the R1–R3–R4 source-tree path. Cyan identifies the endpoint LANs. Violet marks the new physical connection to R5. These are physical links with role/path highlights, not a packet capture or a complete trace of every control message.
+Amber identifies the R2–R4 shared-tree branch, green identifies the source direction through R3, and blue marks the receiver LAN and R5 leaf. The highlighted physical links illustrate device roles and forwarding paths. A packet capture and complete trace of control messages were outside the supplied evidence.
 
 The image shows the **final connected roles**: R5 elected at BSR priority 20, R3 also a candidate at 20, and R2 the only Candidate RP. The equal BSR priority favors R5's larger address. R3's temporary Candidate RP role is limited to the [selection experiment](verification/12-bsr-rp-selection.md).
 

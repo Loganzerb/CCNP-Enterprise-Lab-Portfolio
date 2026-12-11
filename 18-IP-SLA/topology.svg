@@ -1,24 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1082" role="img" aria-labelledby="title desc" width="1200" height="1082"><title id="title">18 / IP SLA</title><desc id="desc">Four-router, four-link IP SLA topology. R1-BRANCH Gi1 connects to R2-ISP-A Gi0/0 on 10.12.12.0/30; R1 Gi2 connects to R3-ISP-B Gi0/0 on 10.13.13.0/30. R2 Gi0/1 connects to R4-TARGET Gi0/1 on 10.24.24.0/30. R3 Gi0/1 connects to R4 Gi0/0 on 10.34.34.0/30. R1 Loopback0 10.100.1.1 sources IP SLA 10 to R4 Loopback0 10.40.40.40. The probe host route stays through R2 while its next hop resolves. R4 Loopback1 10.40.40.41 is the separate application test address. Track 10 controls the primary default; an AD 200 default supplies the backup path. The controlled outage shuts R2 Gi0/1 while R1 Gi1 remains up/up. This is an illustration from the saved configuration, not a captured runtime display.</desc><style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:20px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:19px} .small {font-size:17px;fill:#c0d3df}
-.port {font-size:18px;fill:#c0d3df}
-.cyan {stroke:#63ceda} .gold {stroke:#e5bb6d} .muted {stroke:#86a6be}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none}
-.note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-.region {fill:none;stroke:#63ceda;stroke-width:2;stroke-dasharray:10 8}
-.region-title {font-size:24px;font-weight:700;fill:#63ceda}
-</style><rect class="bg" width="1200" height="1020"/><text x="48" y="59" class="heading">18 / IP SLA</text><text x="48" y="94" class="subtitle">Monitor the primary path and choose the application test route</text><polyline points="338,330 390,330 390,240 460,240" class="link gold"/><polyline points="740,240 800,240 800,330 862,330" class="link gold"/><polyline points="338,460 390,460 390,620 460,620" class="link cyan"/><polyline points="740,620 800,620 800,460 862,460" class="link cyan"/><rect x="48" y="280" width="290" height="235" rx="12" class="card"/><path d="M66 281H320" class="accent cyan"/><rect x="460" y="155" width="280" height="170" rx="12" class="card"/><path d="M478 156H722" class="accent gold"/><rect x="460" y="535" width="280" height="170" rx="12" class="card"/><path d="M478 536H722" class="accent cyan"/><rect x="862" y="280" width="290" height="235" rx="12" class="card"/><path d="M880 281H1134" class="accent cyan"/><rect x="48" y="765" width="540" height="135" rx="10" class="note"/><rect x="612" y="765" width="540" height="135" rx="10" class="note"/><rect x="48" y="909" width="1104" height="86" rx="8" class="note"/><text x="600" y="140" class="note-heading" text-anchor="middle">ISP-A / primary path</text><text x="193.0" y="316" class="device" text-anchor="middle" style="font-size:24px">R1-BRANCH</text><text x="193.0" y="346" class="label" text-anchor="middle">CSR1000v / IOS XE 17.3.2</text><text x="193.0" y="373" class="label" text-anchor="middle">Lo0: 10.100.1.1/32</text><text x="193.0" y="400" class="label" text-anchor="middle">Gi1: 10.12.12.1/30</text><text x="193.0" y="427" class="label" text-anchor="middle">Gi2: 10.13.13.1/30</text><text x="193.0" y="454" class="label" text-anchor="middle">IP SLA 10 / Track 10</text><text x="600.0" y="191" class="device" text-anchor="middle" style="font-size:24px">R2-ISP-A</text><text x="600.0" y="221" class="label" text-anchor="middle">IOSv / IOS 15.9</text><text x="600.0" y="248" class="label" text-anchor="middle">Gi0/0: 10.12.12.2/30</text><text x="600.0" y="275" class="label" text-anchor="middle">Gi0/1: 10.24.24.1/30</text><text x="600.0" y="571" class="device" text-anchor="middle" style="font-size:24px">R3-ISP-B</text><text x="600.0" y="601" class="label" text-anchor="middle">IOSv / IOS 15.9</text><text x="600.0" y="628" class="label" text-anchor="middle">Gi0/0: 10.13.13.2/30</text><text x="600.0" y="655" class="label" text-anchor="middle">Gi0/1: 10.34.34.1/30</text><text x="1007.0" y="316" class="device" text-anchor="middle" style="font-size:24px">R4-TARGET</text><text x="1007.0" y="346" class="label" text-anchor="middle">IOSv / IOS 15.9</text><text x="1007.0" y="373" class="label" text-anchor="middle">Gi0/1: 10.24.24.2/30</text><text x="1007.0" y="400" class="label" text-anchor="middle">Gi0/0: 10.34.34.2/30</text><text x="1007.0" y="427" class="label" text-anchor="middle">Lo0: 10.40.40.40/32</text><text x="1007.0" y="454" class="label" text-anchor="middle">Lo1: 10.40.40.41/32</text><rect x="318.99" y="252" width="142.02" height="28" rx="3" fill="#061e32"/><text x="390" y="273" class="port" text-anchor="middle" style="font-size:18px">10.12.12.0/30</text><rect x="728.99" y="252" width="142.02" height="28" rx="3" fill="#061e32"/><text x="800" y="273" class="port" text-anchor="middle" style="font-size:18px">10.24.24.0/30</text><rect x="318.99" y="544" width="142.02" height="28" rx="3" fill="#061e32"/><text x="390" y="565" class="port" text-anchor="middle" style="font-size:18px">10.13.13.0/30</text><rect x="728.99" y="544" width="142.02" height="28" rx="3" fill="#061e32"/><text x="800" y="565" class="port" text-anchor="middle" style="font-size:18px">10.34.34.0/30</text><rect x="351" y="293" width="46.620000000000005" height="28" rx="3" fill="#061e32"/><text x="351" y="314" class="port" text-anchor="start">Gi1</text><rect x="381.3" y="199" width="65.7" height="28" rx="3" fill="#061e32"/><text x="447" y="220" class="port" text-anchor="end">Gi0/0</text><rect x="753" y="199" width="65.7" height="28" rx="3" fill="#061e32"/><text x="753" y="220" class="port" text-anchor="start">Gi0/1</text><rect x="783.3" y="293" width="65.7" height="28" rx="3" fill="#061e32"/><text x="849" y="314" class="port" text-anchor="end">Gi0/1</text><rect x="351" y="468" width="46.620000000000005" height="28" rx="3" fill="#061e32"/><text x="351" y="489" class="port" text-anchor="start">Gi2</text><rect x="381.3" y="631" width="65.7" height="28" rx="3" fill="#061e32"/><text x="447" y="652" class="port" text-anchor="end">Gi0/0</text><rect x="753" y="631" width="65.7" height="28" rx="3" fill="#061e32"/><text x="753" y="652" class="port" text-anchor="start">Gi0/1</text><rect x="783.3" y="468" width="65.7" height="28" rx="3" fill="#061e32"/><text x="849" y="489" class="port" text-anchor="end">Gi0/0</text><text x="600" y="730" class="label" text-anchor="middle" style="font-size:20px">ISP-B / floating backup path</text><text x="70" y="799" class="note-heading" text-anchor="start">PROBE / 10.40.40.40</text><text x="70" y="829" class="small" text-anchor="start">The /32 route stays through R2 while its next hop resolves.</text><text x="70" y="856" class="small" text-anchor="start">Source: 10.100.1.1; probe frequency: 10 seconds.</text><text x="70" y="883" class="small" text-anchor="start">Threshold: 1000 ms; timeout: 2000 ms.</text><text x="634" y="799" class="note-heading" text-anchor="start">APPLICATION TEST / 10.40.40.41</text><text x="634" y="829" class="small" text-anchor="start">Track Up: R2 default (AD 1).</text><text x="634" y="856" class="small" text-anchor="start">Track Down: R3 floating default (AD 200).</text><text x="634" y="883" class="small" text-anchor="start">Temporary outage: R2 Gi0/1; R1 Gi1 stays up/up.</text><text x="70" y="941" class="small" text-anchor="start">Solid lines show the four saved physical links; colors distinguish the primary and backup provider paths.</text><text x="70" y="969" class="small" text-anchor="start">Probe and application addresses serve different purposes. Timing and interruption guarantees are not implied.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="1020" width="1200" height="62" fill="#101e30"/>
-<path d="M0 1021H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="1039" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="1039" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="1039" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="1057" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1197" viewBox="0 0 1120 1197" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">IP SLA with tracked WAN failover</title>
+<desc id="diagram-desc">A pinned ICMP probe watches ISP-A while Track 10 controls the branch default route to the separate application test address. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="1197" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  18 IP SLA</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">IP SLA with tracked WAN failover</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">A pinned ICMP probe watches ISP-A while Track 10 controls the branch default route to the separate application test address.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Primary and pinned probe</text>
+<rect x="244" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="255" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Floating backup</text>
+<rect x="385" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="396" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Test loopbacks</text>
+<polyline points="170,439 170,343 538,343 538,327" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,439 170,343 538,343 538,327" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="439" r="3.5" fill="#9ccbfa"/>
+<circle cx="538" cy="327" r="3.5" fill="#9ccbfa"/>
+<polyline points="582,327 582,423 950,423 950,439" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,327 582,423 950,423 950,439" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="327" r="3.5" fill="#9ccbfa"/>
+<circle cx="950" cy="439" r="3.5" fill="#9ccbfa"/>
+<polyline points="170,620 170,716 538,716 538,732" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,620 170,716 538,716 538,732" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="620" r="3.5" fill="#f5bc75"/>
+<circle cx="538" cy="732" r="3.5" fill="#f5bc75"/>
+<polyline points="582,732 582,636 950,636 950,620" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="582,732 582,636 950,636 950,620" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="582" cy="732" r="3.5" fill="#f5bc75"/>
+<circle cx="950" cy="620" r="3.5" fill="#f5bc75"/>
+<rect x="303.5" y="331" width="101" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="348" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi1 ↔ Gi0/0</text>
+<rect x="709.0" y="411" width="114" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="428" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/1</text>
+<rect x="302.5" y="704" width="103" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="354" y="721" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi2 ↔ Gi0/0</text>
+<rect x="708.0" y="624" width="116" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="766" y="641" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi0/1 ↔ Gi0/0</text>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-ISP-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Primary WAN provider</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.24.24.1/30</text>
+</g>
+<g transform="translate(58 439)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-BRANCH</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">SLA and route tracking</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.12.12.1/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.13.1/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.100.1.1/32</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Track</text>
+<text x="76" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10 · Primary default</text>
+</g>
+<g transform="translate(838 439)">
+<rect x="0" y="0" width="224" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="155" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-TARGET</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Probe and service targets</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.24.24.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.34.2/30</text>
+<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0 · Probe</text>
+<text x="105" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.40.40.40/32</text>
+<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo1 · Test</text>
+<text x="89" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.40.40.41/32</text>
+</g>
+<g transform="translate(448 732)">
+<rect x="0" y="0" width="224" height="137" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="111" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-ISP-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Backup WAN provider</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.13.13.2/30</text>
+<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
+<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.34.34.1/30</text>
+</g>
+<text x="32" y="941" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="941" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="959" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="982" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="982" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="996" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1019" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Baseline</text>
+<text x="344" y="1019" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SLA 10 reported OK at 3 ms. Track 10 was Up, and the primary default had distance 1.</text>
+<rect x="32" y="1035" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1058" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Remote outage</text>
+<text x="344" y="1058" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Track went Down with R1 Gi1 up/up. The backup at distance 200 carried a 5/5 ping.</text>
+<rect x="32" y="1074" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="1097" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Recovery</text>
+<text x="344" y="1097" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Track returned Up. The restored default and traceroute selected ISP-A.</text>
+<text x="44" y="1137" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">Recovery evidence retained route and traceroute output. There was no recovery ping or measured failover interval.</text>
+<text x="32" y="1167" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="1167" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

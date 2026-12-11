@@ -1,30 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 862" role="img" aria-labelledby="title desc" width="1200" height="862">
-<title id="title">21 / Access Control Lists</title>
-<desc id="desc">Four-node, three-link ACL lab. CLIENT-A eth0 at 10.10.10.25/24 connects to R1-ACL Gi1 at 10.10.10.1. CLIENT-B eth0 at 10.20.20.25/24 connects to R1 Gi2 at 10.20.20.1. R1 Gi3 at 172.16.40.1 connects to APP-SERVER eth0 at 172.16.40.10/24. The USERS-TO-SERVER extended ACL is attached outbound on Gi3. Final rules deny client TCP destination port 22 and UDP destination port 5300 to the server, then permit other IPv4 traffic. Diagram derived from the saved CML configuration; it is not a runtime capture. TCP 443 was tested with Netcat, not HTTPS or TLS.</desc>
-<style>
-svg {background:#061e32;font-family:Arial,Helvetica,sans-serif}
-.bg {fill:#061e32} .card {fill:#102d43;stroke:#527084;stroke-width:1.5}
-text {fill:#f3f7fa} .heading {font-size:31px;font-weight:700}
-.subtitle {font-size:21px;fill:#b9cfdf} .device {font-size:24px;font-weight:700}
-.label {font-size:20px} .small {font-size:18px;fill:#c0d3df}
-.port {font-size:19px;fill:#c0d3df} .cyan {stroke:#63ceda} .gold {stroke:#e5bb6d}
-.link {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.accent {stroke-width:3;fill:none} .note {fill:#0c273c;stroke:#456276;stroke-width:1}
-.note-heading {font-size:20px;font-weight:700;fill:#e5bb6d}
-</style><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#e5bb6d" stroke-width="1.5"/></marker></defs>
-<rect class="bg" width="1200" height="800"/>
-<text x="48" y="58" class="heading">21 / ACCESS CONTROL LISTS</text>
-<text x="48" y="95" class="subtitle">Two client networks · one server-facing policy</text>
-<polyline points="328,255 405,255 405,335 485,335" class="link cyan"/>
-<polyline points="328,515 405,515 405,435 485,435" class="link cyan"/>
-<path d="M735 385H895" class="link gold" marker-end="url(#arrow)"/>
-<rect x="48" y="165" width="280" height="180" rx="12" class="card"/><path d="M66 166H310" class="accent cyan"/><text x="188.0" y="203" class="device" text-anchor="middle">CLIENT-A</text><text x="188.0" y="239" class="label" text-anchor="middle">Alpine Desktop</text><text x="188.0" y="268" class="label" text-anchor="middle">10.10.10.25/24</text><text x="188.0" y="297" class="label" text-anchor="middle">Gateway: 10.10.10.1</text><rect x="48" y="425" width="280" height="180" rx="12" class="card"/><path d="M66 426H310" class="accent cyan"/><text x="188.0" y="463" class="device" text-anchor="middle">CLIENT-B</text><text x="188.0" y="499" class="label" text-anchor="middle">Alpine Desktop</text><text x="188.0" y="528" class="label" text-anchor="middle">10.20.20.25/24</text><text x="188.0" y="557" class="label" text-anchor="middle">Gateway: 10.20.20.1</text><rect x="485" y="285" width="250" height="200" rx="12" class="card"/><path d="M503 286H717" class="accent cyan"/><text x="610.0" y="323" class="device" text-anchor="middle">R1-ACL</text><text x="610.0" y="359" class="label" text-anchor="middle">CSR1000v</text><text x="610.0" y="388" class="label" text-anchor="middle">IOS XE 17.3.2</text><text x="610.0" y="417" class="label" text-anchor="middle">Gi1 / Gi2 / Gi3</text><text x="610.0" y="446" class="label" text-anchor="middle">Gateways: subnet .1</text><rect x="895" y="285" width="257" height="200" rx="12" class="card"/><path d="M913 286H1134" class="accent cyan"/><text x="1023.5" y="323" class="device" text-anchor="middle">APP-SERVER</text><text x="1023.5" y="359" class="label" text-anchor="middle">Alpine Desktop</text><text x="1023.5" y="388" class="label" text-anchor="middle">172.16.40.10/24</text><text x="1023.5" y="417" class="label" text-anchor="middle">Gateway:</text><text x="1023.5" y="446" class="label" text-anchor="middle">172.16.40.1</text><text x="342" y="237" class="port" text-anchor="start">eth0</text><text x="342" y="543" class="port" text-anchor="start">eth0</text><text x="463" y="318" class="port" text-anchor="end">Gi1</text><text x="463" y="462" class="port" text-anchor="end">Gi2</text><text x="751" y="366" class="port" text-anchor="start">Gi3</text><text x="878" y="366" class="port" text-anchor="end">eth0</text><text x="815" y="327" class="small" text-anchor="middle">172.16.40.0/24</text><rect x="758" y="410" width="114" height="62" rx="7" class="note"/><text x="815" y="435" class="small" text-anchor="middle">ACL check</text><text x="815" y="459" class="small" text-anchor="middle">Gi3 OUT</text><text x="48" y="636" class="subtitle" text-anchor="start">Final attachment: USERS-TO-SERVER outbound on Gi3</text><rect x="48" y="663" width="1104" height="104" rx="10" class="note"/><text x="70" y="694" class="note-heading" text-anchor="start">FINAL POLICY</text><text x="245" y="694" class="small" text-anchor="start">Deny client TCP 22 and UDP 5300 to 172.16.40.10; permit other IPv4.</text><text x="70" y="725" class="small" text-anchor="start">TCP 443 used Netcat connection testing; no HTTPS/TLS service validation is claimed.</text><text x="70" y="750" class="small" text-anchor="start">Wiring and final attachment from the saved CML export; diagram is not a runtime capture.</text>
-<g aria-label="ENCOR  /  TOPOLOGY ILLUSTRATION" pointer-events="none">
-<rect x="0" y="800" width="1200" height="62" fill="#101e30"/>
-<path d="M0 801H1200" fill="none" stroke="#344b61" stroke-width="1"/>
-<rect x="32" y="819" width="7" height="24" rx="2" fill="#9ccbfa"/>
-<rect x="47" y="819" width="7" height="24" rx="2" fill="#f5bc75"/>
-<rect x="62" y="819" width="7" height="24" rx="2" fill="#8bdeb9"/>
-<text x="88" y="837" style="font: 700 15px Segoe UI, Arial, sans-serif; letter-spacing: .5px; fill: #aec4d6">ENCOR  /  TOPOLOGY ILLUSTRATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="975" viewBox="0 0 1120 975" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Outbound ACL and service reachability</title>
+<desc id="diagram-desc">A single outbound ACL on R1 Gi3 filters packets from two client networks toward the application test host. The verification panel summarizes recorded evidence.</desc>
+<rect x="0" y="0" width="1120" height="975" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  21 ACCESS CONTROL LISTS</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Outbound ACL and service reachability</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">A single outbound ACL on R1 Gi3 filters packets from two client networks toward the application test host.</text>
+<rect x="32" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="43" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Client networks</text>
+<rect x="170" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="181" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Filtered server egress</text>
+<rect x="347" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="358" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Test endpoint</text>
+<polyline points="282,305 448,305" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="282,305 448,305" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="282" cy="305" r="3.5" fill="#9ccbfa"/>
+<circle cx="448" cy="305" r="3.5" fill="#9ccbfa"/>
+<polyline points="170,532 170,436 560,436 560,420" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="170,532 170,436 560,436 560,420" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="532" r="3.5" fill="#9ccbfa"/>
+<circle cx="560" cy="420" r="3.5" fill="#9ccbfa"/>
+<polyline points="672,305 838,305" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="672,305 838,305" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672" cy="305" r="3.5" fill="#f5bc75"/>
+<circle cx="838" cy="305" r="3.5" fill="#f5bc75"/>
+<rect x="318.5" y="293" width="93" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="310" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">eth0 ↔ Gi1</text>
+<rect x="317.0" y="424" width="96" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="365" y="441" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">eth0 ↔ Gi2</text>
+<rect x="689.0" y="293" width="132" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
+<text x="755" y="310" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">Gi3 OUT ↔ eth0</text>
+<g transform="translate(58 190)">
+<rect x="0" y="0" width="224" height="230" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="204" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">CLIENT-A</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Client subnet A</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.25/24</text>
+</g>
+<g transform="translate(448 190)">
+<rect x="0" y="0" width="224" height="230" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="204" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-ACL</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">Outbound ACL</text>
+<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">enforcement</text>
+<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi1</text>
+<text x="76" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.1/24</text>
+<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi2</text>
+<text x="76" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.1/24</text>
+<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi3</text>
+<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.40.1/24</text>
+<text x="18" y="181" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi3 OUT</text>
+<text x="18" y="203" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">USERS-TO-SERVER</text>
+</g>
+<g transform="translate(838 190)">
+<rect x="0" y="0" width="224" height="230" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="204" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">APP-SERVER</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">Transport test host</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.40.10/24</text>
+</g>
+<g transform="translate(58 532)">
+<rect x="0" y="0" width="224" height="115" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="1" y="13" width="4" height="89" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">CLIENT-B</text>
+<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">Client subnet B</text>
+<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">eth0</text>
+<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.20.20.25/24</text>
+</g>
+<text x="32" y="719" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="719" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="737" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="760" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="344" y="760" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
+<rect x="32" y="774" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="797" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Final policy (saved)</text>
+<text x="344" y="797" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Gi3 OUT denies TCP 22 and UDP 5300 to 172.16.40.10 from both client networks.</text>
+<rect x="32" y="813" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="836" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Regression (reported)</text>
+<text x="344" y="836" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SSH was denied from both clients. ICMP and TCP 443 remained reachable.</text>
+<rect x="32" y="852" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="875" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Counters (reported)</text>
+<text x="344" y="875" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Matching totals came from the handoff, without per-test deltas or raw output.</text>
+<text x="44" y="915" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">TCP 443 tested transport connectivity through Netcat. HTTPS or TLS was outside the lab evidence.</text>
+<text x="32" y="945" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
+<a href="verification/README.md"><text x="172" y="945" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

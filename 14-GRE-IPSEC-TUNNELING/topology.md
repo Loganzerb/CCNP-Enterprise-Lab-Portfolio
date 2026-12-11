@@ -1,8 +1,8 @@
 # Topology — one WAN, two VPN implementations
 
-![Shared VPN topology](topology-vti.svg)
+![IKEv2 VTI across the shared VPN topology](topology-vti.svg)
 
-[Original topology PNG](topology-vti.png)
+[Topology PNG](topology-vti.png)
 
 ## Addressing and roles
 
@@ -32,4 +32,4 @@ The designs were tested sequentially, using the same Tunnel0 addresses. In the c
 
 VTI OSPF process 10 runs in area 0 across 172.16.13.0/30, with router IDs 1.1.1.1 and 3.3.3.3. Each loopback is configured with a /24 mask but advertised as an OSPF /32 host route.
 
-[Saved VTI configuration](configs/vti.md) · [Classic topology illustration](topology.png) · [Packet flow](operation.md) · [Overview](README.md)
+[Saved VTI configuration](configs/vti.md) · [Classic GRE/IPsec SVG](topology.svg) · [Classic GRE/IPsec PNG](topology.png) · [Packet flow](operation.md) · [Overview](README.md)
