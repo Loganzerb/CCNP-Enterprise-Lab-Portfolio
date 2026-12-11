@@ -1,0 +1,246 @@
+{
+  "title": "Enterprise WAN QoS",
+  "subtitle": "Classification, marking and hierarchical shaping on the preferred WAN path",
+  "kicker": "NOVEMBER 23 CML CHECKPOINT",
+  "domains": [
+    {
+      "box": [
+        32,
+        144,
+        598,
+        457
+      ],
+      "labels": [
+        [
+          52,
+          174,
+          "ENTERPRISE & CLIENT LAN",
+          "start",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "box": [
+        810,
+        144,
+        278,
+        457
+      ],
+      "labels": [
+        [
+          830,
+          174,
+          "PROVIDERS & SERVER LAN",
+          "start",
+          "amber"
+        ]
+      ]
+    }
+  ],
+  "devices": {
+    "PC-CLIENT": [
+      57,
+      204,
+      198,
+      "Traffic generator"
+    ],
+    "R1-CORE": [
+      57,
+      365,
+      198,
+      "Client gateway"
+    ],
+    "R2-EDGE-A": [
+      400,
+      365,
+      198,
+      "QoS enforcement"
+    ],
+    "R3-EDGE-B": [
+      400,
+      515,
+      198,
+      "Alternate edge"
+    ],
+    "R4-ISP-A": [
+      845,
+      365,
+      198,
+      "Server gateway"
+    ],
+    "R5-ISP-B": [
+      845,
+      515,
+      198,
+      "Alternate transit"
+    ],
+    "PC-SERVER": [
+      845,
+      204,
+      198,
+      "Traffic receiver"
+    ]
+  },
+  "routes": [
+    {
+      "from": "PC-CLIENT eth0",
+      "to": "R1-CORE Gi0/0",
+      "path": "M156 270 V365",
+      "labels": [
+        [
+          172,
+          320,
+          "10.20.10.0/24",
+          "start",
+          "text"
+        ]
+      ]
+    },
+    {
+      "from": "R1-CORE Gi0/1",
+      "to": "R2-EDGE-A Gi0/0",
+      "path": "M255 398 H400",
+      "labels": [
+        [
+          327.5,
+          386,
+          "10.20.12.0/30",
+          "middle",
+          "text"
+        ],
+        [
+          327.5,
+          424,
+          "Static · AD 1",
+          "middle",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "from": "R1-CORE Gi0/2",
+      "to": "R3-EDGE-B Gi0/0",
+      "path": "M156 431 V548 H400",
+      "labels": [
+        [
+          268,
+          536,
+          "10.20.13.0/30",
+          "middle",
+          "text"
+        ],
+        [
+          268,
+          574,
+          "Floating · AD 10",
+          "middle",
+          "amber"
+        ]
+      ]
+    },
+    {
+      "from": "R2-EDGE-A Gi0/1",
+      "to": "R4-ISP-A Gi0/0",
+      "path": "M598 398 H845",
+      "labels": [
+        [
+          720,
+          386,
+          "198.51.100.0/30",
+          "middle",
+          "text"
+        ],
+        [
+          720,
+          424,
+          "2 Mbps shaper",
+          "middle",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "from": "R3-EDGE-B Gi0/1",
+      "to": "R5-ISP-B Gi0/0",
+      "path": "M598 548 H845",
+      "labels": [
+        [
+          720,
+          536,
+          "203.0.113.0/30",
+          "middle",
+          "text"
+        ]
+      ]
+    },
+    {
+      "from": "R4-ISP-A Gi0/1",
+      "to": "R5-ISP-B Gi0/1",
+      "path": "M944 431 V515",
+      "labels": [
+        [
+          960,
+          480,
+          "192.0.2.0/30",
+          "start",
+          "text"
+        ]
+      ]
+    },
+    {
+      "from": "R4-ISP-A Gi0/2",
+      "to": "PC-SERVER eth0",
+      "path": "M944 365 V270",
+      "labels": [
+        [
+          928,
+          320,
+          "10.20.40.0/24",
+          "end",
+          "text"
+        ]
+      ]
+    }
+  ],
+  "legend_y": 632,
+  "legend": [
+    [
+      32,
+      "blue",
+      "Preferred WAN path",
+      false
+    ],
+    [
+      349,
+      "amber",
+      "Configured floating WAN path",
+      false
+    ],
+    [
+      786,
+      "green",
+      "Endpoint LANs",
+      false
+    ]
+  ],
+  "verification": [
+    [
+      "Ingress marking",
+      "895 EF and 2,041 AF21 marks"
+    ],
+    [
+      "Temporary ingress policer",
+      "932 drops matched 932 lost datagrams"
+    ],
+    [
+      "Hierarchical QoS",
+      "2 Mbps parent target captured"
+    ],
+    [
+      "AF21 recovery",
+      "+2,391 ingress and egress business matches"
+    ]
+  ],
+  "verification_kicker": "CAPTURED LAB RESULTS"
+}

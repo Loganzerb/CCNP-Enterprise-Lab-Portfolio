@@ -19,21 +19,11 @@ The linked pages distinguish selected terminal excerpts from the associated lab 
 
 ## Lab design
 
-![Seven-device static WAN topology with the primary path through R2 and R4, the floating path through R3 and R5, and R2's marking and QoS policy inset](topology.svg)
+![Seven-device static WAN with a preferred path through QoS edge R2, a configured floating path through R3 and R5, and captured QoS results](topology.svg)
 
-![Blue, amber and green portfolio palette](../../assets/topology-palette.svg)
+[Topology PNG](topology.png) · [Addressing, static routes and saved QoS policy](topology.md) · [Verification evidence and limits](verification/README.md)
 
-Independent engineering illustration based on the saved CML topology. [Topology PNG](topology.png) · [Labeled topology and interface tables](topology.md)
-
-`PC-CLIENT → R1-CORE → R2-EDGE-A → R4-ISP-A → PC-SERVER` is the preferred forward path. A floating static route points R1 toward R3-EDGE-B and R5-ISP-B, which reach the server via R4. R2's policy covers the primary forward path.
-
-| Policy stage | Final saved setting on R2-EDGE-A |
-|---|---|
-| `Gi0/0` input `MARK-IN` | For PC-CLIENT to PC-SERVER, the UDP/5001 selector sets EF (46) and the TCP/5002 selector sets AF21 (18). The default class sets CS0. |
-| `Gi0/1` output `WAN-SHAPE` | The parent configures a 2,000,000-bps aggregate shaping target and invokes `WAN-OUT`. |
-| Child `WAN-OUT` | EF uses `priority 1200`, AF21 uses `bandwidth 300`, and other traffic falls into `class-default`. The `priority` and `bandwidth` values are in kbps. |
-
-The completed configuration retains the hierarchical policy and AF21 marking. The temporary ingress policer and AF31 fault belong to earlier test phases. [Policy walkthrough](operation.md) · [Static routes and implementation excerpts](configs/README.md)
+R2 classifies and marks client traffic on the preferred path and schedules it beneath a configured 2 Mbps parent shaper. The floating path reaches the server through R3, R5 and R4, bypassing R2. The completed configuration retains AF21 marking and the hierarchical policy. The temporary ingress policer and AF31 fault were earlier test phases. [Policy walkthrough](operation.md) · [Implementation excerpts](configs/README.md)
 
 ## Study and reproduction
 

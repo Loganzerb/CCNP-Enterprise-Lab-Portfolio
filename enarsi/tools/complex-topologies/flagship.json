@@ -1,0 +1,390 @@
+{
+  "title": "Integrated Enterprise Network",
+  "subtitle": "Dual-stack campus, redundant routed edges and a protected branch overlay",
+  "kicker": "DECEMBER 5 CML CHECKPOINT",
+  "description": "Ten devices and fourteen physical Ethernet links span the dual-stack campus, enterprise core and edges, branch, and simulated ISP. Dashed amber identifies the R2 to R4 GRE/IPsec overlay. Both physical static Port-channel1 members are shown. Six results summarize recorded lab sessions. The engineering companion contains complete addressing, saved policies and verification limits.",
+  "domains": [
+    {
+      "box": [
+        32,
+        143,
+        1056,
+        255
+      ],
+      "labels": [
+        [
+          52,
+          172,
+          "CAMPUS SWITCHING",
+          "start",
+          "blue"
+        ],
+        [
+          1068,
+          172,
+          "VLAN 10 · 10.30.10.0/24 · HSRP / VRRP",
+          "end",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "box": [
+        32,
+        407,
+        1056,
+        118
+      ],
+      "labels": [
+        [
+          214,
+          432,
+          "ENTERPRISE ROUTING · AS 65000",
+          "start",
+          "green",
+          18
+        ],
+        [
+          904,
+          432,
+          "OSPFv2/v3 · iBGP full mesh",
+          "end",
+          "green"
+        ]
+      ]
+    },
+    {
+      "box": [
+        32,
+        534,
+        1056,
+        250
+      ],
+      "labels": [
+        [
+          560,
+          561,
+          "BRANCH & SIMULATED ISP",
+          "middle",
+          "green"
+        ]
+      ]
+    }
+  ],
+  "devices": {
+    "SW1-DIST-A": [
+      90,
+      194,
+      198,
+      "Distribution A"
+    ],
+    "SW2-DIST-B": [
+      832,
+      194,
+      198,
+      "Distribution B"
+    ],
+    "PC1-CLIENT": [
+      250,
+      314,
+      175,
+      "Campus client"
+    ],
+    "SW3-ACCESS": [
+      466,
+      314,
+      188,
+      "Campus access"
+    ],
+    "R2-EDGE-A": [
+      90,
+      449,
+      198,
+      "Area 10 ABR"
+    ],
+    "R1-CORE": [
+      461,
+      449,
+      198,
+      "Core · FHRP"
+    ],
+    "R3-EDGE-B": [
+      832,
+      449,
+      198,
+      "Area 20 ABR"
+    ],
+    "R4-BRANCH": [
+      90,
+      624,
+      198,
+      "AS 65100 · VRF-Lite"
+    ],
+    "R5-ISP": [
+      832,
+      624,
+      198,
+      "AS 65200 · ISP"
+    ],
+    "PC2-SERVER": [
+      90,
+      706,
+      198,
+      "Branch server"
+    ]
+  },
+  "routes": [
+    {
+      "from": "SW1-DIST-A Gi0/0",
+      "to": "SW2-DIST-B Gi0/0",
+      "path": "M288 218 H832",
+      "description": "Static Po1 member"
+    },
+    {
+      "from": "SW1-DIST-A Gi0/1",
+      "to": "SW2-DIST-B Gi0/1",
+      "path": "M288 240 H832",
+      "description": "Static Po1 member"
+    },
+    {
+      "from": "SW1-DIST-A Gi0/2",
+      "to": "SW3-ACCESS Gi0/0",
+      "path": "M253 260 V293 H514 V314",
+      "description": "DTP desirable on SW1"
+    },
+    {
+      "from": "SW2-DIST-B Gi0/2",
+      "to": "SW3-ACCESS Gi0/1",
+      "path": "M867 260 V293 H606 V314",
+      "description": "Static 802.1Q trunk"
+    },
+    {
+      "from": "SW1-DIST-A Gi0/3",
+      "to": "R2-EDGE-A Gi0/0",
+      "path": "M189 260 V449",
+      "description": "VLAN 10 access"
+    },
+    {
+      "from": "SW2-DIST-B Gi0/3",
+      "to": "R3-EDGE-B Gi0/0",
+      "path": "M931 260 V449",
+      "description": "VLAN 10 access"
+    },
+    {
+      "from": "SW3-ACCESS Gi0/2",
+      "to": "R1-CORE Gi1",
+      "path": "M560 380 V449",
+      "description": "VLAN 10 access"
+    },
+    {
+      "from": "SW3-ACCESS Gi0/3",
+      "to": "PC1-CLIENT eth0",
+      "path": "M466 347 H425",
+      "description": "VLAN 10 access"
+    },
+    {
+      "from": "R2-EDGE-A Gi0/1",
+      "to": "R4-BRANCH Gi0/0",
+      "path": "M189 515 V624",
+      "description": "OSPF Area 10 · eBGP · GRE underlay"
+    },
+    {
+      "from": "R3-EDGE-B Gi0/1",
+      "to": "R5-ISP Gi0/0",
+      "path": "M931 515 V624",
+      "description": "OSPF Area 20 · eBGP"
+    },
+    {
+      "from": "R4-BRANCH Gi0/1",
+      "to": "R5-ISP Gi0/1",
+      "path": "M288 657 H832",
+      "description": "192.0.2.0/30 · outside both OSPF processes with no BGP peering"
+    },
+    {
+      "from": "R4-BRANCH Gi0/2",
+      "to": "PC2-SERVER eth0",
+      "path": "M189 690 V706",
+      "description": "Branch LAN · 10.30.40.0/24"
+    },
+    {
+      "from": "R1-CORE Gi2",
+      "to": "R2-EDGE-A Gi0/2",
+      "path": "M461 482 H288",
+      "description": "OSPF Area 0 · 10.30.12.0/30"
+    },
+    {
+      "from": "R1-CORE Gi3",
+      "to": "R3-EDGE-B Gi0/2",
+      "path": "M659 482 H832",
+      "description": "OSPF Area 0 · 10.30.13.0/30"
+    },
+    {
+      "from": "R2-EDGE-A Tunnel0",
+      "to": "R4-BRANCH Tunnel0",
+      "path": "M253 515 V624",
+      "description": "GRE/IPsec · 10.255.24.0/30"
+    }
+  ],
+  "labels": [
+    [
+      560,
+      207,
+      "Static Po1 · 2 members",
+      "middle",
+      "blue"
+    ],
+    [
+      363,
+      282,
+      "DTP trunk",
+      "middle",
+      "blue"
+    ],
+    [
+      757,
+      282,
+      "802.1Q trunk",
+      "middle",
+      "blue"
+    ],
+    [
+      374.5,
+      470,
+      "Area 0",
+      "middle",
+      "green"
+    ],
+    [
+      374.5,
+      506,
+      "10.30.12.0/30",
+      "middle",
+      "text"
+    ],
+    [
+      745.5,
+      470,
+      "Area 0",
+      "middle",
+      "green"
+    ],
+    [
+      745.5,
+      506,
+      "10.30.13.0/30",
+      "middle",
+      "text"
+    ],
+    [
+      172,
+      575,
+      "Area 10 · eBGP",
+      "end",
+      "green"
+    ],
+    [
+      172,
+      599,
+      "198.51.100.0/30",
+      "end",
+      "text"
+    ],
+    [
+      269,
+      575,
+      "Tunnel0 · GRE/IPsec",
+      "start",
+      "amber"
+    ],
+    [
+      269,
+      599,
+      "10.255.24.0/30",
+      "start",
+      "text"
+    ],
+    [
+      949,
+      575,
+      "Area 20 · eBGP",
+      "start",
+      "green"
+    ],
+    [
+      949,
+      599,
+      "203.0.113.0/30",
+      "start",
+      "text"
+    ],
+    [
+      560,
+      645,
+      "192.0.2.0/30",
+      "middle",
+      "text"
+    ],
+    [
+      560,
+      682,
+      "Outside OSPF",
+      "middle",
+      "green"
+    ],
+    [
+      306,
+      745,
+      "Branch LAN · 10.30.40.0/24",
+      "start",
+      "green"
+    ]
+  ],
+  "legend_y": 813,
+  "legend": [
+    [
+      52,
+      "blue",
+      "Campus Ethernet",
+      false
+    ],
+    [
+      390,
+      "green",
+      "Routed Ethernet",
+      false
+    ],
+    [
+      733,
+      "amber",
+      "Protected GRE overlay",
+      true
+    ]
+  ],
+  "verification": [
+    [
+      "First-hop redundancy",
+      "Both tested IPv4 VIPs reachable after failover"
+    ],
+    [
+      "Dual-stack OSPF",
+      "PC1 → PC2 · 5/5 IPv4 and 5/5 IPv6"
+    ],
+    [
+      "Protected GRE",
+      "5/5 replies · 5 encryptions and 5 decryptions"
+    ],
+    [
+      "IP SLA route recovery",
+      "15/15 across primary, backup and restored primary"
+    ],
+    [
+      "Local VRF isolation",
+      "5/5 in each VRF · 0/5 in global"
+    ],
+    [
+      "Control-plane policing",
+      "50 conformed · 50 dropped · separate transit 5/5"
+    ]
+  ],
+  "verification_kicker": "RECORDED LAB SESSIONS"
+}

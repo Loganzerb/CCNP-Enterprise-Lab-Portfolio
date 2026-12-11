@@ -1,0 +1,43 @@
+{
+  "title": "Integrated Enterprise Network",
+  "subtitle": "Two campus VLANs share redundant gateways to a simulated ISP",
+  "kicker": "LAB 19A · SAVED CML TOPOLOGY",
+  "domains": [
+    {"box":[32,143,278,438],"labels":[[52,172,"CAMPUS SWITCHING","start","green"],[52,535,"VLAN 10 · 10.10.10.0/24","start","green"],[52,560,"VLAN 20 · 10.10.20.0/24","start","green"]]},
+    {"box":[319,143,474,438],"labels":[[339,172,"REDUNDANT GATEWAYS","start","amber"],[339,197,"Independent PAT","start","amber"]]},
+    {"box":[802,143,286,438],"labels":[[822,172,"SIMULATED PROVIDER","start","blue"],[822,197,"OSPFv2 · Area 0","start","blue"]]}
+  ],
+  "devices": {
+    "R1-CLIENT": [63,201,218,"Campus client"],
+    "SW1-ACCESS": [63,318,218,"Campus access"],
+    "SW2-DIST": [63,435,218,"Rapid PVST+ root"],
+    "R2-GW-A": [516,231,204,"Preferred gateway"],
+    "R3-GW-B": [516,422,204,"Standby gateway"],
+    "R4-ISP": [853,326,204,"203.0.113.100/32"]
+  },
+  "routes": [
+    {"from":"R1-CLIENT Gi0/0","to":"SW1-ACCESS Gi0/0","path":"M172 267 V318","labels":[[187,300,"802.1Q","start","green"]]},
+    {"from":"SW1-ACCESS Gi0/2","to":"SW2-DIST Gi0/2","path":"M152 384 V435","labels":[[138,415,"LACP Po1","end","green"]]},
+    {"from":"SW1-ACCESS Gi0/3","to":"SW2-DIST Gi0/3","path":"M186 384 V435","labels":[[200,415,"2 members","start","green"]]},
+    {"from":"SW2-DIST Gi0/0","to":"R2-GW-A Gi0/0","path":"M281 452 H361 V264 H516","labels":[[438,252,"802.1Q","middle","green"]]},
+    {"from":"SW2-DIST Gi0/1","to":"R3-GW-B Gi0/0","path":"M281 484 H427 V455 H516","labels":[[471,443,"802.1Q","middle","green"]]},
+    {"from":"R2-GW-A Gi0/1","to":"R4-ISP Gi0/0","path":"M720 264 H923 V326","labels":[[879,252,"172.16.24.0/30","middle","text"]]},
+    {"from":"R3-GW-B Gi0/1","to":"R4-ISP Gi0/1","path":"M720 455 H985 V392","labels":[[879,480,"172.16.34.0/30","middle","text"]]},
+    {"from":"R2-GW-A HSRPv2","to":"R3-GW-B HSRPv2","path":"M618 297 V422","labels":[[634,354,"HSRPv2","start","amber"],[634,378,"Groups 10 and 20","start","amber"]]}
+  ],
+  "legend_y": 612,
+  "legend": [
+    [52,"green","802.1Q and LACP",false],
+    [401,"amber","HSRPv2 gateway group",true],
+    [785,"blue","OSPF Area 0",false]
+  ],
+  "verification": [
+    ["Campus switching","Po1 operational · SW2 was Rapid PVST+ root"],
+    ["OSPF adjacency and route","Both gateways FULL with R4 · test /32 learned"],
+    ["VLAN 10 HSRPv2","Group 10 active role moved R2 → R3 → R2"],
+    ["New-flow PAT","New traffic translated on both gateways"],
+    ["VLAN 10 ingress policy","Five USERS-FILTER denies per gateway"],
+    ["Separate VLAN 20 test","Reachability and PAT with temporary host route"]
+  ],
+  "verification_kicker": "REPORTED LAB OBSERVATIONS"
+}

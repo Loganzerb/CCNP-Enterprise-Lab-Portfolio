@@ -1,6 +1,6 @@
 # Lab 19A topology
 
-The diagram depicts the six nodes and seven physical links in the saved CML checkpoint. The two access-to-distribution links operate as one logical trunk when LACP converges. R2 and R3 are on the same two campus VLANs and use separate routed links to the same simulated ISP.
+The [topology illustration](README.md#lab-design) shows six devices and seven physical links from the saved CML checkpoint. The two access-to-distribution links operate as one logical trunk when LACP converges. The dashed HSRPv2 overlay represents gateway roles on shared VLANs 10 and 20. Each gateway has its own routed link to the simulated ISP.
 
 ```mermaid
 flowchart LR
@@ -65,5 +65,21 @@ Every switch trunk and Port-channel1 allows VLANs 10 and 20. The CML graph has n
 | Simulated external endpoint | R4-ISP | Loopback0 | `203.0.113.100/32` |
 
 R2, R3, and R4 use OSPF process 10 with router IDs `2.2.2.2`, `3.3.3.3`, and `4.4.4.4`. OSPF participation is enabled on the two point-to-point physical links and R4’s loopback through interface configuration. The saved R1 default next hop is `10.10.10.1`.
+
+## Saved campus and gateway design
+
+| Segment or policy | Saved behavior |
+|---|---|
+| Campus trunks and spanning tree | The 802.1Q trunks and Po1 carry VLANs 10 and 20. SW1 and SW2 use Gi0/2 and Gi0/3 as separate active LACP members. SW2 has Rapid PVST+ priority 4096 for both VLANs. SW1 uses 8192. |
+| First-hop routing | HSRPv2 group 10 uses VIP `10.10.10.1` and group 20 uses `10.10.20.1`. R2 has priority 110 and R3 has priority 100. Preemption is configured on both gateways for both groups. |
+| Provider routing | OSPFv2 process 10 in Area 0 connects each gateway to R4 on a dedicated point-to-point subnet. R4 advertises its test loopback. Campus subinterfaces do not participate in OSPF. |
+| PAT selection | Standard ACL 10 includes both campus subnets. Each gateway overloads its own Gi0/1 address and maintains its own dynamic PAT state. |
+| VLAN 10 ingress filter | `USERS-FILTER` is applied inbound on Gi0/0.10 on both gateways. It denies VLAN 10 ICMP echo requests to `203.0.113.100` and permits other IP traffic. VLAN 20 uses Gi0/0.20 without this filter. |
+
+## Evidence and limits
+
+The original handoff reports that Po1 operated on both switches, SW2 was the Rapid PVST+ root, and both gateways formed FULL adjacencies with R4 and learned its test loopback. HSRPv2 group 10 moved from R2 to R3 and returned to R2 through preemption. In separate permitted VLAN 10 PAT tests, new flows translated to `172.16.24.1` on R2 and `172.16.34.1` on R3. Separate filter tests reported five denies on each gateway. The VLAN 20 test used a temporary host route and reported permitted reachability and PAT. The saved checkpoint omits that temporary route. [Verification matrix](verification/README.md)
+
+Raw captures and the runtime VLAN database were unavailable. Fresh CML import, boot and replay, transition timing, packet loss, session continuity, independent VLAN 20 failover, and a WAN-only failure remain unverified. The saved configuration uses one distribution switch and one simulated ISP. There is no HSRP upstream tracking or NAT state synchronization. [Evidence scope](scope.md) · [Design limits and lessons](lessons-learned.md)
 
 [Overview](README.md) · [Operation](operation.md) · [Configurations](configs/README.md) · [Verification](verification/README.md)

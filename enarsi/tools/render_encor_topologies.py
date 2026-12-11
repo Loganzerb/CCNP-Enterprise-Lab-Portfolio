@@ -12,11 +12,11 @@ from pathlib import Path
 import struct
 from urllib.parse import quote
 
+from render_architecture_topologies import ACCENTS, architecture_diagram
 from render_topologies import CHECK_TEXT, COLOR, FONT, MARGIN, WIDTH, label, rect
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ACCENTS = {"blue": "OSPF", "amber": "focus", "green": "EIGRP", "neutral": "muted"}
 CARD_WIDTH = 224
 COLUMN_PITCH = 390
 ROW_GAP = 112
@@ -253,53 +253,6 @@ def draw_links(links, nodes, boxes, width, top, bottom, measure, sides):
     return drawing + captions, overflow
 
 
-def design_table(section, width, y, measure):
-    """Show saved interface and policy details that would crowd the topology."""
-    headers, rows = section["columns"], section["rows"]
-    if not headers or not rows or any(len(row) != len(headers) for row in rows):
-        raise ValueError(f"Invalid design table: {section['title']}")
-    available = width - 2 * MARGIN
-    minimums, preferred = [], []
-    for index, (header, *values) in enumerate(zip(headers, *rows, strict=True)):
-        weight = 600 if index == 0 else 400
-        minimums.append(max(
-            [measure(word, 15, 600) for word in header.split()]
-            + [measure(word, 16, weight) for value in values for word in value.split()]
-        ) + 34)
-        preferred.append(max(measure(header, 15, 600),
-                             *(measure(value, 16, weight) for value in values)) + 34)
-    remaining = available - sum(minimums)
-    if remaining < 0:
-        raise ValueError(f"Design table columns cannot fit: {section['title']}")
-    expansion = [target - minimum for target, minimum in zip(preferred, minimums, strict=True)]
-    need = sum(expansion)
-    if remaining >= need:
-        column_widths = [target + (remaining - need) / len(headers) for target in preferred]
-    else:
-        column_widths = [minimum + remaining * extra / need
-                         for minimum, extra in zip(minimums, expansion, strict=True)]
-    elements = [label(MARGIN, y, section["title"], 22, "white", 600)]
-    y += 17
-    for index, row in enumerate([headers, *rows]):
-        size = 15 if index == 0 else 16
-        cells = []
-        x = MARGIN + 16
-        for column, (value, column_width) in enumerate(zip(row, column_widths, strict=True)):
-            weight = 600 if index == 0 or column == 0 else 400
-            lines = wrap(value, column_width - 32, size, weight, measure)
-            cells.append((x, weight, lines))
-            x += column_width
-        height = 13 + 24 * max(len(lines) for _, _, lines in cells)
-        fill = "header" if index == 0 else ("card" if index % 2 else "alternate")
-        elements.append(rect(MARGIN, y, available, height, fill, 4 if index == 0 else 0))
-        for x, weight, lines in cells:
-            elements.extend(label(round(x, 2), y + 23 + 24 * line, text, size,
-                                  "muted" if index == 0 else "white", weight)
-                            for line, text in enumerate(lines))
-        y += height + 2
-    return elements, y
-
-
 def evidence_panel(data, width, y, measure):
     available = width - MARGIN * 2
     split = MARGIN + round(available * 0.28)
@@ -329,10 +282,6 @@ def evidence_panel(data, width, y, measure):
             y += 23
         y += 6
 
-    for section in data.get("sections", []):
-        table, y = design_table(section, width, y + 43, measure)
-        elements.extend(table)
-
     y += 25
     elements.append(label(MARGIN, y, "Source documents", 15, "muted", 600))
     source_x = MARGIN + 140
@@ -349,7 +298,19 @@ def evidence_panel(data, width, y, measure):
     return elements, source_baseline + 30
 
 
-def diagram(data, measure):
+def diagram(data, measure=None):
+    if not data["sources"] or any(not (ROOT / path).is_file() for path in data["sources"]):
+        raise ValueError("Repository source files are required")
+    complexity = data.get("complexity", "intermediate")
+    if complexity == "complex":
+        layout_path = Path(__file__).with_name("complex-topologies") / data["complex_layout"]
+        return architecture_diagram(data, json.loads(layout_path.read_text(encoding="utf-8")))
+    if complexity not in ("simple", "intermediate"):
+        raise ValueError(f"Unknown topology complexity: {complexity}")
+    if data.get("sections"):
+        raise ValueError("Place engineering tables in linked Markdown")
+    if measure is None:
+        raise ValueError("Simple and intermediate SVG generation requires browser font measurement")
     nodes = {node["id"]: node for node in data["nodes"]}
     positions = [tuple(node["at"]) for node in nodes.values()]
     if not positions or len(nodes) != len(data["nodes"]) or len(set(positions)) != len(positions):
@@ -362,8 +323,8 @@ def diagram(data, measure):
            or any(side not in ("N", "E", "S", "W") for side in pair)
            for number, pair in sides.items()):
         raise ValueError("Port sides must identify a link and two card edges")
-    if not data["evidence"] or not data["sources"] or any(not (ROOT / p).is_file() for p in data["sources"]):
-        raise ValueError("Recorded evidence and repository source files are required")
+    if not data["evidence"]:
+        raise ValueError("Recorded evidence is required")
 
     cols, rows = (max(items) + 1 for items in zip(*positions))
     layout = data.get("layout", {})
@@ -441,8 +402,6 @@ def diagram(data, measure):
 
 
 def main():
-    from playwright.sync_api import sync_playwright
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("figures", nargs="*", help="Repository-relative SVG paths (default: all)")
     browser_options = parser.add_mutually_exclusive_group()
@@ -452,12 +411,27 @@ def main():
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--preview", type=Path, help="Save 840 px README previews without changing the artwork")
     output.add_argument("--check", action="store_true", help="Require existing SVG and 2× PNG to match")
+    output.add_argument("--check-svg", action="store_true", help="Check complex SVGs without starting a browser")
     options = parser.parse_args()
     data = [item for path in options.data or [Path(__file__).with_name("encor-topology-data.json")]
             for item in json.loads(path.read_text(encoding="utf-8"))]
     figures = {item["svg"]: item for item in data}
     if set(options.figures) - figures.keys() or len(figures) != len(data):
         parser.error("Unknown figure requested or duplicate figure metadata")
+    if options.check_svg:
+        complex_figures = [name for name, item in figures.items() if item.get("complexity") == "complex"]
+        for name in options.figures or sorted(complex_figures):
+            try:
+                svg, _, _ = diagram(figures[name])
+                if (ROOT / name).read_text(encoding="utf-8") != svg:
+                    raise ValueError("Generated SVG differs from the saved export")
+            except ValueError as error:
+                parser.exit(1, f"{name}: {error}\n")
+            print(f"{name}: SVG matches")
+        return
+
+    from playwright.sync_api import sync_playwright
+
     if options.preview:
         options.preview.mkdir(parents=True, exist_ok=True)
 
@@ -496,7 +470,8 @@ def main():
                         "width": width, "height": height, "deviceScaleFactor": scale, "mobile": False,
                     })
                 page.set_content(body + svg + "</body>")
-                if problems := page.evaluate(CHECK_TEXT):
+                check_text = f"({CHECK_TEXT})(true)" if item.get("complexity") == "complex" else CHECK_TEXT
+                if problems := page.evaluate(check_text):
                     raise ValueError("; ".join(problems))
                 if options.preview:
                     page.add_style_tag(content="svg { width: 840px; height: auto; display: block; }")

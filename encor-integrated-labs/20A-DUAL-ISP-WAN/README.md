@@ -15,11 +15,9 @@ I configured an enterprise core to monitor an ISP-A loopback with IP SLA and tra
 
 ![Lab 20A topology with two VLANs, OSPF transit links, two BGP providers, and the IP SLA-tracked default route](topology.svg)
 
-![Blue, amber and green portfolio palette](../../assets/topology-palette.svg)
-
 This independently authored engineering diagram represents the saved CML topology.
 
-[Port map and topology diagram](topology.md) · [Topology PNG](topology.png) · [Selected implementation settings](configs/README.md)
+[Addressing, routing policy and evidence](topology.md) · [Topology PNG](topology.png) · [Selected implementation settings](configs/README.md) · [Verification evidence](verification/README.md)
 
 Five Cisco IOSv routers form the WAN in Cisco Modeling Labs. R1-CORE connects to R2-EDGE-A and R3-EDGE-B in the AS 65000 enterprise. R2 peers with R4-ISP-A in AS 65100, and R3 peers with R5-ISP-B in AS 65200. The saved topology also includes an inter-provider link, an access switch, and two desktop endpoints. The documented outage test focuses on the five routers.
 

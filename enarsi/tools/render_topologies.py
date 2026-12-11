@@ -8,9 +8,6 @@ import json
 from pathlib import Path
 import re
 
-from playwright.sync_api import sync_playwright
-import yaml
-
 
 ENARSI = Path(__file__).resolve().parents[1]
 WIDTH = 1120
@@ -272,6 +269,8 @@ def draw_links(positions, width, height, nodes, links, notes):
 
 
 def diagram(folder, metadata, measure):
+    import yaml
+
     readme = (folder / "README.md").read_text(encoding="utf-8")
     verification = (folder / "verification.md").read_text(encoding="utf-8")
     headers, rows = read_table(verification, metadata)
@@ -326,9 +325,26 @@ def diagram(folder, metadata, measure):
 
 
 CHECK_TEXT = """
-() => {
+(inkOnly = false) => {
+    const canvas = inkOnly ? document.createElement('canvas').getContext('2d') : null;
+
+    function textBox(node) {
+        if (!canvas) return node.getBBox();
+        // Font line boxes include leading. For close-spaced labels, measure the visible glyphs.
+        const style = getComputedStyle(node);
+        canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        canvas.textAlign = {start: 'left', middle: 'center', end: 'right'}[style.textAnchor];
+        const metrics = canvas.measureText(node.textContent);
+        return {
+            x: node.x.baseVal.getItem(0).value - metrics.actualBoundingBoxLeft,
+            y: node.y.baseVal.getItem(0).value - metrics.actualBoundingBoxAscent,
+            width: metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight,
+            height: metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent,
+        };
+    }
+
     const boxes = [...document.querySelectorAll('svg text')].map(node => {
-        const {x, y, width, height} = node.getBBox();
+        const {x, y, width, height} = textBox(node);
         const matrix = node.getCTM();
         const start = new DOMPoint(x, y).matrixTransform(matrix);
         const end = new DOMPoint(x + width, y + height).matrixTransform(matrix);
@@ -353,6 +369,8 @@ CHECK_TEXT = """
 
 
 def main():
+    from playwright.sync_api import sync_playwright
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("drills", nargs="*", help="Drill IDs (default: all completed drill folders)")
     parser.add_argument("--browser", help="Path to Chromium or Chrome (default: Playwright Chromium)")

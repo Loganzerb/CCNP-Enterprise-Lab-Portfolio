@@ -1,206 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1978" viewBox="0 0 1120 1978" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">Integrated enterprise network</title>
-<desc id="diagram-desc">A two-VLAN campus reaches a simulated ISP through redundant HSRPv2 gateways with independent PAT. The verification panel summarizes recorded evidence.</desc>
-<rect x="0" y="0" width="1120" height="1978" rx="0" fill="#101e30" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="855" viewBox="0 0 1120 855" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Integrated Enterprise Network</title>
+<desc id="diagram-desc">A two-VLAN campus reaches a simulated ISP through redundant HSRPv2 gateways with independent PAT. See the companion for evidence scope.</desc>
+<rect x="0" y="0" width="1120" height="855" rx="0" fill="#101e30" stroke="none"/>
 <g font-family="Segoe UI, Arial, sans-serif">
-<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  INTEGRATED LAB 19A</text>
-<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">TOPOLOGY ILLUSTRATION</text>
-<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">Integrated enterprise network</text>
-<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">A two-VLAN campus reaches a simulated ISP through redundant HSRPv2 gateways with independent PAT.</text>
-<rect x="32" y="142" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="43" y="155" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">802.1Q and LACP campus links</text>
-<rect x="272" y="142" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="283" y="155" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">HSRPv2 gateways</text>
-<rect x="425" y="142" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="436" y="155" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF 10 · Area 0 provider links</text>
-<path d="M664 149h21" stroke="#aec4d6" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="691" y="155" font-size="15" font-weight="400" fill="#aec4d6" text-anchor="start">Logical connection</text>
-<polyline points="288,296 442,296" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="288,296 442,296" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="288" cy="296" r="3.5" fill="#8bdeb9"/>
-<circle cx="442" cy="296" r="3.5" fill="#8bdeb9"/>
-<polyline points="678,274 832,274" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="678,274 832,274" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="678" cy="274" r="3.5" fill="#8bdeb9"/>
-<circle cx="832" cy="274" r="3.5" fill="#8bdeb9"/>
-<polyline points="678,317 832,317" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="678,317 832,317" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="678" cy="317" r="3.5" fill="#8bdeb9"/>
-<circle cx="832" cy="317" r="3.5" fill="#8bdeb9"/>
-<polyline points="928,401 928,505 170,505 170,521" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="928,401 928,505 170,505 170,521" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="928" cy="401" r="3.5" fill="#8bdeb9"/>
-<circle cx="170" cy="521" r="3.5" fill="#8bdeb9"/>
-<polyline points="972,401 972,505 950,505 950,521" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="972,401 972,505 950,505 950,521" fill="none" stroke="#8bdeb9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="972" cy="401" r="3.5" fill="#8bdeb9"/>
-<circle cx="950" cy="521" r="3.5" fill="#8bdeb9"/>
-<polyline points="170,747 170,851 538,851 538,867" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="170,747 170,851 538,851 538,867" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="170" cy="747" r="3.5" fill="#9ccbfa"/>
-<circle cx="538" cy="867" r="3.5" fill="#9ccbfa"/>
-<polyline points="950,747 950,851 582,851 582,867" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="950,747 950,851 582,851 582,867" fill="none" stroke="#9ccbfa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="950" cy="747" r="3.5" fill="#9ccbfa"/>
-<circle cx="582" cy="867" r="3.5" fill="#9ccbfa"/>
-<polyline points="288,634 832,634" fill="none" stroke="#101e30" stroke-width="8" stroke-linejoin="round"/>
-<polyline points="288,634 832,634" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
-<circle cx="288" cy="634" r="3.5" fill="#f5bc75"/>
-<circle cx="832" cy="634" r="3.5" fill="#f5bc75"/>
-<rect x="305.5" y="284" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="365" y="301" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/0 ↔ Gi0/0</text>
-<rect x="695.5" y="262" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="755" y="279" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/2 ↔ Gi0/2</text>
-<rect x="695.5" y="305" width="119" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="755" y="322" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/3 ↔ Gi0/3</text>
-<rect x="459.0" y="493" width="180" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="549" y="510" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">Gi0/0 ↔ Gi0/0 · 802.1Q</text>
-<rect x="980.5" y="441" width="33" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="997" y="458" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="middle">L5</text>
-<rect x="175.5" y="839" width="231" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="291" y="856" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/0 · 172.16.24.0/30</text>
-<rect x="715.0" y="839" width="228" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="829" y="856" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="middle">Gi0/1 ↔ Gi0/1 · 172.16.34.0/30</text>
-<rect x="459.0" y="622" width="202" height="24" rx="5" fill="#101e30" stroke="#344b61"/>
-<text x="560" y="639" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="middle">HSRPv2 groups 10 and 20</text>
-<g transform="translate(52 190)">
-<rect x="0" y="0" width="236" height="211" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="185" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CLIENT</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">IOSv · client simulator</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.10</text>
-<text x="84" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.10/24</text>
-<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.20</text>
-<text x="86" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.20.20/24</text>
-<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Default</text>
-<text x="78" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.1</text>
+<text x="32" y="39" font-size="16" font-weight="700" fill="#9ccbfa" text-anchor="start">ENCOR  /  INTEGRATED LAB 19A</text>
+<text x="1088" y="39" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="end">LAB 19A · SAVED CML TOPOLOGY</text>
+<text x="32" y="82" font-size="38" font-weight="700" fill="#f3f7fb" text-anchor="start">Integrated Enterprise Network</text>
+<text x="32" y="115" font-size="21" font-weight="400" fill="#d4e7f8" text-anchor="start">Two campus VLANs share redundant gateways to a simulated ISP</text>
+<rect x="32" y="143" width="278" height="438" rx="14" fill="#101e30" stroke="#344b61"/>
+<rect x="319" y="143" width="474" height="438" rx="14" fill="#101e30" stroke="#344b61"/>
+<rect x="802" y="143" width="286" height="438" rx="14" fill="#101e30" stroke="#344b61"/>
+<text x="52" y="172" font-size="19" font-weight="700" fill="#8bdeb9" text-anchor="start">CAMPUS SWITCHING</text>
+<text x="52" y="535" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 10 · 10.10.10.0/24</text>
+<text x="52" y="560" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">VLAN 20 · 10.10.20.0/24</text>
+<text x="339" y="172" font-size="19" font-weight="700" fill="#f5bc75" text-anchor="start">REDUNDANT GATEWAYS</text>
+<text x="339" y="197" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Independent PAT</text>
+<text x="822" y="172" font-size="19" font-weight="700" fill="#9ccbfa" text-anchor="start">SIMULATED PROVIDER</text>
+<text x="822" y="197" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPFv2 · Area 0</text>
+<g data-link="physical" data-from="R1-CLIENT Gi0/0" data-to="SW1-ACCESS Gi0/0">
+<title>R1-CLIENT Gi0/0 ↔ SW1-ACCESS Gi0/0 · Gi0/0 ↔ Gi0/0</title>
+<path d="M172 267 V318" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(442 190)">
-<rect x="0" y="0" width="236" height="211" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="185" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-ACCESS</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">IOSvL2 · campus access</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Client 802.1Q trunk</text>
-<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2–3</text>
-<text x="82" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 · LACP active</text>
-<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">STP priority</text>
-<text x="18" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">8192 · VLANs 10, 20</text>
+<g data-link="physical" data-from="SW1-ACCESS Gi0/2" data-to="SW2-DIST Gi0/2">
+<title>SW1-ACCESS Gi0/2 ↔ SW2-DIST Gi0/2 · Gi0/2 ↔ Gi0/2</title>
+<path d="M152 384 V435" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(832 190)">
-<rect x="0" y="0" width="236" height="211" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="185" rx="2" fill="#8bdeb9" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">SW2-DIST</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#8bdeb9" text-anchor="start">IOSvL2 · Rapid PVST+ root</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0–1</text>
-<text x="18" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Gateway 802.1Q trunks</text>
-<text x="18" y="140" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2–3</text>
-<text x="82" y="140" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 · LACP active</text>
-<text x="18" y="162" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">STP priority</text>
-<text x="18" y="184" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4096 · VLANs 10, 20</text>
+<g data-link="physical" data-from="SW1-ACCESS Gi0/3" data-to="SW2-DIST Gi0/3">
+<title>SW1-ACCESS Gi0/3 ↔ SW2-DIST Gi0/3 · Gi0/3 ↔ Gi0/3</title>
+<path d="M186 384 V435" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(52 521)">
-<rect x="0" y="0" width="236" height="226" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="200" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-GW-A</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">IOSv · preferred HSRP</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">gateway</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.10</text>
-<text x="84" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.2/24</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.20</text>
-<text x="86" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.20.2/24</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.24.1/30</text>
-<text x="18" y="181" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">HSRP priority</text>
-<text x="120" y="181" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">110 · preempt</text>
-<text x="18" y="203" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">OSPF router ID</text>
-<text x="130" y="203" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2</text>
+<g data-link="physical" data-from="SW2-DIST Gi0/0" data-to="R2-GW-A Gi0/0">
+<title>SW2-DIST Gi0/0 ↔ R2-GW-A Gi0/0 · Gi0/0 ↔ Gi0/0 · 802.1Q</title>
+<path d="M281 452 H361 V264 H516" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(832 521)">
-<rect x="0" y="0" width="236" height="226" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="200" rx="2" fill="#f5bc75" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-GW-B</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">IOSv · standby HSRP</text>
-<text x="18" y="85" font-size="16" font-weight="600" fill="#f5bc75" text-anchor="start">gateway</text>
-<text x="18" y="115" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.10</text>
-<text x="84" y="115" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.10.3/24</text>
-<text x="18" y="137" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0.20</text>
-<text x="86" y="137" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">10.10.20.3/24</text>
-<text x="18" y="159" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="159" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.34.1/30</text>
-<text x="18" y="181" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">HSRP priority</text>
-<text x="120" y="181" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">100 · preempt</text>
-<text x="18" y="203" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">OSPF router ID</text>
-<text x="130" y="203" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3</text>
+<g data-link="physical" data-from="SW2-DIST Gi0/1" data-to="R3-GW-B Gi0/0">
+<title>SW2-DIST Gi0/1 ↔ R3-GW-B Gi0/0 · Gi0/1 ↔ Gi0/0</title>
+<path d="M281 484 H427 V455 H516" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(442 867)">
-<rect x="0" y="0" width="236" height="181" rx="12" fill="#182c41" stroke="#344b61"/>
-<rect x="1" y="13" width="4" height="155" rx="2" fill="#9ccbfa" stroke="none"/>
-<text x="18" y="36" font-size="27" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-ISP</text>
-<text x="18" y="62" font-size="16" font-weight="600" fill="#9ccbfa" text-anchor="start">IOSv · simulated provider</text>
-<text x="18" y="92" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/0</text>
-<text x="76" y="92" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.24.2/30</text>
-<text x="18" y="114" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1</text>
-<text x="76" y="114" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.34.2/30</text>
-<text x="18" y="136" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
-<text x="76" y="136" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">203.0.113.100/32</text>
-<text x="18" y="158" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">OSPF router ID</text>
-<text x="130" y="158" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4.4.4.4</text>
+<g data-link="physical" data-from="R2-GW-A Gi0/1" data-to="R4-ISP Gi0/0">
+<title>R2-GW-A Gi0/1 ↔ R4-ISP Gi0/0 · Gi0/1 ↔ Gi0/0 · 172.16.24.0/30</title>
+<path d="M720 264 H923 V326" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="32" y="1120" font-size="18" font-weight="600" fill="#f3f7fb" text-anchor="start">Link labels</text>
-<text x="32" y="1146" font-size="16" font-weight="700" fill="#8bdeb9" text-anchor="start">L5</text>
-<text x="76" y="1146" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">SW2-DIST  ↔  R3-GW-B  ·  Gi0/1 ↔ Gi0/0</text>
-<text x="32" y="1183" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
-<text x="1088" y="1183" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
-<rect x="32" y="1201" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
-<text x="48" y="1224" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
-<text x="344" y="1224" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result or evidence status</text>
-<rect x="32" y="1238" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1261" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Campus switching</text>
-<text x="344" y="1261" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The handoff reports LACP Po1 operational on both switches and SW2 as Rapid PVST+ root.</text>
-<rect x="32" y="1277" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1300" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Upstream OSPF</text>
-<text x="344" y="1300" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Both gateways reportedly reached FULL with R4 and learned 203.0.113.100/32.</text>
-<rect x="32" y="1316" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1339" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">HSRP and PAT</text>
-<text x="344" y="1339" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Group 10 reportedly moved R2 → R3 → R2. In separate permitted tests, new traffic used PAT addresses</text>
-<text x="344" y="1363" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.24.1 on R2 and 172.16.34.1 on R3.</text>
-<rect x="32" y="1379" width="1056" height="37" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1402" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VLAN 10 ingress policy</text>
-<text x="344" y="1402" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Separate tests reportedly counted five USERS-FILTER denies on each gateway.</text>
-<rect x="32" y="1418" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1441" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Separate VLAN 20 test</text>
-<text x="344" y="1441" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">The handoff reports permitted reachability and PAT during a temporary host-route test. The saved</text>
-<text x="344" y="1465" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">checkpoint omits that route.</text>
-<text x="44" y="1505" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The handoff supplies reported outcomes. Raw captures and the runtime VLAN database were unavailable. Fresh CML replay, transition timing,</text>
-<text x="44" y="1528" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">packet loss, session continuity, independent VLAN 20 failover, and WAN-only failure remain unverified.</text>
-<text x="32" y="1576" font-size="22" font-weight="600" fill="#f3f7fb" text-anchor="start">Saved campus and gateway design</text>
-<rect x="32" y="1593" width="1056" height="61" rx="4" fill="#243b50" stroke="none"/>
-<text x="48" y="1616" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Segment or</text>
-<text x="48" y="1640" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">policy</text>
-<text x="193.33" y="1616" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Saved configuration</text>
-<rect x="32" y="1656" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1679" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VLAN 10 USERS</text>
-<text x="193.33" y="1679" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">10.10.10.0/24 · HSRPv2 group 10 VIP 10.10.10.1/24.</text>
-<rect x="32" y="1695" width="1056" height="61" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1718" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">VLAN 20</text>
-<text x="48" y="1742" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">SERVERS</text>
-<text x="193.33" y="1718" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">10.10.20.0/24 · HSRPv2 group 20 VIP 10.10.20.1/24.</text>
-<rect x="32" y="1758" width="1056" height="37" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1781" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Campus trunks</text>
-<text x="193.33" y="1781" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">802.1Q carries both VLANs. Po1 uses Gi0/2 and Gi0/3 as distinct active LACP members on both switches.</text>
-<rect x="32" y="1797" width="1056" height="61" rx="0" fill="#1d3247" stroke="none"/>
-<text x="48" y="1820" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">Provider</text>
-<text x="48" y="1844" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">routing</text>
-<text x="193.33" y="1820" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">OSPFv2 10 Area 0 runs on both point-to-point provider links and R4 Lo0.</text>
-<rect x="32" y="1860" width="1056" height="61" rx="0" fill="#182c41" stroke="none"/>
-<text x="48" y="1883" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">PAT and ACL</text>
-<text x="193.33" y="1883" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Both gateways overload their local Gi0/1 with independent PAT state. USERS-FILTER denies VLAN 10 echo to 203.0.113.100</text>
-<text x="193.33" y="1907" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">inbound on Gi0/0.10. VLAN 20 has no attached filter.</text>
-<text x="32" y="1948" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
-<a href="topology.md"><text x="172" y="1948" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
-<a href="configs/README.md"><text x="283" y="1948" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">configs/README.md</text></a>
-<a href="verification/README.md"><text x="446" y="1948" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
-<a href="scope.md"><text x="634" y="1948" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">scope.md</text></a>
+<g data-link="physical" data-from="R3-GW-B Gi0/1" data-to="R4-ISP Gi0/1">
+<title>R3-GW-B Gi0/1 ↔ R4-ISP Gi0/1 · Gi0/1 ↔ Gi0/1 · 172.16.34.0/30</title>
+<path d="M720 455 H985 V392" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g data-link="logical" data-from="R2-GW-A HSRPv2" data-to="R3-GW-B HSRPv2">
+<title>R2-GW-A HSRPv2 ↔ R3-GW-B HSRPv2 · HSRPv2 groups 10 and 20</title>
+<path d="M618 297 V422" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+</g>
+<text x="187" y="300" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">802.1Q</text>
+<text x="138" y="415" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="end">LACP Po1</text>
+<text x="200" y="415" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">2 members</text>
+<text x="438" y="252" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="middle">802.1Q</text>
+<text x="471" y="443" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="middle">802.1Q</text>
+<text x="879" y="252" font-size="18" font-weight="600" fill="#d4e7f8" text-anchor="middle">172.16.24.0/30</text>
+<text x="879" y="480" font-size="18" font-weight="600" fill="#d4e7f8" text-anchor="middle">172.16.34.0/30</text>
+<text x="634" y="354" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">HSRPv2</text>
+<text x="634" y="378" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Groups 10 and 20</text>
+<g data-device="R1-CLIENT">
+<rect x="63" y="201" width="218" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="64" y="211" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="79" y="230" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CLIENT</text>
+<text x="79" y="254" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus client</text>
+</g>
+<g data-device="SW1-ACCESS">
+<rect x="63" y="318" width="218" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="64" y="328" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="79" y="347" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">SW1-ACCESS</text>
+<text x="79" y="371" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">Campus access</text>
+</g>
+<g data-device="SW2-DIST">
+<rect x="63" y="435" width="218" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="64" y="445" width="4" height="46" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="79" y="464" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">SW2-DIST</text>
+<text x="79" y="488" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">Rapid PVST+ root</text>
+</g>
+<g data-device="R2-GW-A">
+<rect x="516" y="231" width="204" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="517" y="241" width="4" height="46" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="532" y="260" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-GW-A</text>
+<text x="532" y="284" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Preferred gateway</text>
+</g>
+<g data-device="R3-GW-B">
+<rect x="516" y="422" width="204" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="517" y="432" width="4" height="46" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="532" y="451" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-GW-B</text>
+<text x="532" y="475" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">Standby gateway</text>
+</g>
+<g data-device="R4-ISP">
+<rect x="853" y="326" width="204" height="66" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="854" y="336" width="4" height="46" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="869" y="355" font-size="23" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-ISP</text>
+<text x="869" y="379" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">203.0.113.100/32</text>
+</g>
+<path d="M52 606 H90" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="612" font-size="18" font-weight="600" fill="#8bdeb9" text-anchor="start">802.1Q and LACP</text>
+<path d="M401 606 H439" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<text x="451" y="612" font-size="18" font-weight="600" fill="#f5bc75" text-anchor="start">HSRPv2 gateway group</text>
+<path d="M785 606 H823" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="835" y="612" font-size="18" font-weight="600" fill="#9ccbfa" text-anchor="start">OSPF Area 0</text>
+<rect x="32" y="636" width="1056" height="196" rx="12" fill="#182c41" stroke="#344b61"/>
+<rect x="33" y="637" width="1054" height="35" rx="10" fill="#243b50" stroke="none"/>
+<text x="51" y="661" font-size="22" font-weight="700" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1069" y="660" font-size="16" font-weight="700" fill="#aec4d6" text-anchor="end">REPORTED LAB OBSERVATIONS</text>
+<rect x="33" y="723" width="1054" height="50" rx="0" fill="#1d3247" stroke="none"/>
+<path d="M560 673 V830" fill="none" stroke="#344b61" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="694" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Campus switching</text>
+<text x="51" y="716" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Po1 operational · SW2 was Rapid PVST+ root</text>
+<text x="578" y="694" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">OSPF adjacency and route</text>
+<text x="578" y="716" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Both gateways FULL with R4 · test /32 learned</text>
+<text x="51" y="744" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">VLAN 10 HSRPv2</text>
+<text x="51" y="766" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Group 10 active role moved R2 → R3 → R2</text>
+<text x="578" y="744" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">New-flow PAT</text>
+<text x="578" y="766" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">New traffic translated on both gateways</text>
+<text x="51" y="794" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">VLAN 10 ingress policy</text>
+<text x="51" y="816" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Five USERS-FILTER denies per gateway</text>
+<text x="578" y="794" font-size="20" font-weight="700" fill="#f3f7fb" text-anchor="start">Separate VLAN 20 test</text>
+<text x="578" y="816" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Reachability and PAT with temporary host route</text>
 </g>
 </svg>
