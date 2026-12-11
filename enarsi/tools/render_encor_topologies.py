@@ -37,36 +37,37 @@ def wrap(text, width, size, weight, measure):
     return lines + [line]
 
 
-def card_content(node, measure):
+def card_content(node, measure, card_width):
     x, y = 18, 0
+    content_width = card_width - 2 * x
     color = ACCENTS[node["accent"]]
     name = node["id"]
-    size = next((size for size in (27, 24, 21, 19, 17) if measure(name, size, 700) <= 188), None)
+    size = next((size for size in (27, 24, 21, 19, 17) if measure(name, size, 700) <= content_width), None)
     elements = []
     if size:
         elements.append(label(x, 36, name, size, "white", 700))
         y = 62
     else:
-        lines = wrap(name.replace("-", "- "), 188, 19, 700, measure)
+        lines = wrap(name.replace("-", "- "), content_width, 19, 700, measure)
         for row, line in enumerate(lines):
             elements.append(label(x, 32 + row * 24, line.replace("- ", "-"), 19, "white", 700))
         y = 32 + len(lines) * 24
-    for line in wrap(node["role"], 188, 16, 600, measure):
+    for line in wrap(node["role"], content_width, 16, 600, measure):
         elements.append(label(x, y, line, 16, color, 600))
         y += 23
     y += 7
     for field, value in node.get("details", []):
         field_width = measure(field, 15, 600)
-        if field_width + measure(value, 15, 400) <= 177:
+        if field_width + measure(value, 15, 400) <= content_width - 11:
             elements.append(label(x, y, field, 15, "muted", 600))
             elements.append(label(x + max(58, field_width + 10), y, value, 15))
-            if measure(value, 15, 400) + max(58, field_width + 10) > 188:
+            if measure(value, 15, 400) + max(58, field_width + 10) > content_width:
                 elements[-1] = label(x + field_width + 10, y, value, 15)
             y += 22
         else:
             elements.append(label(x, y, field, 15, "muted", 600))
             y += 22
-            for line in wrap(value, 188, 15, 400, measure):
+            for line in wrap(value, content_width, 15, 400, measure):
                 elements.append(label(x, y, line, 15))
                 y += 22
             y += 4
@@ -94,12 +95,12 @@ def port_sides(a, b):
     return ("E", "W") if left < right else ("W", "E")
 
 
-def graph_ports(nodes, boxes, links):
+def graph_ports(nodes, boxes, links, sides):
     # Allocate a separate side slot for each incident edge. The opposite position
     # orders the ports at forks so that adjoining wires fan out directly.
     incidents = defaultdict(list)
     for index, (a, b, *_) in enumerate(links):
-        sa, sb = port_sides(nodes[a]["at"], nodes[b]["at"])
+        sa, sb = sides.get(index + 1) or port_sides(nodes[a]["at"], nodes[b]["at"])
         for side, local, remote, endpoint in ((sa, a, b, 0), (sb, b, a, 1)):
             col, row = nodes[remote]["at"]
             incidents[local, side].append((col if side in "NS" else row, index, endpoint))
@@ -206,8 +207,8 @@ def chip_positions(wire, width):
                 yield cx, cy
 
 
-def draw_links(links, nodes, boxes, width, top, bottom, measure):
-    ports = graph_ports(nodes, boxes, links)
+def draw_links(links, nodes, boxes, width, top, bottom, measure, sides):
+    ports = graph_ports(nodes, boxes, links, sides)
     grid = routing_grid(boxes, ports, width, top, bottom)
     obstacles = [(x - 8, y - 8, r + 8, b + 8) for x, y, r, b in boxes.values()]
     wires = {}
@@ -252,6 +253,53 @@ def draw_links(links, nodes, boxes, width, top, bottom, measure):
     return drawing + captions, overflow
 
 
+def design_table(section, width, y, measure):
+    """Show saved interface and policy details that would crowd the topology."""
+    headers, rows = section["columns"], section["rows"]
+    if not headers or not rows or any(len(row) != len(headers) for row in rows):
+        raise ValueError(f"Invalid design table: {section['title']}")
+    available = width - 2 * MARGIN
+    minimums, preferred = [], []
+    for index, (header, *values) in enumerate(zip(headers, *rows, strict=True)):
+        weight = 600 if index == 0 else 400
+        minimums.append(max(
+            [measure(word, 15, 600) for word in header.split()]
+            + [measure(word, 16, weight) for value in values for word in value.split()]
+        ) + 34)
+        preferred.append(max(measure(header, 15, 600),
+                             *(measure(value, 16, weight) for value in values)) + 34)
+    remaining = available - sum(minimums)
+    if remaining < 0:
+        raise ValueError(f"Design table columns cannot fit: {section['title']}")
+    expansion = [target - minimum for target, minimum in zip(preferred, minimums, strict=True)]
+    need = sum(expansion)
+    if remaining >= need:
+        column_widths = [target + (remaining - need) / len(headers) for target in preferred]
+    else:
+        column_widths = [minimum + remaining * extra / need
+                         for minimum, extra in zip(minimums, expansion, strict=True)]
+    elements = [label(MARGIN, y, section["title"], 22, "white", 600)]
+    y += 17
+    for index, row in enumerate([headers, *rows]):
+        size = 15 if index == 0 else 16
+        cells = []
+        x = MARGIN + 16
+        for column, (value, column_width) in enumerate(zip(row, column_widths, strict=True)):
+            weight = 600 if index == 0 or column == 0 else 400
+            lines = wrap(value, column_width - 32, size, weight, measure)
+            cells.append((x, weight, lines))
+            x += column_width
+        height = 13 + 24 * max(len(lines) for _, _, lines in cells)
+        fill = "header" if index == 0 else ("card" if index % 2 else "alternate")
+        elements.append(rect(MARGIN, y, available, height, fill, 4 if index == 0 else 0))
+        for x, weight, lines in cells:
+            elements.extend(label(round(x, 2), y + 23 + 24 * line, text, size,
+                                  "muted" if index == 0 else "white", weight)
+                            for line, text in enumerate(lines))
+        y += height + 2
+    return elements, y
+
+
 def evidence_panel(data, width, y, measure):
     available = width - MARGIN * 2
     split = MARGIN + round(available * 0.28)
@@ -281,6 +329,10 @@ def evidence_panel(data, width, y, measure):
             y += 23
         y += 6
 
+    for section in data.get("sections", []):
+        table, y = design_table(section, width, y + 43, measure)
+        elements.extend(table)
+
     y += 25
     elements.append(label(MARGIN, y, "Source documents", 15, "muted", 600))
     source_x = MARGIN + 140
@@ -305,36 +357,44 @@ def diagram(data, measure):
     for a, b, caption, accent, *style in data["links"]:
         if a == b or a not in nodes or b not in nodes or accent not in ACCENTS or style not in ([], ["logical"]):
             raise ValueError(f"Invalid link {a}–{b}: {caption}")
+    sides = {int(number): pair for number, pair in data.get("link_ports", {}).items()}
+    if any(number < 1 or number > len(data["links"]) or len(pair) != 2
+           or any(side not in ("N", "E", "S", "W") for side in pair)
+           for number, pair in sides.items()):
+        raise ValueError("Port sides must identify a link and two card edges")
     if not data["evidence"] or not data["sources"] or any(not (ROOT / p).is_file() for p in data["sources"]):
         raise ValueError("Recorded evidence and repository source files are required")
 
     cols, rows = (max(items) + 1 for items in zip(*positions))
-    span = CARD_WIDTH + (cols - 1) * COLUMN_PITCH
+    layout = data.get("layout", {})
+    card_width = layout.get("card_width", CARD_WIDTH)
+    arrangement = layout.get("column_pitch", 600 if cols == 2 else COLUMN_PITCH)
+    row_gap = layout.get("row_gap", ROW_GAP)
+    if card_width < CARD_WIDTH or arrangement < card_width + 96 or row_gap < 74:
+        raise ValueError("Keep cards at least 224 px wide with room for links and labels")
+    span = card_width + (cols - 1) * arrangement
     width = max(WIDTH, span + 2 * (MARGIN + 20))
     row_start = 190
     boxes, contents = {}, {}
     summary = wrap(data["description"], width - 2 * MARGIN, 18, 400, measure)
     row_start += (len(summary) - 1) * 23
     center = (width - span) // 2
-    arrangement = COLUMN_PITCH if cols != 2 else 600
-    if cols == 2:
-        center = (width - CARD_WIDTH - arrangement) // 2
 
     for row in range(rows):
         tier = [node for node in nodes.values() if node["at"][1] == row]
         if not tier:
-            row_start += ROW_GAP // 2
+            row_start += row_gap // 2
             continue
-        contents.update((node["id"], card_content(node, measure)) for node in tier)
+        contents.update((node["id"], card_content(node, measure, card_width)) for node in tier)
         height = max(contents[node["id"]][2] for node in tier)
         for node in tier:
             x = center + arrangement * node["at"][0]
-            boxes[node["id"]] = x, row_start, x + CARD_WIDTH, row_start + height
-        row_start += height + ROW_GAP
+            boxes[node["id"]] = x, row_start, x + card_width, row_start + height
+        row_start += height + row_gap
 
     top = min(b[1] for b in boxes.values())
     bottom = max(b[3] for b in boxes.values())
-    links, overflow = draw_links(data["links"], nodes, boxes, width, top, bottom, measure)
+    links, overflow = draw_links(data["links"], nodes, boxes, width, top, bottom, measure, sides)
     cards = []
     for name, (x, y, right, lower) in boxes.items():
         color, content, _ = contents[name]

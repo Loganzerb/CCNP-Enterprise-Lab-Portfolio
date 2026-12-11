@@ -6,7 +6,7 @@
 
 [Topology PNG](topology.png) · [Project overview](README.md)
 
-The diagram and tables match the private December 5, 2026 final CML checkpoint. The ten device definitions, fourteen Ethernet port pairs and interface addressing match the December 3 checkpoint. Cyan shows physical Ethernet. Gold dashes show the logical GRE/IPsec overlay. The illustration also identifies the PC2 tracked host route and NetFlow export target retained on R1.
+The diagram and tables match the private December 5, 2026 final CML checkpoint. The ten device definitions, fourteen Ethernet port pairs and interface addressing match the December 3 checkpoint. Solid links show physical Ethernet. The dashed amber link shows the logical GRE/IPsec overlay. The illustration also identifies the PC2 tracked host route and NetFlow export target retained on R1.
 
 ## Device inventory
 
