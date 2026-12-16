@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="969" viewBox="0 0 1120 969" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise EIGRP troubleshooting</title>
+<desc id="desc">Eight IOSv routers share AS 100. R1 reaches R4 through both R2 and R3. See README for all endpoints.</desc>
+<rect x="0" y="0" width="1120" height="969" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI  /  04  EIGRP</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">CORRECTED TOPOLOGY ILLUSTRATION</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">EIGRP-Mega-Lab  |  Enterprise troubleshooting</text>
+<text x="32" y="116" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Eight IOSv routers share AS 100. R1 reaches R4 through both R2 and R3.</text>
+<text x="32" y="183" font-size="24" font-weight="700" fill="#9ccbfa" text-anchor="start">AS 100</text>
+<text x="32" y="211" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">Ports follow link order</text>
+<text x="32" y="235" font-size="16" font-weight="400" fill="#d4e7f8" text-anchor="start">Left to right or top to bottom</text>
+<path d="M496 204 H624" stroke="#9ccbfa" stroke-width="3"/>
+<text x="560" y="194" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.12.0.0/30</text>
+<text x="560" y="226" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/0 · Gi0/0</text>
+<path d="M412 246 V360" stroke="#9ccbfa" stroke-width="3"/>
+<text x="428" y="293" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.13.0.0/30</text>
+<text x="428" y="325" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1 · Gi0/0</text>
+<path d="M708 246 V360" stroke="#9ccbfa" stroke-width="3"/>
+<text x="724" y="293" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.24.0.0/30</text>
+<text x="724" y="325" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1 · Gi0/0</text>
+<path d="M496 402 H624" stroke="#9ccbfa" stroke-width="3"/>
+<text x="560" y="392" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.34.0.0/30</text>
+<text x="560" y="424" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 · Gi0/1</text>
+<path d="M200 402 H328" stroke="#9ccbfa" stroke-width="3"/>
+<text x="264" y="392" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.35.0.0/30</text>
+<text x="264" y="424" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/0 · Gi0/2</text>
+<path d="M792 402 H920" stroke="#9ccbfa" stroke-width="3"/>
+<text x="856" y="392" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.46.0.0/30</text>
+<text x="856" y="424" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/2 · Gi0/0</text>
+<path d="M792 204 H920" stroke="#9ccbfa" stroke-width="3"/>
+<text x="856" y="194" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.27.0.0/30</text>
+<text x="856" y="226" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/2 · Gi0/0</text>
+<path d="M708 444 V534" stroke="#9ccbfa" stroke-width="3"/>
+<text x="724" y="479" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.48.0.0/30</text>
+<text x="724" y="511" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/3 · Gi0/0</text>
+<rect x="328" y="162" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="329" y="174" width="4" height="60" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="342" y="197" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="342" y="223" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Unequal paths</text>
+<rect x="624" y="162" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="625" y="174" width="4" height="60" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="638" y="197" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-CORE</text>
+<text x="638" y="223" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Preferred path</text>
+<rect x="328" y="360" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="329" y="372" width="4" height="60" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="342" y="395" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-DIST</text>
+<text x="342" y="421" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Delay and summary</text>
+<rect x="624" y="360" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="625" y="372" width="4" height="60" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="638" y="395" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-DIST</text>
+<text x="638" y="421" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Named EIGRP</text>
+<rect x="32" y="360" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="33" y="372" width="4" height="60" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="46" y="395" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-BRANCH</text>
+<text x="46" y="421" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Stub export</text>
+<rect x="920" y="360" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="921" y="372" width="4" height="60" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="934" y="395" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R6-BRANCH</text>
+<text x="934" y="421" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">MD5 peer</text>
+<rect x="920" y="162" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="921" y="174" width="4" height="60" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="934" y="197" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R7-EDGE</text>
+<text x="934" y="223" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Outbound filter</text>
+<rect x="624" y="534" width="168" height="84" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="625" y="546" width="4" height="60" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="638" y="569" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R8-BRANCH</text>
+<text x="638" y="595" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Dual stack</text>
+<text x="32" y="525" font-size="16" font-weight="700" fill="#f5bc75" text-anchor="start">MEGA-07   /   4.4.4.4/32</text>
+<text x="32" y="558" font-size="20" font-weight="600" fill="#f3f7fb" text-anchor="start">R1 → R2 → R4</text>
+<text x="224" y="558" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">284192   ·   preferred</text>
+<text x="32" y="591" font-size="20" font-weight="600" fill="#f3f7fb" text-anchor="start">R1 → R3 → R4</text>
+<text x="224" y="591" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">514592   ·   alternate</text>
+<text x="32" y="679" font-size="24" font-weight="600" fill="#f3f7fb" text-anchor="start">Operational verification</text>
+<text x="1088" y="679" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">RECORDED PRACTICE RESULTS</text>
+<rect x="32" y="697" width="1056" height="34" rx="4" fill="#243b50" stroke="none"/>
+<text x="48" y="720" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Observer</text>
+<text x="300.67" y="720" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Check</text>
+<text x="621.33" y="720" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Recorded result</text>
+<rect x="32" y="734" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="757" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R3</text>
+<text x="300.67" y="757" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Stub route</text>
+<text x="621.33" y="757" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.31.50.0/24 via 10.35.0.2 · external</text>
+<rect x="32" y="771" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="794" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4</text>
+<text x="300.67" y="794" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">IPv4 adjacencies</text>
+<text x="621.33" y="794" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Four peers including R8 on Gi0/3</text>
+<rect x="32" y="808" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="831" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="300.67" y="831" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Summary</text>
+<text x="621.33" y="831" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">172.16.10.0/23 via 10.13.0.2</text>
+<rect x="32" y="845" width="1056" height="36" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="868" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R1</text>
+<text x="300.67" y="868" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Paths to 4.4.4.4/32</text>
+<text x="621.33" y="868" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">Via R2 and R3 · traffic shares 240 and 133</text>
+<rect x="32" y="882" width="1056" height="36" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="905" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">R4</text>
+<text x="300.67" y="905" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">IPv6 loopback</text>
+<text x="621.33" y="905" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">2001:DB8:8::1/128 via Gi0/3</text>
+<text x="32" y="944" font-size="14" font-weight="400" fill="#aec4d6" text-anchor="start">Source · verification.md</text>
+<rect x="440" y="931" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="451" y="944" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">Core</text>
+<rect x="540" y="931" width="4" height="15" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="551" y="944" font-size="14" font-weight="600" fill="#f5bc75" text-anchor="start">Distribution</text>
+<rect x="684" y="931" width="4" height="15" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="695" y="944" font-size="14" font-weight="600" fill="#8bdeb9" text-anchor="start">Branch / edge</text>
+<rect x="842" y="931" width="4" height="15" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="853" y="944" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">Physical link</text>
+</g>
+</svg>

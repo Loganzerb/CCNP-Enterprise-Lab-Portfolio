@@ -426,5 +426,102 @@
         "R4 to 172.16.30.1: 0/5 as intended"
       ]
     ]
+  },
+  "EIGRP-01": {
+    "description": "R2 restores the branch adjacency and learns both remote loopbacks.",
+    "investigation": "R2-DIST",
+    "verificationTable": "Check",
+    "eigrpOnly": true
+  },
+  "EIGRP-02": {
+    "description": "R3 advertises Loopback0 while both transit adjacencies stay up.",
+    "investigation": "R3-BRANCH",
+    "verificationTable": "Check",
+    "eigrpOnly": true
+  },
+  "EIGRP-Mega-Lab": {
+    "description": "Eight IOSv routers share AS 100. R1 reaches R4 through both R2 and R3.",
+    "enterprise": {
+      "R1-CORE": [
+        328,
+        162,
+        "Unequal paths",
+        "OSPF"
+      ],
+      "R2-CORE": [
+        624,
+        162,
+        "Preferred path",
+        "OSPF"
+      ],
+      "R3-DIST": [
+        328,
+        360,
+        "Delay and summary",
+        "focus"
+      ],
+      "R4-DIST": [
+        624,
+        360,
+        "Named EIGRP",
+        "focus"
+      ],
+      "R5-BRANCH": [
+        32,
+        360,
+        "Stub export",
+        "EIGRP"
+      ],
+      "R6-BRANCH": [
+        920,
+        360,
+        "MD5 peer",
+        "EIGRP"
+      ],
+      "R7-EDGE": [
+        920,
+        162,
+        "Outbound filter",
+        "EIGRP"
+      ],
+      "R8-BRANCH": [
+        624,
+        534,
+        "Dual stack",
+        "EIGRP"
+      ]
+    },
+    "columns": [
+      "Observer",
+      "Check",
+      "Recorded result"
+    ],
+    "rows": [
+      [
+        "R3",
+        "Stub route",
+        "172.31.50.0/24 via 10.35.0.2 · external"
+      ],
+      [
+        "R4",
+        "IPv4 adjacencies",
+        "Four peers including R8 on Gi0/3"
+      ],
+      [
+        "R1",
+        "Summary",
+        "172.16.10.0/23 via 10.13.0.2"
+      ],
+      [
+        "R1",
+        "Paths to 4.4.4.4/32",
+        "Via R2 and R3 · traffic shares 240 and 133"
+      ],
+      [
+        "R4",
+        "IPv6 loopback",
+        "2001:DB8:8::1/128 via Gi0/3"
+      ]
+    ]
   }
 }

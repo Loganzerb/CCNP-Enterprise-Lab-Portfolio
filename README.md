@@ -13,7 +13,7 @@ I built these labs to understand how networks behave when configurations change 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
-| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
+| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [EIGRP](enarsi/04-eigrp/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
 
 ### ENARSI performance dashboard
 
@@ -22,11 +22,13 @@ I built these labs to understand how networks behave when configurations change 
 | [01 — Routing Fundamentals](enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
 | [02 — Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
 | [03 — Redistribution](enarsi/03-redistribution/performance.md) | 9 | 130/135 | — |
-| **Overall** | **22** | **366/395 (92.7%)** | — |
+| **Sections 01–03** | **22** | **366/395 (92.7%)** | — |
 
 The cumulative lab score combines the first attempts from Sections 01 and 02 (236/260) and the nine graded redistribution drills (130/135). Sections 01 and 02 reached 260/260 after guided review. The [Section 03 dashboard](enarsi/03-redistribution/performance.md) records the standalone theory assessment separately.
 
-[Download the full Section 03 package](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip)
+[Section 04 — EIGRP](enarsi/04-eigrp/README.md) adds two standalone drills and ten tickets in one persistent eight-router lab. The [EIGRP dashboard](enarsi/04-eigrp/performance.md) keeps these results separate because 45 diagnosis and correction points remain ungraded.
+
+[Download Section 03](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](enarsi/04-eigrp/ENARSI-Section-04-EIGRP.zip)
 
 The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](enarsi/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
 
