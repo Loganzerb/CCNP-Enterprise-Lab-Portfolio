@@ -166,7 +166,7 @@ def read_table(verification, metadata):
     raise ValueError(f"Missing verification table: {metadata['verificationTable']}")
 
 
-def draw_table(y, headers, rows, measure):
+def draw_table(y, headers, rows, measure, legend=None):
     available = WIDTH - 2 * MARGIN
     if not rows or any(len(row) != len(headers) for row in rows):
         raise ValueError("Verification rows must match their column headers")
@@ -195,7 +195,7 @@ def draw_table(y, headers, rows, measure):
             x += width + space
     end = y + 18 + 37 * (len(rows) + 1)
     elements.append(label(MARGIN, end + 25, "Source · verification.md", 14, "muted"))
-    for x, title, color in (
+    for x, title, color in legend or (
         (630, "OSPF", "OSPF"),
         (704, "EIGRP", "EIGRP"),
         (782, "Investigation / redistribution boundary", "focus"),
@@ -268,6 +268,68 @@ def draw_links(positions, width, height, nodes, links, notes):
     return elements
 
 
+def enterprise_diagram(nodes, links, metadata, headers, rows, measure):
+    """Arrange the AS 100 core square and its four access links on a fixed grid."""
+    grid = metadata["enterprise"]
+    if grid.keys() != nodes.keys():
+        raise ValueError("Position every enterprise router")
+    legend = [(440, "Core", "OSPF"), (540, "Distribution", "focus"),
+              (684, "Branch / edge", "EIGRP"), (842, "Physical link", "OSPF")]
+    table, height = draw_table(679, headers, rows, measure, legend)
+    elements = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
+        f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title desc">',
+        '<title id="title">Enterprise EIGRP troubleshooting</title>',
+        f'<desc id="desc">{escape(metadata["description"])} See README for all endpoints.</desc>',
+        rect(0, 0, WIDTH, height, "background"),
+        f'<g font-family="{FONT}">',
+        label(32, 40, "ENARSI  /  04  EIGRP", 14, "OSPF", 700),
+        label(1088, 40, "CORRECTED TOPOLOGY ILLUSTRATION", 14, "muted", 600, "end"),
+        label(32, 83, "EIGRP-Mega-Lab  |  Enterprise troubleshooting", 31, "white", 700),
+        label(32, 116, metadata["description"], 18),
+        label(32, 183, "AS 100", 24, "OSPF", 700),
+        label(32, 211, "Ports follow link order", 16),
+        label(32, 235, "Left to right or top to bottom", 16),
+    ]
+    for a, pa, b, pb in links:
+        x, y = grid[a][:2]
+        u, v = grid[b][:2]
+        subnet = link_details(nodes[a], pa, nodes[b], pb)[0]
+        ports = f"{short_port(pa)} · {short_port(pb)}"
+        if y == v and x < u:
+            wire = f"M{x + 168} {y + 42} H{u}"
+            tx, ty, anchor = (x + 168 + u) // 2, y + 42, "middle"
+        elif x == u and y < v:
+            wire = f"M{x + 84} {y + 84} V{v}"
+            tx, ty, anchor = x + 100, (y + 84 + v) // 2, "start"
+        elif y == v and x > u:
+            wire = f"M{u + 168} {y + 42} H{x}"
+            tx, ty, anchor = (u + 168 + x) // 2, y + 42, "middle"
+            ports = f"{short_port(pb)} · {short_port(pa)}"
+        else:
+            raise ValueError(f"Unexpected enterprise link {a} to {b}")
+        elements.extend([
+            f'<path d="{wire}" stroke="{COLOR["OSPF"]}" stroke-width="3"/>',
+            label(tx, ty - 10, subnet, 16, "white", 600, anchor),
+            label(tx, ty + 22, ports, 15, "muted", 600, anchor),
+        ])
+    for name, (x, y, role, accent) in grid.items():
+        elements.extend([
+            rect(x, y, 168, 84, "card", 10, "outline"),
+            rect(x + 1, y + 12, 4, 60, accent, 2),
+            label(x + 14, y + 35, name, 21, "white", 700),
+            label(x + 14, y + 61, role, 15, accent, 600),
+        ])
+    elements.extend([
+        label(32, 525, "MEGA-07   /   4.4.4.4/32", 16, "focus", 700),
+        label(32, 558, "R1 → R2 → R4", 20, "white", 600),
+        label(224, 558, "284192   ·   preferred", 18),
+        label(32, 591, "R1 → R3 → R4", 20, "white", 600),
+        label(224, 591, "514592   ·   alternate", 18),
+    ])
+    return "\n".join([*elements, *table, "</g>", "</svg>"]) + "\n", height
+
+
 def diagram(folder, metadata, measure):
     import yaml
 
@@ -282,7 +344,7 @@ def diagram(folder, metadata, measure):
     lab = yaml.safe_load((folder / "corrected.yaml").read_text(encoding="utf-8"))
     by_id = {node["id"]: parse_node(node) for node in lab["nodes"]}
     nodes = {node["name"]: node for node in by_id.values()}
-    if metadata["investigation"] not in nodes:
+    if "enterprise" not in metadata and metadata["investigation"] not in nodes:
         raise ValueError("Investigation device is missing from the corrected YAML")
     for node in nodes.values():
         node["display_ports"] = dict(node["addresses"])
@@ -294,6 +356,9 @@ def diagram(folder, metadata, measure):
         right["display_ports"].setdefault(port_b, None)
         links.append((left["name"], port_a, right["name"], port_b))
 
+    if "enterprise" in metadata:
+        return enterprise_diagram(nodes, links, metadata, headers, rows, measure)
+
     positions, width, card_height = place_cards(nodes, links, metadata)
     card_boxes = [(x, y, x + width, y + card_height) for x, y in positions.values()]
     for index, (left, top, right, bottom) in enumerate(card_boxes):
@@ -303,8 +368,11 @@ def diagram(folder, metadata, measure):
                for l, t, r, b in card_boxes[:index]):
             raise ValueError("Cards must have at least 12 logical pixels of clearance")
 
+    legend = None
+    if metadata.get("eigrpOnly"):
+        legend = [(688, "EIGRP router and link", "EIGRP"), (888, "Under investigation", "focus")]
     table, height = draw_table(max(y for _, y in positions.values()) + card_height + 55,
-                               headers, rows, measure)
+                               headers, rows, measure, legend)
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="diagram-title diagram-desc">',

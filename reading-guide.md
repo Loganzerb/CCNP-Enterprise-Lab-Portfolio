@@ -6,6 +6,10 @@ These are independent labs, each with its own topology and test history. The pat
 
 **Quick navigation** · [ENARSI troubleshooting](enarsi/README.md) · [Recommended review order](#integrated-projects) · [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) · [Compare the inspection tools](#compare-the-inspection-tools) · [Read the evidence labels](#read-the-evidence-labels)
 
+## EIGRP troubleshooting
+
+Start with [Section 04](enarsi/04-eigrp/README.md) to compare a missing neighbor with a missing advertisement. Then follow [MEGA-07](enarsi/04-eigrp/EIGRP-Mega-Lab/troubleshooting.md#mega-07) from the single installed path on R1 to the delay setting on R3. Compare the [recorded outcomes](enarsi/04-eigrp/EIGRP-Mega-Lab/verification.md) with the reconstructed replay.
+
 ## Integrated projects
 
 For a first pass, read each project overview and topology. For a technical interview, follow the evidence links to see which observations and captures support the results.
