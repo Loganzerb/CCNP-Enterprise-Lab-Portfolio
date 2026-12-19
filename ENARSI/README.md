@@ -10,7 +10,7 @@ Focused Cisco Modeling Labs (CML) scenarios that document fault isolation, corre
 | [02 — Route Filtering and Route Maps](02-ROUTE-FILTERING-AND-ROUTE-MAPS/README.md) | EIGRP inbound filtering and eBGP import policy, including selective local preference and prefix rejection | [Section performance dashboard](02-ROUTE-FILTERING-AND-ROUTE-MAPS/performance.md) |
 | [03 — Redistribution](03-REDISTRIBUTION/README.md) | OSPF and EIGRP redistribution, seed metrics, E1/E2 path selection, RIB eligibility, selective policy and route tagging | [Section performance dashboard · 9 of 9 complete](03-REDISTRIBUTION/performance.md) |
 | [04 — EIGRP](04-EIGRP/README.md) | Adjacencies, policy, DUAL and dual-stack routing across two drills and ten enterprise tickets | [Separate EIGRP dashboard](04-EIGRP/performance.md) · [Section ZIP](04-EIGRP/ENARSI-Section-04-EIGRP.zip) |
-| [05 — OSPF](05-OSPF/README.md) | Multi-area adjacency, stub/NSSA, redistribution, LSAs and route selection across twelve persistent tickets | [Level 1 completion summary](05-OSPF/OSPF-Mega-Lab/verification.md#completion-summary) |
+| [05 — OSPF](05-OSPF/README.md) | Multi-area adjacency, stub/NSSA, redistribution, LSAs, route selection, virtual links and OSPFv3 across two persistent labs | [Level 1 completion summary](05-OSPF/OSPF-Mega-Lab/verification.md#completion-summary) · [Level 2 completion log](05-OSPF/OSPF-Mega-Lab-Level-2/TROUBLESHOOTING-LOG.md) |
 
 Across Sections 01–03 and their 22 completed drills, the cumulative lab score is **366/395 (92.7%)**. Sections 01 and 02 contributed **236/260** on first attempt and reached **260/260** after guided review. Section 03 contributed **130/135**.
 
@@ -39,7 +39,8 @@ Across Sections 01–03 and their 22 completed drills, the cumulative lab score 
 | Unequal-cost path selection | [MEGA-07](04-EIGRP/EIGRP-Mega-Lab/troubleshooting.md#mega-07) | R3 delay, split horizon and the two R1 traffic shares |
 | OSPF adjacency and area capabilities | [OSPF tickets](05-OSPF/OSPF-Mega-Lab/tickets.md) · [Verification](05-OSPF/OSPF-Mega-Lab/verification.md) | Timer and authentication settings, area membership, stub/NSSA capabilities and MTU comparison in the supplied configurations |
 | OSPF external routes and route selection | [OSPF verification](05-OSPF/OSPF-Mega-Lab/verification.md#completion-summary) | Redistribution settings, prefix-list policy, and the /24 static versus /32 OSPF route investigation |
+| Advanced OSPFv2 and OSPFv3 | [Level 2 tickets and verification](05-OSPF/OSPF-Mega-Lab-Level-2/TROUBLESHOOTING-LOG.md) | Type 3 filtering, virtual links, summarization, NSSA translation/defaults, equal-prefix administrative distance and IPv6 adjacency |
 
-Start with the initial YAML and the investigation brief in each drill. The corrected YAMLs are reference reconstructions based on the supplied configurations and recorded outcomes and **have not been independently boot-tested**. Use the drill verification pages for the recorded live evidence.
+Start with the initial YAML and the investigation brief in each drill. The corrected YAMLs include reference reconstructions based on supplied configurations and recorded outcomes. OSPF Level 2 includes the actual completed CML export. The publication copies **have not been independently boot-tested**. Use the drill verification pages for the recorded live evidence.
 
 [CCNP Enterprise portfolio](../README.md) · [ENCOR implementation portfolio](../ENCOR-IMPLEMENTATION-PORTFOLIO/README.md)

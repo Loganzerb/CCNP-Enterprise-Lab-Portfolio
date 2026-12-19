@@ -28,9 +28,9 @@ The cumulative lab score combines the first attempts from Sections 01 and 02 (23
 
 [Section 04 — EIGRP](ENARSI/04-EIGRP/README.md) adds two standalone drills and ten tickets in one persistent eight-router lab. The [EIGRP dashboard](ENARSI/04-EIGRP/performance.md) keeps these results separate because 45 diagnosis and correction points remain ungraded.
 
-[Section 05 — OSPF](ENARSI/05-OSPF/README.md) covers twelve completed tickets in a persistent seven-router lab. The [verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) records the owner-reported completion and configuration evidence.
+[Section 05 — OSPF](ENARSI/05-OSPF/README.md) covers the twelve-ticket [Level 1](ENARSI/05-OSPF/OSPF-Mega-Lab/README.md) and the ten-router [Level 2](ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/README.md) with sixteen tickets, including final validation. The [Level 1 verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) and [Level 2 troubleshooting log](ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/TROUBLESHOOTING-LOG.md) record the owner-reported completion and configuration evidence.
 
-[Download Section 03](ENARSI/03-REDISTRIBUTION/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](ENARSI/04-EIGRP/ENARSI-Section-04-EIGRP.zip) · [Download OSPF initial lab](ENARSI/05-OSPF/OSPF-Mega-Lab/initial.yaml)
+[Download Section 03](ENARSI/03-REDISTRIBUTION/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](ENARSI/04-EIGRP/ENARSI-Section-04-EIGRP.zip) · [Download OSPF Level 1 initial lab](ENARSI/05-OSPF/OSPF-Mega-Lab/initial.yaml) · [OSPF Level 2 lab files](ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/README.md#lab-files-and-cml-import)
 
 The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](ENARSI/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
 

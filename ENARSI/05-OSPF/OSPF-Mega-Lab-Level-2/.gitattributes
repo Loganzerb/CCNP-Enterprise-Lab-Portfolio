@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the two CML source exports on checkout.
+*.yaml -text

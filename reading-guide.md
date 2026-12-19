@@ -10,7 +10,7 @@ These are independent labs, each with its own topology and test history. The pat
 
 Start with [Section 04](ENARSI/04-EIGRP/README.md) to compare a missing neighbor with a missing advertisement. Then follow [MEGA-07](ENARSI/04-EIGRP/EIGRP-Mega-Lab/troubleshooting.md#mega-07) from the single installed path on R1 to the delay setting on R3. Compare the [recorded outcomes](ENARSI/04-EIGRP/EIGRP-Mega-Lab/verification.md) with the reconstructed replay.
 
-For OSPF, review [Section 05](ENARSI/05-OSPF/README.md) and the [twelve ticket briefs](ENARSI/05-OSPF/OSPF-Mega-Lab/tickets.md). The [verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) separates final configuration evidence from reported completion and the remaining CML replay checks.
+For OSPF, review [Section 05](ENARSI/05-OSPF/README.md) and the [twelve ticket briefs](ENARSI/05-OSPF/OSPF-Mega-Lab/tickets.md). The [Level 1 verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) and [Level 2 troubleshooting log](ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/TROUBLESHOOTING-LOG.md) distinguish configuration evidence from reported live results and pending CML replay checks. The [Level 2 lab page](ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/README.md) links the original student YAML and actual completed export.
 
 ## Integrated projects
 
