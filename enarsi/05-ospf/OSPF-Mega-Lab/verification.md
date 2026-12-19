@@ -1,37 +1,6 @@
-# OSPF Mega Lab | Troubleshooting log
+# OSPF Mega Lab — Verification and completion
 
-[Lab instructions](README.md) · [Topology and addressing](TOPOLOGY.md)
-
-Append one entry per completed incident after ChatGPT confirms verification. Keep earlier entries intact. Include the IOS prompts and relevant output so the result can be checked later.
-
-## Entry template
-
-````markdown
-### <Ticket ID> — <Verified date>
-
-- Reported symptom and acceptance criteria
-- Devices and interfaces investigated
-- Diagnosis and supporting observations
-
-**Before**
-```text
-<Commands and output>
-```
-
-**Configuration changes**
-```text
-<Exact commands by router, or why no change was needed>
-```
-
-**After**
-```text
-<Repeated checks and output>
-```
-
-**Verification result** — <How the evidence meets the criteria and when success was confirmed>
-````
-
-## Completed incidents
+[Lab overview](README.md) · [Tickets](tickets.md) · [Topology](topology.md) · [Replay log](troubleshooting.md)
 
 ## Completion summary
 
@@ -52,6 +21,6 @@ The owner reports completion of all twelve Level 1 investigations. The final sup
 | 011 | R1's static redistribution prefix list permits the original 203.0.113.0/24. Actual advertised routes require LSDB evidence. |
 | 012 | The Rapid starting file contains a static 172.16.10.0/24 on R2, absent from the final export. The owner reported a learned OSPF 172.16.10.1/32. These prefixes differ in length. Longest-prefix matching governs forwarding to the host; removing the /24 static did not establish a same-prefix administrative-distance conflict. The separate R4 static 172.16.1.1/32 remains in the final export. |
 
-The final export supports configuration-level comparisons. No complete set of before-and-after operational outputs, final simultaneous adjacency and LSA snapshots, or independent CML replay test was provided. The commands in the [ticket table](README.md#troubleshooting-coverage) are suggested checks for a future replay.
+The final export supports configuration-level comparisons. No complete set of before-and-after operational outputs, final simultaneous adjacency and LSA snapshots, or independent CML replay test was provided. The commands in the [ticket briefs](tickets.md) are suggested checks for a future replay.
 
-The original named Mega Lab source and the Rapid initial YAML are copied without edits. The final supplied export was reviewed as completion evidence and is kept outside the student replay package.
+The [alternate source variant](source-variant.yaml) and [Rapid initial YAML](initial.yaml) are byte-identical to their supplied sources. The final supplied export was reviewed as completion evidence and remains outside the student replay package.

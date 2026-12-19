@@ -35,6 +35,10 @@ The automatic layouts cover two- and three-device chains and the four-device dua
 
 Run `python enarsi/tools/render_topologies.py EIGRP-01 EIGRP-02 EIGRP-Mega-Lab` and repeat with `--check`. The standalone entries use `eigrpOnly` for their legend. The [enterprise figure](04-eigrp/EIGRP-Mega-Lab/topology.svg) uses an `enterprise` grid of card positions, roles and accents. Its compact horizontal links use 128 pixels for subnets and port pairs. The [interface map](04-eigrp/EIGRP-Mega-Lab/README.md#interface-map) gives every endpoint. The MEGA-07 inset reports observed path metrics.
 
+## Section 05 OSPF figure
+
+The [OSPF Mega Lab figure](05-ospf/OSPF-Mega-Lab/topology.svg) uses the portfolio palette with distinct accents for the backbone, stub area and NSSA. Its [topology reference](05-ospf/OSPF-Mega-Lab/topology.md) documents the interface map and its [verification summary](05-ospf/OSPF-Mega-Lab/verification.md) identifies final configuration evidence and open operational checks.
+
 ## Generate an ENCOR figure
 
 Register the graph and source files in [encor-topology-data.json](tools/encor-topology-data.json). Simple and intermediate ENCOR figures use the existing grid renderer and its recorded verification table. Existing entries default to the intermediate layout. For an architecture-first diagram, set `"complexity": "complex"` and point `complex_layout` to a JSON file in [complex-topologies](tools/complex-topologies/). Use the [implementation flagship](tools/complex-topologies/flagship.json) as a reference.
@@ -56,9 +60,10 @@ Pass repository-relative SVG paths to limit a run. `--check-svg` compares comple
 |---|---:|---:|
 | ENARSI routing fundamentals, filtering and redistribution | 22 | 0 |
 | ENARSI EIGRP | 3 | 0 |
+| ENARSI OSPF | 1 | 0 |
 | ENCOR standalone modules | 27 | 0 |
 | ENCOR implementation case diagrams | 20 | 0 |
 | ENCOR flagship and integrated lab overviews | 4 | 4 |
-| **Total** | **76** | **4** |
+| **Total** | **77** | **4** |
 
-The four refined ENCOR overviews use the architecture-first layout. All 69 other illustration pairs retain their existing exports, including the differently named campus FHRP pair. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)
+The four refined ENCOR overviews use the architecture-first layout. The portfolio also includes the differently named campus FHRP pair. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)

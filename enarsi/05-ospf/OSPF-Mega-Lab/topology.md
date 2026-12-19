@@ -1,6 +1,6 @@
-# OSPF Mega Lab | Topology and addressing
+# OSPF Mega Lab — Topology and addressing
 
-[Lab instructions](README.md) · [SVG](topology.svg) · [2× PNG](topology.png) · [Troubleshooting log](TROUBLESHOOTING-LOG.md)
+[Lab instructions](README.md) · [SVG](topology.svg) · [2× PNG](topology.png) · [Troubleshooting](troubleshooting.md) · [Verification](verification.md)
 
 This is the intended design. Solid lines represent physical links, with colors identifying OSPF areas. Interface pairs are shown from left to right or top to bottom. Use IOS output to establish the current state.
 

@@ -109,7 +109,7 @@
 <rect x="32" y="986" width="1056" height="24" rx="0" fill="#1d3247" stroke="none"/>
 <text x="48" y="1003" font-size="15" font-weight="400" fill="#f3f7fb" text-anchor="start">Operational replay</text>
 <text x="380" y="1003" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Independent live CML replay remains unverified</text>
-<text x="32" y="1034" font-size="13" font-weight="400" fill="#aec4d6" text-anchor="start">Source · TOPOLOGY.md and TROUBLESHOOTING-LOG.md</text>
+<text x="32" y="1034" font-size="13" font-weight="400" fill="#aec4d6" text-anchor="start">Source · topology.md and verification.md</text>
 <rect x="700" y="1021" width="4" height="16" rx="2" fill="#9ccbfa" stroke="none"/>
 <text x="710" y="1034" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">Area 0</text>
 <rect x="830" y="1021" width="4" height="16" rx="2" fill="#8bdeb9" stroke="none"/>

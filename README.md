@@ -28,6 +28,8 @@ The cumulative lab score combines the first attempts from Sections 01 and 02 (23
 
 [Section 04 — EIGRP](enarsi/04-eigrp/README.md) adds two standalone drills and ten tickets in one persistent eight-router lab. The [EIGRP dashboard](enarsi/04-eigrp/performance.md) keeps these results separate because 45 diagnosis and correction points remain ungraded.
 
+[Section 05 — OSPF](enarsi/05-ospf/README.md) covers twelve completed tickets in a persistent seven-router lab. The [verification summary](enarsi/05-ospf/OSPF-Mega-Lab/verification.md) records the owner-reported completion and configuration evidence.
+
 [Download Section 03](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](enarsi/04-eigrp/ENARSI-Section-04-EIGRP.zip)
 
 The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](enarsi/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)

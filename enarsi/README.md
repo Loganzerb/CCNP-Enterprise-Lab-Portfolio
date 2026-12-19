@@ -10,7 +10,7 @@ Focused Cisco Modeling Labs (CML) scenarios that document fault isolation, corre
 | [02 — Route Filtering and Route Maps](02-route-filtering-and-route-maps/README.md) | EIGRP inbound filtering and eBGP import policy, including selective local preference and prefix rejection | [Section performance dashboard](02-route-filtering-and-route-maps/performance.md) |
 | [03 — Redistribution](03-redistribution/README.md) | OSPF and EIGRP redistribution, seed metrics, E1/E2 path selection, RIB eligibility, selective policy and route tagging | [Section performance dashboard · 9 of 9 complete](03-redistribution/performance.md) |
 | [04 — EIGRP](04-eigrp/README.md) | Adjacencies, policy, DUAL and dual-stack routing across two drills and ten enterprise tickets | [Separate EIGRP dashboard](04-eigrp/performance.md) · [Section ZIP](04-eigrp/ENARSI-Section-04-EIGRP.zip) |
-| [05 — OSPF](05-ospf/README.md) | Multi-area adjacency, stub/NSSA, redistribution, LSAs and route selection across twelve persistent tickets | [Level 1 completion summary](05-ospf/OSPF-Mega-Lab/TROUBLESHOOTING-LOG.md#completion-summary) |
+| [05 — OSPF](05-ospf/README.md) | Multi-area adjacency, stub/NSSA, redistribution, LSAs and route selection across twelve persistent tickets | [Level 1 completion summary](05-ospf/OSPF-Mega-Lab/verification.md#completion-summary) |
 
 Across Sections 01–03 and their 22 completed drills, the cumulative lab score is **366/395 (92.7%)**. Sections 01 and 02 contributed **236/260** on first attempt and reached **260/260** after guided review. Section 03 contributed **130/135**.
 
@@ -37,6 +37,8 @@ Across Sections 01–03 and their 22 completed drills, the cumulative lab score 
 | EIGRP adjacency and origination | [EIGRP-01](04-eigrp/EIGRP-01/verification.md) · [EIGRP-02](04-eigrp/EIGRP-02/verification.md) | Neighbor recovery versus a missing /32 with healthy peers |
 | EIGRP branch and edge policy | [Enterprise tickets](04-eigrp/EIGRP-Mega-Lab/tickets.md) · [Evidence](04-eigrp/EIGRP-Mega-Lab/verification.md) | K-values, authentication, stub export, named mode, summaries, filtering, redistribution and IPv6 |
 | Unequal-cost path selection | [MEGA-07](04-eigrp/EIGRP-Mega-Lab/troubleshooting.md#mega-07) | R3 delay, split horizon and the two R1 traffic shares |
+| OSPF adjacency and area capabilities | [OSPF tickets](05-ospf/OSPF-Mega-Lab/tickets.md) · [Verification](05-ospf/OSPF-Mega-Lab/verification.md) | Timer and authentication settings, area membership, stub/NSSA capabilities and MTU comparison in the supplied configurations |
+| OSPF external routes and route selection | [OSPF verification](05-ospf/OSPF-Mega-Lab/verification.md#completion-summary) | Redistribution settings, prefix-list policy, and the /24 static versus /32 OSPF route investigation |
 
 Start with the initial YAML and the investigation brief in each drill. The corrected YAMLs are reference reconstructions based on the supplied configurations and recorded outcomes and **have not been independently boot-tested**. Use the drill verification pages for the recorded live evidence.
 
