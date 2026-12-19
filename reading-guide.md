@@ -4,11 +4,11 @@ The portfolio contains **26 projects**. Start with the [final ENCOR Implementati
 
 These are independent labs, each with its own topology and test history. The paths connect engineering ideas across the portfolio; they do not represent one combined deployment or test run.
 
-**Quick navigation** · [ENARSI troubleshooting](enarsi/README.md) · [Recommended review order](#integrated-projects) · [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) · [Compare the inspection tools](#compare-the-inspection-tools) · [Read the evidence labels](#read-the-evidence-labels)
+**Quick navigation** · [ENARSI troubleshooting](ENARSI/README.md) · [Recommended review order](#integrated-projects) · [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) · [Compare the inspection tools](#compare-the-inspection-tools) · [Read the evidence labels](#read-the-evidence-labels)
 
 ## EIGRP troubleshooting
 
-Start with [Section 04](enarsi/04-eigrp/README.md) to compare a missing neighbor with a missing advertisement. Then follow [MEGA-07](enarsi/04-eigrp/EIGRP-Mega-Lab/troubleshooting.md#mega-07) from the single installed path on R1 to the delay setting on R3. Compare the [recorded outcomes](enarsi/04-eigrp/EIGRP-Mega-Lab/verification.md) with the reconstructed replay.
+Start with [Section 04](ENARSI/04-EIGRP/README.md) to compare a missing neighbor with a missing advertisement. Then follow [MEGA-07](ENARSI/04-EIGRP/EIGRP-Mega-Lab/troubleshooting.md#mega-07) from the single installed path on R1 to the delay setting on R3. Compare the [recorded outcomes](ENARSI/04-EIGRP/EIGRP-Mega-Lab/verification.md) with the reconstructed replay.
 
 ## Integrated projects
 

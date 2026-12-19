@@ -21,8 +21,8 @@ RD-01 received diagnostic guidance. Its original flawed baseline and subsequent 
 
 | Section | Completed | First-graded practical labs | After guided review |
 |---|---:|---:|---:|
-| [01 — Routing Fundamentals](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
-| [02 — Route Filtering and Route Maps](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
+| [01 — Routing Fundamentals](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/ENARSI/01-ROUTING-FUNDAMENTALS/performance.md) | 6 | 113/120 | 120/120 |
+| [02 — Route Filtering and Route Maps](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/ENARSI/02-ROUTE-FILTERING-AND-ROUTE-MAPS/performance.md) | 7 | 123/140 | 140/140 |
 | 03 — Redistribution | 9 | 130/135 | — |
 | **Total** | **22** | **366/395 (92.7%)** | — |
 
@@ -32,4 +32,4 @@ RD-01 received diagnostic guidance. Its original flawed baseline and subsequent 
 
 Priority reinforcement topics remain route-tag direction tracking, route-feedback prevention, route tagging with selective filtering, and route-map sequence ordering.
 
-[Section 03 drill index](README.md) · [ENARSI portfolio](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/enarsi/README.md)
+[Section 03 drill index](README.md) · [ENARSI portfolio](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/ENARSI/README.md)

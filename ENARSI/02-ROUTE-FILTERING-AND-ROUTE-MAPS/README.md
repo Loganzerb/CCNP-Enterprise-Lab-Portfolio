@@ -21,3 +21,5 @@ The verification pages summarize checks performed in the original sessions. The 
 ## Results
 
 **123/140** on the first attempt and **140/140** after guided review. Six drills were completed independently. RF-06 required guided configuration recovery. [Section performance and review topics](performance.md)
+
+[ENARSI index](../README.md)

@@ -1,6 +1,6 @@
 # Portfolio topology standard
 
-[RD-01 Redistribution direction](03-redistribution/RD-01/topology.svg) sets the visual reference. Use the navy background, Segoe UI type, dark device cards with colored accent bars, and blue, amber and green palette across the portfolio. Identify nodes by their CML name, give each a short role, and explain the colors and line styles used by that diagram. Keep genuine CML screenshots in their evidence locations and identify them as captures.
+[RD-01 Redistribution direction](03-REDISTRIBUTION/RD-01/topology.svg) sets the visual reference. Use the navy background, Segoe UI type, dark device cards with colored accent bars, and blue, amber and green palette across the portfolio. Identify nodes by their CML name, give each a short role, and explain the colors and line styles used by that diagram. Keep genuine CML screenshots in their evidence locations and identify them as captures.
 
 ## Select a level of detail
 
@@ -21,8 +21,8 @@ The ENARSI renderer derives wiring and IPv4 addressing from `corrected.yaml`. On
 ```powershell
 python -m pip install PyYAML playwright
 python -m playwright install chromium
-python enarsi/tools/render_topologies.py RD-01
-python enarsi/tools/render_topologies.py --check RD-01
+python ENARSI/tools/render_topologies.py RD-01
+python ENARSI/tools/render_topologies.py --check RD-01
 ```
 
 Omit the drill ID to select every completed drill. With local Chrome, pass `--browser "C:\Program Files\Google\Chrome\Application\chrome.exe"`. Keep the browser build and fonts consistent for byte-for-byte PNG checks.
@@ -33,11 +33,11 @@ The automatic layouts cover two- and three-device chains and the four-device dua
 
 ## Section 04 EIGRP figures
 
-Run `python enarsi/tools/render_topologies.py EIGRP-01 EIGRP-02 EIGRP-Mega-Lab` and repeat with `--check`. The standalone entries use `eigrpOnly` for their legend. The [enterprise figure](04-eigrp/EIGRP-Mega-Lab/topology.svg) uses an `enterprise` grid of card positions, roles and accents. Its compact horizontal links use 128 pixels for subnets and port pairs. The [interface map](04-eigrp/EIGRP-Mega-Lab/README.md#interface-map) gives every endpoint. The MEGA-07 inset reports observed path metrics.
+Run `python ENARSI/tools/render_topologies.py EIGRP-01 EIGRP-02 EIGRP-Mega-Lab` and repeat with `--check`. The standalone entries use `eigrpOnly` for their legend. The [enterprise figure](04-EIGRP/EIGRP-Mega-Lab/topology.svg) uses an `enterprise` grid of card positions, roles and accents. Its compact horizontal links use 128 pixels for subnets and port pairs. The [interface map](04-EIGRP/EIGRP-Mega-Lab/README.md#interface-map) gives every endpoint. The MEGA-07 inset reports observed path metrics.
 
 ## Section 05 OSPF figure
 
-The [OSPF Mega Lab figure](05-ospf/OSPF-Mega-Lab/topology.svg) uses the portfolio palette with distinct accents for the backbone, stub area and NSSA. Its [topology reference](05-ospf/OSPF-Mega-Lab/topology.md) documents the interface map and its [verification summary](05-ospf/OSPF-Mega-Lab/verification.md) identifies final configuration evidence and open operational checks.
+The [OSPF Mega Lab figure](05-OSPF/OSPF-Mega-Lab/topology.svg) uses the portfolio palette with distinct accents for the backbone, stub area and NSSA. Its [topology reference](05-OSPF/OSPF-Mega-Lab/topology.md) documents the interface map and its [verification summary](05-OSPF/OSPF-Mega-Lab/verification.md) identifies final configuration evidence and open operational checks.
 
 ## Generate an ENCOR figure
 
@@ -46,10 +46,10 @@ Register the graph and source files in [encor-topology-data.json](tools/encor-to
 A complex layout gives each device a position, a card width and a short role. Each route follows the matching link in graph order and carries the endpoint ports, an SVG path, and any essential labels. The graph supplies device IDs and accents, physical and logical paths, and source-document paths. The layout adds domain boxes, a legend and verification rows. Put complete engineering tables and sources in Markdown.
 
 ```powershell
-python enarsi/tools/render_encor_topologies.py 06-ETHERCHANNEL/topology.svg
-python enarsi/tools/render_encor_topologies.py --check-svg
-python enarsi/tools/render_encor_topologies.py --check encor-implementation-portfolio/topology.svg
-python enarsi/tools/render_encor_topologies.py --preview "$env:TEMP\encor-topology-preview" encor-implementation-portfolio/topology.svg
+python ENARSI/tools/render_encor_topologies.py 06-ETHERCHANNEL/topology.svg
+python ENARSI/tools/render_encor_topologies.py --check-svg
+python ENARSI/tools/render_encor_topologies.py --check encor-implementation-portfolio/topology.svg
+python ENARSI/tools/render_encor_topologies.py --preview "$env:TEMP\encor-topology-preview" encor-implementation-portfolio/topology.svg
 ```
 
 Pass repository-relative SVG paths to limit a run. `--check-svg` compares complex SVGs without a browser. `--check` compares both exports using the installed Chromium and fonts. `--preview` produces standalone 840-pixel images for readability review. Use the workstation’s admission controls for browser rendering.

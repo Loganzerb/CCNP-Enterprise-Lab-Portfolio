@@ -28,3 +28,5 @@ Import each `initial.yaml` file into CML (schema 0.0.4, iosv-159-3-m3). Start bo
 - RIB stores selected routes; FIB supplies optimized forwarding lookups; adjacency supplies rewrite information. Supported IOS platforms may fall back to process switching without CEF. This is a priority review topic.
 
 H0 = independent diagnosis; H1 = diagnostic command guidance. Verification commands are not counted as corrective assistance.
+
+[ENARSI index](../README.md)

@@ -2,7 +2,7 @@
 
 Two three-router drills isolate different causes of lost reachability. The enterprise lab then keeps eight IOSv routers running across ten tickets. Each repair changes the starting conditions for the next investigation.
 
-[Performance dashboard](performance.md) · [MEGA-07 engineering case](EIGRP-Mega-Lab/troubleshooting.md#mega-07) · [ENARSI index](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/tree/main/enarsi)
+[Performance dashboard](performance.md) · [MEGA-07 engineering case](EIGRP-Mega-Lab/troubleshooting.md#mega-07) · [ENARSI index](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/tree/main/ENARSI)
 
 | Start here | Investigation | Evidence | Diagram |
 |---|---|---|---|

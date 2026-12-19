@@ -6,33 +6,33 @@ Hands-on enterprise networking in **Cisco Modeling Labs (CML)**: routing, VRF se
 
 I built these labs to understand how networks behave when configurations change and components fail. Each section connects the intended design to recorded configuration and verification results, with troubleshooting decisions and targeted repairs where tested.
 
-**Quick navigation** · [ENCOR integrated projects](#integrated-enterprise-networking) · [ENARSI](enarsi/README.md) · [Featured standalone cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](reading-guide.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
+**Quick navigation** · [ENCOR integrated projects](#integrated-enterprise-networking) · [ENARSI](ENARSI/README.md) · [Featured standalone cases](#start-with-these-three-cases) · [Standalone modules](#explore-the-modules) · [Reading guide](reading-guide.md) · [CML exports](#reuse-a-lab) · [Evidence scope](#evidence-scope)
 
 ## Certification tracks
 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
-| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [EIGRP](enarsi/04-eigrp/README.md) · [OSPF](enarsi/05-ospf/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
+| **ENARSI** | [Troubleshooting portfolio](ENARSI/README.md) · [Routing Fundamentals results](ENARSI/01-ROUTING-FUNDAMENTALS/performance.md) · [Route Filtering and Route Maps](ENARSI/02-ROUTE-FILTERING-AND-ROUTE-MAPS/README.md) · [Redistribution](ENARSI/03-REDISTRIBUTION/README.md) · [EIGRP](ENARSI/04-EIGRP/README.md) · [OSPF](ENARSI/05-OSPF/README.md) · [Coverage matrix](ENARSI/README.md#coverage-matrix) |
 
 ### ENARSI performance dashboard
 
 | Section | Drills completed | Graded points | After guided review |
 |---|---:|---:|---:|
-| [01 — Routing Fundamentals](enarsi/01-routing-fundamentals/performance.md) | 6 | 113/120 | 120/120 |
-| [02 — Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/performance.md) | 7 | 123/140 | 140/140 |
-| [03 — Redistribution](enarsi/03-redistribution/performance.md) | 9 | 130/135 | — |
+| [01 — Routing Fundamentals](ENARSI/01-ROUTING-FUNDAMENTALS/performance.md) | 6 | 113/120 | 120/120 |
+| [02 — Route Filtering and Route Maps](ENARSI/02-ROUTE-FILTERING-AND-ROUTE-MAPS/performance.md) | 7 | 123/140 | 140/140 |
+| [03 — Redistribution](ENARSI/03-REDISTRIBUTION/performance.md) | 9 | 130/135 | — |
 | **Sections 01–03** | **22** | **366/395 (92.7%)** | — |
 
-The cumulative lab score combines the first attempts from Sections 01 and 02 (236/260) and the nine graded redistribution drills (130/135). Sections 01 and 02 reached 260/260 after guided review. The [Section 03 dashboard](enarsi/03-redistribution/performance.md) records the standalone theory assessment separately.
+The cumulative lab score combines the first attempts from Sections 01 and 02 (236/260) and the nine graded redistribution drills (130/135). Sections 01 and 02 reached 260/260 after guided review. The [Section 03 dashboard](ENARSI/03-REDISTRIBUTION/performance.md) records the standalone theory assessment separately.
 
-[Section 04 — EIGRP](enarsi/04-eigrp/README.md) adds two standalone drills and ten tickets in one persistent eight-router lab. The [EIGRP dashboard](enarsi/04-eigrp/performance.md) keeps these results separate because 45 diagnosis and correction points remain ungraded.
+[Section 04 — EIGRP](ENARSI/04-EIGRP/README.md) adds two standalone drills and ten tickets in one persistent eight-router lab. The [EIGRP dashboard](ENARSI/04-EIGRP/performance.md) keeps these results separate because 45 diagnosis and correction points remain ungraded.
 
-[Section 05 — OSPF](enarsi/05-ospf/README.md) covers twelve completed tickets in a persistent seven-router lab. The [verification summary](enarsi/05-ospf/OSPF-Mega-Lab/verification.md) records the owner-reported completion and configuration evidence.
+[Section 05 — OSPF](ENARSI/05-OSPF/README.md) covers twelve completed tickets in a persistent seven-router lab. The [verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) records the owner-reported completion and configuration evidence.
 
-[Download Section 03](enarsi/03-redistribution/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](enarsi/04-eigrp/ENARSI-Section-04-EIGRP.zip)
+[Download Section 03](ENARSI/03-REDISTRIBUTION/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](ENARSI/04-EIGRP/ENARSI-Section-04-EIGRP.zip)
 
-The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](enarsi/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
+The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](ENARSI/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
 
 ## Integrated Enterprise Networking
 

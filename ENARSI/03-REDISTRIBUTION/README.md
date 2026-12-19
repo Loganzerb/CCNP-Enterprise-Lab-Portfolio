@@ -38,4 +38,4 @@ The hashes identify the exact packaged starting files. The [RD-01 drill](RD-01/R
 | RD-08 | `ENARSI_RD-08_Route_Tagging.yaml` from Downloads | `b07be7dc4badd328219710b3b610d63a382bbd34ddb355871e88d8ecc69679c9` |
 | RD-09 | `RD-09.yaml` from Downloads | `aa7a849610475a3fd0a4b7a3781a176d5fdafd0dcd8cba5e4dc406ad9955f627` |
 
-[Section 03 scores and grading notes](performance.md) · [ENARSI portfolio](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/enarsi/README.md)
+[Section 03 scores and grading notes](performance.md) · [ENARSI portfolio](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/main/ENARSI/README.md)
