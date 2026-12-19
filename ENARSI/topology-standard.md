@@ -48,8 +48,8 @@ A complex layout gives each device a position, a card width and a short role. Ea
 ```powershell
 python ENARSI/tools/render_encor_topologies.py 06-ETHERCHANNEL/topology.svg
 python ENARSI/tools/render_encor_topologies.py --check-svg
-python ENARSI/tools/render_encor_topologies.py --check encor-implementation-portfolio/topology.svg
-python ENARSI/tools/render_encor_topologies.py --preview "$env:TEMP\encor-topology-preview" encor-implementation-portfolio/topology.svg
+python ENARSI/tools/render_encor_topologies.py --check ENCOR-IMPLEMENTATION-PORTFOLIO/topology.svg
+python ENARSI/tools/render_encor_topologies.py --preview "$env:TEMP\encor-topology-preview" ENCOR-IMPLEMENTATION-PORTFOLIO/topology.svg
 ```
 
 Pass repository-relative SVG paths to limit a run. `--check-svg` compares complex SVGs without a browser. `--check` compares both exports using the installed Chromium and fonts. `--preview` produces standalone 840-pixel images for readability review. Use the workstation’s admission controls for browser rendering.
@@ -66,4 +66,4 @@ Pass repository-relative SVG paths to limit a run. `--check-svg` compares comple
 | ENCOR flagship and integrated lab overviews | 4 | 4 |
 | **Total** | **77** | **4** |
 
-The four refined ENCOR overviews use the architecture-first layout. The portfolio also includes the differently named campus FHRP pair. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)
+The four refined ENCOR overviews use the architecture-first layout. The portfolio also includes the differently named campus FHRP pair. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)

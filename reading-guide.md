@@ -1,6 +1,6 @@
 # Portfolio reading guide
 
-The portfolio contains **26 projects**. Start with the [final ENCOR Implementation Portfolio](encor-implementation-portfolio/README.md) to review switching, protected WAN connectivity, packet visibility, route recovery, and infrastructure security in one environment. The [verification matrix](encor-implementation-portfolio/verification.md) follows the evidence for each drill. The earlier integrated projects below cover campus infrastructure, WAN resilience, and application traffic management. The standalone highlights and engineering evidence sections provide a deeper protocol-specific review.
+The portfolio contains **26 projects**. Start with the [final ENCOR Implementation Portfolio](ENCOR-IMPLEMENTATION-PORTFOLIO/README.md) to review switching, protected WAN connectivity, packet visibility, route recovery, and infrastructure security in one environment. The [verification matrix](ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md) follows the evidence for each drill. The earlier integrated projects below cover campus infrastructure, WAN resilience, and application traffic management. The standalone highlights and engineering evidence sections provide a deeper protocol-specific review.
 
 These are independent labs, each with its own topology and test history. The paths connect engineering ideas across the portfolio; they do not represent one combined deployment or test run.
 
@@ -16,12 +16,12 @@ For a first pass, read each project overview and topology. For a technical inter
 
 | Start here | What to follow | Where to inspect the results |
 |---|---|---|
-| **1.** [19A — Enterprise infrastructure and gateway resilience](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md) | Follow a VLAN 10 client from the HSRP gateway to the simulated external endpoint. Compare the PAT addresses across gateways and the separate ACL and VLAN 20 tests. | [Switching, routing, PAT, and access-policy observations](encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md) |
-| **2.** [20A — Dual-provider WAN routing and recovery](encor-integrated-labs/20A-DUAL-ISP-WAN/README.md) | Follow the ISP-A probe through its pinned route. Compare IP SLA, tracking, and the selected default next hop across the outage and recovery. | [Captured baseline, outage, and recovery](encor-integrated-labs/20A-DUAL-ISP-WAN/verification/tracked-default.md) |
-| **3.** [20B — Application traffic management and troubleshooting](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/README.md) | Compare iPerf loss with the router's policing count, then trace how a DSCP mismatch sent working TCP traffic to the default class. | [Captured policing output](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/policing.md) · [Fault and recovery counters](encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md) |
+| **1.** [19A — Enterprise infrastructure and gateway resilience](ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/README.md) | Follow a VLAN 10 client from the HSRP gateway to the simulated external endpoint. Compare the PAT addresses across gateways and the separate ACL and VLAN 20 tests. | [Switching, routing, PAT, and access-policy observations](ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md) |
+| **2.** [20A — Dual-provider WAN routing and recovery](ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/README.md) | Follow the ISP-A probe through its pinned route. Compare IP SLA, tracking, and the selected default next hop across the outage and recovery. | [Captured baseline, outage, and recovery](ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/verification/tracked-default.md) |
+| **3.** [20B — Application traffic management and troubleshooting](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/README.md) | Compare iPerf loss with the router's policing count, then trace how a DSCP mismatch sent working TCP traffic to the default class. | [Captured policing output](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/policing.md) · [Fault and recovery counters](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md) |
 | **4.** [Standalone labs](README.md#explore-the-modules) | Explore individual protocols, services, and troubleshooting cases in more depth. | [Standalone highlights](#project-highlights) · [Engineering evidence](#engineering-evidence) |
 
-[Integrated topology and configuration guides](encor-integrated-labs/README.md)
+[Integrated topology and configuration guides](ENCOR-INTEGRATED-LABS/README.md)
 
 ## Project highlights
 

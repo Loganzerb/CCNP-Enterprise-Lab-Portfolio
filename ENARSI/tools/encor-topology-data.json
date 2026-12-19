@@ -895,7 +895,7 @@
     "note": "Runtime values come from the handoff, with no raw transcripts or fresh execution of the sanitized export."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/vlan-trunking-dtp/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/vlan-trunking-dtp/topology.svg",
     "title": "VLANs, trunking and DTP",
     "description": "Campus trunks allow VLANs 10, 20, 30 and 99. The historical DTP exercise used the SW1–SW3 uplink.",
     "nodes": [
@@ -927,14 +927,14 @@
       ["Peer mode", "The saved SW3 Gi0/0 mode still needs live inspection."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/vlan-trunking-dtp/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/vlan-trunking-dtp/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The export omits VLAN creation stanzas. VLAN 20 and VLAN 30 traffic tests were not reported."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/etherchannel/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/etherchannel/topology.svg",
     "title": "EtherChannel",
     "description": "Two parallel trunks form Port-channel1. The final checkpoint uses static bundling.",
     "nodes": [
@@ -955,14 +955,14 @@
       ["LACP member loss", "Po1 stayed operational on the surviving link during the recorded fault."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/etherchannel/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/etherchannel/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "Final static-mode failover, interruption duration and load distribution were not reported."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/rapid-pvst-mst/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/rapid-pvst-mst/topology.svg",
     "title": "Rapid PVST+ and MST",
     "description": "The campus triangle migrated to MST region CAMPUS, revision 1, with split root placement.",
     "nodes": [
@@ -985,14 +985,14 @@
       ["MST state", "SW1 was root for instances 0/1 and SW2 for 2. No inconsistent ports were reported."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/rapid-pvst-mst/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/rapid-pvst-mst/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The reported failure test used Rapid PVST+. A separate MST traffic failover was skipped."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/stp-protection/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/stp-protection/topology.svg",
     "title": "Spanning-tree protection",
     "description": "Root Guard faces down from distribution; Loop Guard faces up from access. Endpoint ports use BPDU Guard.",
     "nodes": [
@@ -1023,14 +1023,14 @@
       ["Spanning tree", "The session reported stable operation. Deliberate guard triggers were skipped."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/stp-protection/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/stp-protection/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "SW2 Gi0/0 retains PortFast edge on a distribution-facing Po1 member. Its effect was not tested."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/hsrp-vrrp/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/hsrp-vrrp/topology.svg",
     "title": "HSRP and VRRP",
     "description": "Three routers share VLAN 10 with HSRPv2 group 10 at 10.30.10.254 and VRRP group 20 at 10.30.10.253.",
     "nodes": [
@@ -1061,14 +1061,14 @@
       ["Saved client gateway", "PC1 uses R1’s physical address, 10.30.10.1."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/hsrp-vrrp/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/hsrp-vrrp/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "Precise convergence and end-to-end traffic continuity were not measured."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/ospfv2-ospfv3/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospfv2-ospfv3/topology.svg",
     "title": "Dual-stack OSPF",
     "description": "Separate OSPFv2 and OSPFv3 processes numbered 10 connect areas 0, 10 and 20.",
     "nodes": [
@@ -1099,14 +1099,14 @@
       ["PC1 to PC2", "IPv4 5/5 replies, 5.081 ms average RTT. IPv6 5/5 replies, 7.368 ms average RTT."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/ospfv2-ospfv3/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospfv2-ospfv3/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The R4–R5 interconnect was outside OSPF. Failure tests and ECMP traffic distribution were skipped."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/ospf-summarization/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospf-summarization/topology.svg",
     "title": "OSPF inter-area summarization",
     "description": "The two area border routers advertise IPv4 aggregates toward Area 0 under OSPF process 10.",
     "nodes": [
@@ -1133,14 +1133,14 @@
       ["Route choice", "Equal-cost paths remained for applicable routes. Next-hop counts were not supplied."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/ospf-summarization/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospf-summarization/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "IPv6 summarization, route filtering and ECMP traffic distribution were outside the recorded checks."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/bgp-routing-policy/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/bgp-routing-policy/topology.svg",
     "title": "BGP routing policy",
     "description": "AS 65000 uses loopback iBGP and two eBGP peerings. R2 retains an outbound campus-prefix filter.",
     "nodes": [
@@ -1168,14 +1168,14 @@
       ["Retained prefix filter", "R2–R4 stayed Established. R4 received only 10.30.10.0/24 via that session."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/bgp-routing-policy/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/bgp-routing-policy/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "Best-path selection and RIB installation were distinct. External path competition and traffic steering were untested."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/nat-pat/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/nat-pat/topology.svg",
     "title": "NAT and PAT",
     "description": "Four historical source translation trials used one campus client and R2’s outside interface.",
     "nodes": [
@@ -1202,14 +1202,14 @@
       ["Reported counters", "40 NAT hits, 40 CEF-translated packets and zero NAT misses."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/nat-pat/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/nat-pat/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The final checkpoint omits NAT and temporary test routes. The remote probe destination is unrecorded and multi-client behavior is untested."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/vrf-lite/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/vrf-lite/topology.svg",
     "title": "VRF-Lite with overlapping addresses",
     "description": "R4 binds the same IPv4 loopback address to separate CORPORATE and GUEST routing tables.",
     "nodes": [
@@ -1232,14 +1232,14 @@
       ["Global lookup", "0/5 replies from 172.16.10.1, as expected."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/vrf-lite/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/vrf-lite/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "Tests covered local routing-context isolation. Inter-router VRF forwarding and route leaking were untested."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/gre-ipsec/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/gre-ipsec/topology.svg",
     "title": "GRE over IPsec",
     "description": "R2 and R4 route over a point-to-point GRE tunnel protected by IKEv2 and transport-mode ESP.",
     "nodes": [
@@ -1261,14 +1261,14 @@
       ["ESP counters", "Five integrity verifications. Zero send or receive errors."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/gre-ipsec/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/gre-ipsec/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The checkpoint omits IPsec PFS. Throughput, path MTU behavior, rekey and recovery were unverified."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/ntp/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ntp/topology.svg",
     "title": "Authenticated NTP",
     "description": "R2 uses a loopback-sourced client association to R1 with trusted MD5 key ID 10.",
     "nodes": [
@@ -1290,13 +1290,13 @@
       ["Operational NTP", "Authenticated exchange, synchronization and R2 stratum remain unverified."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/ntp/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ntp/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ]
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/flexible-netflow/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/flexible-netflow/topology.svg",
     "title": "Flexible NetFlow",
     "description": "R1 monitors IPv4 campus ingress and exports aged flow records to the PC2 branch endpoint.",
     "nodes": [
@@ -1323,14 +1323,14 @@
       ["R1 export", "51 packets sent (1,940 bytes) and 47 records exported (1,363 bytes)."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/flexible-netflow/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/flexible-netflow/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The recorded counters establish router-side export. Receiver arrival and template decoding were untested."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-local-span.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/topology-local-span.svg",
     "title": "Local SPAN",
     "description": "Historical session 1 copied both directions of SW3 Gi0/2 to the directly attached PC1 analyzer.",
     "nodes": [
@@ -1352,14 +1352,14 @@
       ["Mirror evidence", "PC1 captured BGP unicast addressed to R1."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The final export confirms session removal and PC1 access VLAN 10 restored."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-rspan.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/topology-rspan.svg",
     "title": "Remote SPAN",
     "description": "Historical session 1 sent copies from SW1 across remote-span VLAN 999 to SW3 and PC1.",
     "nodes": [
@@ -1383,14 +1383,14 @@
       ["Mirror evidence", "VLAN 999 forwarded. PC1 captured an NTP client packet from 2.2.2.2 to 1.1.1.1."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The final export omits both mirror sessions and VLAN 999. Trunk VLANs 10, 20, 30 and 99 were restored."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/span-rspan-erspan/topology-erspan.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/topology-erspan.svg",
     "title": "Encapsulated Remote SPAN",
     "description": "Historical session 1 mirrored both directions of R1 Gi1 and sent GRE-encapsulated copies to PC2.",
     "nodes": [
@@ -1414,14 +1414,14 @@
       ["Outer packet", "IPv4 protocol 47 (GRE), GRE type 0x88BE and sequence numbers 253–257."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/span-rspan-erspan/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/span-rspan-erspan/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "ERSPAN ID and inner frames were not decoded. Offline inspection found no session in the final export."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/ip-sla-object-tracking/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ip-sla-object-tracking/topology.svg",
     "title": "IP SLA and object tracking",
     "description": "On R1, SLA 10 probes 10.30.12.2 and track 10 controls the primary route to 10.30.40.100/32.",
     "nodes": [
@@ -1451,14 +1451,14 @@
       ["Gi2 restored", "SLA OK, track up. Next hop 10.30.12.2, AD 1. PC2 5/5, average 4 ms."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ip-sla-object-tracking/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "Transition duration, established-flow continuity and physical WAN independence were unmeasured."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/ssh-aaa/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ssh-aaa/topology.svg",
     "title": "SSH and local AAA",
     "description": "R1 used SSHv2 to sign in to R2 and verify local authentication and privileged EXEC authorization.",
     "nodes": [
@@ -1483,14 +1483,14 @@
       ["Privilege", "The connected session reported privilege level 15."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/ssh-aaa/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ssh-aaa/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ],
     "note": "The test preceded the later VTY ACL. Layer 2 forwarding path and VTY ACL enforcement remain unverified."
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/acls-copp/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/acls-copp/topology.svg",
     "title": "ACLs and control plane policing",
     "description": "R2 filters management and router-local ICMP. R4 filters server-bound transit traffic.",
     "nodes": [
@@ -1523,13 +1523,13 @@
       ["R2 management ACL", "The permitted-source SSH test failed for an unconfirmed reason. Other trials were skipped."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/acls-copp/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/acls-copp/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ]
   },
   {
-    "svg": "encor-implementation-portfolio/implementations/netconf-restconf/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/netconf-restconf/topology.svg",
     "title": "NETCONF and RESTCONF",
     "description": "R1 initializes model-driven management over SSH and HTTPS with local authentication settings.",
     "nodes": [
@@ -1556,13 +1556,13 @@
       ["RESTCONF client", "Client API communication was skipped."]
     ],
     "sources": [
-      "encor-implementation-portfolio/implementations/netconf-restconf/README.md",
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/netconf-restconf/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md"
     ]
   },
   {
-    "svg": "encor-implementation-portfolio/topology.svg",
+    "svg": "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.svg",
     "complexity": "complex",
     "complex_layout": "flagship.json",
     "brand": "ENCOR  /  FLAGSHIP IMPLEMENTATION",
@@ -1597,22 +1597,22 @@
       ["R2-EDGE-A", "R4-BRANCH", "Tunnel0 · GRE/IPsec", "amber", "logical"]
     ],
     "sources": [
-      "encor-implementation-portfolio/topology.md",
-      "encor-implementation-portfolio/verification.md",
-      "encor-implementation-portfolio/scope.md",
-      "encor-implementation-portfolio/implementations/ospfv2-ospfv3/README.md",
-      "encor-implementation-portfolio/implementations/ospf-summarization/README.md",
-      "encor-implementation-portfolio/implementations/bgp-routing-policy/README.md",
-      "encor-implementation-portfolio/implementations/hsrp-vrrp/README.md",
-      "encor-implementation-portfolio/implementations/gre-ipsec/README.md",
-      "encor-implementation-portfolio/implementations/vrf-lite/README.md",
-      "encor-implementation-portfolio/implementations/ip-sla-object-tracking/README.md",
-      "encor-implementation-portfolio/implementations/flexible-netflow/README.md",
-      "encor-implementation-portfolio/engineering-details.md"
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/topology.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/verification.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/scope.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospfv2-ospfv3/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ospf-summarization/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/bgp-routing-policy/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/hsrp-vrrp/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/gre-ipsec/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/vrf-lite/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/ip-sla-object-tracking/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/implementations/flexible-netflow/README.md",
+      "ENCOR-IMPLEMENTATION-PORTFOLIO/engineering-details.md"
     ]
   },
   {
-    "svg": "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg",
+    "svg": "ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.svg",
     "complexity": "complex",
     "complex_layout": "19a.json",
     "brand": "ENCOR  /  INTEGRATED LAB 19A",
@@ -1636,14 +1636,14 @@
       ["R2-GW-A", "R3-GW-B", "HSRPv2 groups 10 and 20", "amber", "logical"]
     ],
     "sources": [
-      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.md",
-      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/configs/README.md",
-      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md",
-      "encor-integrated-labs/19A-INTEGRATED-ENTERPRISE-NETWORK/scope.md"
+      "ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/topology.md",
+      "ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/configs/README.md",
+      "ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/verification/README.md",
+      "ENCOR-INTEGRATED-LABS/19A-INTEGRATED-ENTERPRISE-NETWORK/scope.md"
     ]
   },
   {
-    "svg": "encor-integrated-labs/20A-DUAL-ISP-WAN/topology.svg",
+    "svg": "ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/topology.svg",
     "complexity": "complex",
     "complex_layout": "20a.json",
     "brand": "ENCOR  /  INTEGRATED LAB 20A",
@@ -1671,14 +1671,14 @@
       ["R1-CORE", "R4-ISP-A", "IP SLA 10 · ICMP to 4.4.4.4", "amber", "logical"]
     ],
     "sources": [
-      "encor-integrated-labs/20A-DUAL-ISP-WAN/topology.md",
-      "encor-integrated-labs/20A-DUAL-ISP-WAN/configs/README.md",
-      "encor-integrated-labs/20A-DUAL-ISP-WAN/verification/README.md",
-      "encor-integrated-labs/20A-DUAL-ISP-WAN/scope.md"
+      "ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/topology.md",
+      "ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/configs/README.md",
+      "ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/verification/README.md",
+      "ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/scope.md"
     ]
   },
   {
-    "svg": "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/topology.svg",
+    "svg": "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/topology.svg",
     "complexity": "complex",
     "complex_layout": "20b.json",
     "brand": "ENCOR  /  20B  ENTERPRISE WAN QOS",
@@ -1702,14 +1702,14 @@
       ["R4-ISP-A", "PC-SERVER", "Gi0/2 ↔ eth0 · 10.20.40.0/24", "green"]
     ],
     "sources": [
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/topology.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/configs/README.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/operation.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/marking.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/policing.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md",
-      "encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/scope.md"
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/topology.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/configs/README.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/operation.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/marking.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/policing.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/troubleshooting/README.md",
+      "ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/scope.md"
     ]
   }
 ]

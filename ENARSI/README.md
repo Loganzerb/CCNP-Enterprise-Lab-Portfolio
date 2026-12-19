@@ -42,4 +42,4 @@ Across Sections 01–03 and their 22 completed drills, the cumulative lab score 
 
 Start with the initial YAML and the investigation brief in each drill. The corrected YAMLs are reference reconstructions based on the supplied configurations and recorded outcomes and **have not been independently boot-tested**. Use the drill verification pages for the recorded live evidence.
 
-[CCNP Enterprise portfolio](../README.md) · [ENCOR implementation portfolio](../encor-implementation-portfolio/README.md)
+[CCNP Enterprise portfolio](../README.md) · [ENCOR implementation portfolio](../ENCOR-IMPLEMENTATION-PORTFOLIO/README.md)

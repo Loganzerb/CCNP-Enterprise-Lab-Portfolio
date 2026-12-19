@@ -1,6 +1,6 @@
 # Integrated Enterprise Networking
 
-This index covers the earlier campus, dual-provider WAN, and QoS projects. These three CML topologies complement the 22 standalone modules and the [final ENCOR Implementation Portfolio](../encor-implementation-portfolio/README.md) in the 26-project portfolio.
+This index covers the earlier campus, dual-provider WAN, and QoS projects. These three CML topologies complement the 22 standalone modules and the [final ENCOR Implementation Portfolio](../ENCOR-IMPLEMENTATION-PORTFOLIO/README.md) in the 26-project portfolio.
 
 | Review order | Engineering focus | Evidence from the completed lab | Build reference |
 |---|---|---|---|

@@ -363,7 +363,7 @@ def diagram(data, measure=None):
                       rect(0, 0, right - x, lower - y, "card", 12, "outline"),
                       rect(1, 13, 4, lower - y - 26, color, 2), *content, "</g>"])
     split = data["svg"].split("/")
-    brand = data.get("brand", "ENCOR  /  IMPLEMENTATION CASE" if split[0] == "encor-implementation-portfolio"
+    brand = data.get("brand", "ENCOR  /  IMPLEMENTATION CASE" if split[0] == "ENCOR-IMPLEMENTATION-PORTFOLIO"
                      else "ENCOR  /  " + split[0].replace("-", " "))
     legend = []
     lx = MARGIN

@@ -2,7 +2,7 @@
 
 I built a reusable enterprise network in Cisco Modeling Labs (CML) and completed its executed configuration scope on December 5, 2026. The implementation connects campus switching, first-hop redundancy, dual-stack routing, BGP policy, NAT/PAT, VRF-Lite, and protected GRE with telemetry, packet mirroring, automated route recovery, infrastructure security, and model-driven management services.
 
-The original 31-lab ENCOR Masterclass used separate exercises. This project uses one campus, routed core, branch, and simulated ISP for the full sequence. The [standalone module index](../README.md#explore-the-modules) and the [earlier integrated projects](../encor-integrated-labs/README.md) remain separately accessible.
+The original 31-lab ENCOR Masterclass used separate exercises. This project uses one campus, routed core, branch, and simulated ISP for the full sequence. The [standalone module index](../README.md#explore-the-modules) and the [earlier integrated projects](../ENCOR-INTEGRATED-LABS/README.md) remain separately accessible.
 
 ## Lab design
 
@@ -49,6 +49,6 @@ The operating results are recorded session observations. The final export was in
 | 20 | [ACLs and CoPP](implementations/acls-copp/README.md) | Configuration complete · most enforcement tests verified |
 | 21 | [NETCONF and RESTCONF](implementations/netconf-restconf/README.md) | Configuration and process initialization verified · API testing skipped |
 
-The evaluated scope spans **18 of 21 planned drills**. QoS was intentionally omitted here and is documented in [Enterprise WAN QoS](../encor-integrated-labs/20B-ENTERPRISE-WAN-QOS/README.md). SNMP/syslog and EEM reviews were deferred. NTP synchronization, NetFlow collector decoding, remaining VTY ACL tests, and client NETCONF/RESTCONF transactions remain unverified.
+The evaluated scope spans **18 of 21 planned drills**. QoS was intentionally omitted here and is documented in [Enterprise WAN QoS](../ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/README.md). SNMP/syslog and EEM reviews were deferred. NTP synchronization, NetFlow collector decoding, remaining VTY ACL tests, and client NETCONF/RESTCONF transactions remain unverified.
 
 [Cisco ENCOR v1.2 exam topics](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf) · [Implementation documentation template](implementation-template.md) · [Back to portfolio](../README.md)
