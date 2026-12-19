@@ -1,8 +1,8 @@
 # Topology and completed configuration reference
 
-Build `OSPF-L2-R2-20261219`. The lab has ten IOSv routers and ten physical links. The [original target-design diagram](TOPOLOGY.svg) emphasizes Ticket 001. The physical wiring and addressing are shared by both YAML files. Policy differences between the original target and completed configuration are recorded below.
+Build `OSPF-L2-R2-20261219`. The lab has ten IOSv routers and ten physical links. The [standardized topology diagram](TOPOLOGY.svg) depicts the completed configuration and recorded final observations. The physical wiring and addressing are shared by both YAML files. Policy differences between the original target and completed configuration are recorded below.
 
-![Ten-router physical topology with the planned virtual backbone link shown dashed](TOPOLOGY.png)
+![Ten-router physical topology with the logical virtual backbone link shown dashed](TOPOLOGY.png)
 
 ## Routers
 
@@ -76,6 +76,6 @@ R1, R2 and R7 Loopback0 IPv6 addresses are `2001:db8:1::1/128`, `2001:db8:2::2/1
 
 ## Differences from the original target design
 
-The supplied SVG and PNG are preserved as the initial design reference. In that design, Area 10 was intended to be totally stubby, R3 was intended to be the sole DR-eligible router on the branch link, the branch summary was planned as /23, and R2 was intended to retain a floating Null0 fallback with AD 250. The actual export has ordinary stub mode, R4 as the DR-eligible endpoint, /22 aggregation and removal of the static route. The completed YAML retains these actual choices. See the [configuration comparison](TROUBLESHOOTING-LOG.md#offline-validation-and-configuration-comparison) for additional IPv6 process differences and evidence limits.
+The [original target-design illustration](https://github.com/Loganzerb/CCNP-Enterprise-Lab-Portfolio/blob/87a097ca12596ae38fff8758edb37b4e3979f398/ENARSI/05-OSPF/OSPF-Mega-Lab-Level-2/TOPOLOGY.svg) remains in the portfolio history. In that design, Area 10 was intended to be totally stubby, R3 was intended to be the sole DR-eligible router on the branch link, the branch summary was planned as /23, and R2 was intended to retain a floating Null0 fallback with AD 250. The actual export has ordinary stub mode, R4 as the DR-eligible endpoint, /22 aggregation and removal of the static route. The completed YAML retains these actual choices. See the [configuration comparison](TROUBLESHOOTING-LOG.md#offline-validation-and-configuration-comparison) for additional IPv6 process differences and evidence limits.
 
 [Level 2 README](README.md)

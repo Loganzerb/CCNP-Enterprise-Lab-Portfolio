@@ -1,6 +1,6 @@
 # OSPF Mega Lab — Level 2 advanced enterprise troubleshooting
 
-![Ten IOSv routers, four OSPF areas, a redundant core and a planned virtual link through Area 30](TOPOLOGY.svg)
+![Ten IOSv routers, four OSPF areas, a redundant core and a virtual link through Area 30](TOPOLOGY.svg)
 
 [PNG topology](TOPOLOGY.png) · [Topology and addressing](TOPOLOGY.md) · [Troubleshooting log and final verification](TROUBLESHOOTING-LOG.md)
 
@@ -24,7 +24,7 @@
 | 30 | R1-CORE, R8-TRANSIT, R9-REMOTE-ABR | Normal transit area carrying the R1–R9 virtual link |
 | Remote Area 0 | R9-REMOTE-ABR, R10-REMOTE | Remote backbone segment joined logically through Area 30 |
 
-OSPFv2 process 1 runs across the ten routers. IPv6 routing and OSPFv3 process 10 are scoped to R1, R2 and R7. The [topology reference](TOPOLOGY.md) supplies the complete interface map, router IDs and policy details. The original target-design illustration highlights Ticket 001 and labels Area 10 as totally stubby. The completed export retains ordinary stub operation, as discussed in the topology reference and log.
+OSPFv2 process 1 runs across the ten routers. IPv6 routing and OSPFv3 process 10 are scoped to R1, R2 and R7. The [topology reference](TOPOLOGY.md) supplies the complete interface map, router IDs and policy details. The standardized diagram reflects the completed configuration, including ordinary stub operation in Area 10 and the R1–R9 virtual link. The evidence panel records the supplied final CML observations. The topology reference and log detail differences from the original target design.
 
 ## Lab files and CML import
 
