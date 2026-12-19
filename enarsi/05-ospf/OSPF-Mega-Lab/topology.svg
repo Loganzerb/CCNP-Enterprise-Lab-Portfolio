@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1050" viewBox="0 0 1120 1050" role="img" aria-labelledby="title desc">
+<title id="title">OSPF Mega Lab | Enterprise troubleshooting</title>
+<desc id="desc">Intended seven-router OSPF topology, seven physical links across area 0, stub area 10 and NSSA area 20. R3 and R5 are ABRs. R6 is the NSSA ASBR. The physical topology and completion evidence are documented in the companion pages.</desc>
+<rect x="0" y="0" width="1120" height="1050" rx="0" fill="#101e30" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="40" font-size="14" font-weight="700" fill="#9ccbfa" text-anchor="start">ENARSI  /  05 OSPF</text>
+<text x="1088" y="40" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="end">INTENDED TOPOLOGY</text>
+<text x="32" y="83" font-size="31" font-weight="700" fill="#f3f7fb" text-anchor="start">OSPF Mega Lab  |  Enterprise troubleshooting</text>
+<text x="32" y="115" font-size="18" font-weight="400" fill="#d4e7f8" text-anchor="start">Seven IOSv routers share OSPF process 1 across the backbone, stub area and NSSA.</text>
+<rect x="32" y="630" width="512" height="192" rx="12" fill="#182c41" fill-opacity=".43" stroke="#8bdeb9" stroke-opacity=".50"/>
+<rect x="576" y="630" width="512" height="192" rx="12" fill="#182c41" fill-opacity=".43" stroke="#f5bc75" stroke-opacity=".50"/>
+<text x="48" y="165" font-size="23" font-weight="700" fill="#9ccbfa" text-anchor="start">AREA 0</text>
+<text x="48" y="190" font-size="16" font-weight="600" fill="#aec4d6" text-anchor="start">Backbone</text>
+<text x="48" y="658" font-size="17" font-weight="700" fill="#8bdeb9" text-anchor="start">AREA 10</text>
+<text x="48" y="680" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Stub</text>
+<text x="592" y="658" font-size="17" font-weight="700" fill="#f5bc75" text-anchor="start">AREA 20</text>
+<text x="592" y="680" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">NSSA</text>
+<path d="M450 205 H230 V330" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="191" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.0.17.0/30</text>
+<text x="340" y="231" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 · Gi0/0</text>
+<path d="M670 205 H890 V330" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="780" y="191" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.0.27.0/30</text>
+<text x="780" y="231" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/1 · Gi0/1</text>
+<path d="M340 386 H780" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="374" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="middle">10.0.12.0/30</text>
+<text x="560" y="412" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="middle">Gi0/0 · Gi0/0</text>
+<path d="M230 442 V510" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="469" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.0.13.0/30</text>
+<text x="246" y="492" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2 · Gi0/0</text>
+<path d="M890 442 V510" fill="none" stroke="#9ccbfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="906" y="469" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.0.25.0/30</text>
+<text x="906" y="492" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/2 · Gi0/0</text>
+<path d="M230 622 V700" fill="none" stroke="#8bdeb9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="651" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.10.34.0/30</text>
+<text x="246" y="674" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1 · Gi0/0</text>
+<path d="M890 622 V700" fill="none" stroke="#f5bc75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="906" y="651" font-size="16" font-weight="600" fill="#f3f7fb" text-anchor="start">10.20.56.0/30</text>
+<text x="906" y="674" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Gi0/1 · Gi0/0</text>
+<rect x="450" y="149" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="451" y="161" width="4" height="88" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="465" y="177" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R7-EDGE</text>
+<text x="465" y="199" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Backbone edge</text>
+<text x="465" y="224" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="508" y="224" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">3.3.3.3</text>
+<text x="465" y="245" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="508" y="245" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.7.1/24</text>
+<rect x="120" y="330" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="121" y="342" width="4" height="88" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="135" y="358" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R1-CORE</text>
+<text x="135" y="380" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Backbone core</text>
+<text x="135" y="405" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="178" y="405" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">1.1.1.1</text>
+<text x="135" y="426" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="178" y="426" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.1.1/24</text>
+<rect x="780" y="330" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="781" y="342" width="4" height="88" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="795" y="358" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R2-CORE</text>
+<text x="795" y="380" font-size="15" font-weight="600" fill="#9ccbfa" text-anchor="start">Backbone core</text>
+<text x="795" y="405" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="838" y="405" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">2.2.2.2</text>
+<text x="795" y="426" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="838" y="426" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.2.1/24</text>
+<rect x="120" y="510" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="121" y="522" width="4" height="88" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="135" y="538" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R3-STUB-ABR</text>
+<text x="135" y="560" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Area 0 / 10 ABR</text>
+<text x="135" y="585" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="178" y="585" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">4.4.4.4</text>
+<text x="135" y="606" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="178" y="606" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.3.1/24</text>
+<rect x="780" y="510" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="781" y="522" width="4" height="88" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="795" y="538" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R5-NSSA-ABR</text>
+<text x="795" y="560" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">Area 0 / 20 ABR</text>
+<text x="795" y="585" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="838" y="585" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">6.6.6.6</text>
+<text x="795" y="606" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="838" y="606" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.5.1/24</text>
+<rect x="120" y="700" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="121" y="712" width="4" height="88" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="135" y="728" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R4-BRANCH</text>
+<text x="135" y="750" font-size="15" font-weight="600" fill="#8bdeb9" text-anchor="start">Stub internal router</text>
+<text x="135" y="775" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="178" y="775" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">5.5.5.5</text>
+<text x="135" y="796" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="178" y="796" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.10.1/24</text>
+<rect x="780" y="700" width="220" height="112" rx="10" fill="#182c41" stroke="#344b61"/>
+<rect x="781" y="712" width="4" height="88" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="795" y="728" font-size="21" font-weight="700" fill="#f3f7fb" text-anchor="start">R6-NSSA-ASBR</text>
+<text x="795" y="750" font-size="15" font-weight="600" fill="#f5bc75" text-anchor="start">External redistribution</text>
+<text x="795" y="775" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">RID</text>
+<text x="838" y="775" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">7.7.7.7</text>
+<text x="795" y="796" font-size="14" font-weight="600" fill="#aec4d6" text-anchor="start">Lo0</text>
+<text x="838" y="796" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">172.16.20.1/24</text>
+<text x="32" y="859" font-size="24" font-weight="700" fill="#f3f7fb" text-anchor="start">Level 1 completion and evidence</text>
+<text x="1088" y="859" font-size="13" font-weight="600" fill="#aec4d6" text-anchor="end">OWNER REPORT + FINAL CONFIGURATION</text>
+<rect x="32" y="879" width="1056" height="30" rx="5" fill="#243b50" stroke="none"/>
+<text x="48" y="900" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Scope</text>
+<text x="380" y="900" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Documented result</text>
+<rect x="32" y="911" width="1056" height="24" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="928" font-size="15" font-weight="400" fill="#f3f7fb" text-anchor="start">Physical topology</text>
+<text x="380" y="928" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">7 routers / 7 links · initial and final exports agree</text>
+<rect x="32" y="936" width="1056" height="24" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="953" font-size="15" font-weight="400" fill="#f3f7fb" text-anchor="start">Troubleshooting series</text>
+<text x="380" y="953" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">12 of 12 tickets · owner-reported completion</text>
+<rect x="32" y="961" width="1056" height="24" rx="0" fill="#182c41" stroke="none"/>
+<text x="48" y="978" font-size="15" font-weight="400" fill="#f3f7fb" text-anchor="start">Area configuration</text>
+<text x="380" y="978" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">R3–R4 area 10; R5–R6 NSSA · final export</text>
+<rect x="32" y="986" width="1056" height="24" rx="0" fill="#1d3247" stroke="none"/>
+<text x="48" y="1003" font-size="15" font-weight="400" fill="#f3f7fb" text-anchor="start">Operational replay</text>
+<text x="380" y="1003" font-size="15" font-weight="400" fill="#d4e7f8" text-anchor="start">Independent live CML replay remains unverified</text>
+<text x="32" y="1034" font-size="13" font-weight="400" fill="#aec4d6" text-anchor="start">Source · TOPOLOGY.md and TROUBLESHOOTING-LOG.md</text>
+<rect x="700" y="1021" width="4" height="16" rx="2" fill="#9ccbfa" stroke="none"/>
+<text x="710" y="1034" font-size="14" font-weight="600" fill="#9ccbfa" text-anchor="start">Area 0</text>
+<rect x="830" y="1021" width="4" height="16" rx="2" fill="#8bdeb9" stroke="none"/>
+<text x="840" y="1034" font-size="14" font-weight="600" fill="#8bdeb9" text-anchor="start">Area 10</text>
+<rect x="960" y="1021" width="4" height="16" rx="2" fill="#f5bc75" stroke="none"/>
+<text x="970" y="1034" font-size="14" font-weight="600" fill="#f5bc75" text-anchor="start">Area 20</text>
+</g>
+</svg>

@@ -1,6 +1,8 @@
 # OSPF Mega Lab — Level 1 enterprise troubleshooting
 
-[Topology and addressing](TOPOLOGY.md) · [Troubleshooting log and post-lab evidence](TROUBLESHOOTING-LOG.md) · [Section 05](../README.md)
+![Seven IOSv routers connected across area 0, stub area 10 and NSSA area 20, with link subnets and router IDs](topology.svg)
+
+[SVG](topology.svg) · [2× PNG](topology.png) · [Topology and addressing](TOPOLOGY.md) · [Troubleshooting log and post-lab evidence](TROUBLESHOOTING-LOG.md) · [Section 05](../README.md)
 
 ## Overview
 

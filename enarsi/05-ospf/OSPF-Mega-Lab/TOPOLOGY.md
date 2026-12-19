@@ -1,20 +1,10 @@
 # OSPF Mega Lab | Topology and addressing
 
-[Lab instructions](README.md) · [Troubleshooting log](TROUBLESHOOTING-LOG.md)
+[Lab instructions](README.md) · [SVG](topology.svg) · [2× PNG](topology.png) · [Troubleshooting log](TROUBLESHOOTING-LOG.md)
 
-This is the intended design. Use IOS output to establish the current state.
+This is the intended design. Solid lines represent physical links, with colors identifying OSPF areas. Interface pairs are shown from left to right or top to bottom. Use IOS output to establish the current state.
 
-```text
-                            R7-EDGE
-                           /       \
-                          /         \
-                     R1-CORE-------R2-CORE
-                        |             |
-    Area 0         R3-STUB-ABR   R5-NSSA-ABR
-                        |             |
-    Area 10 (stub)      |             |    Area 20 (NSSA)
-                    R4-BRANCH    R6-NSSA-ASBR
-```
+![Seven IOSv routers connected across area 0, stub area 10 and NSSA area 20, with link subnets and router IDs](topology.svg)
 
 R1, R2 and R7 form a triangle in area 0. The two area border routers (ABRs) connect the backbone to areas 10 and 20. R6 is the autonomous system boundary router (ASBR) in the NSSA.
 
