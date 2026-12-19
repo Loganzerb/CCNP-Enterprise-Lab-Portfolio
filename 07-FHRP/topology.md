@@ -2,7 +2,7 @@
 
 ### HSRP and VRRP campus lab
 
-![FHRP campus topology](topology-campus.svg)
+![FHRP campus topology](topology.svg)
 
 [Campus topology PNG (2×)](topology.png)
 

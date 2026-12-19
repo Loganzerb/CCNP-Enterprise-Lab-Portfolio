@@ -4,7 +4,7 @@ These commands reconstruct the changes supported by the Part 5 lab. Device names
 
 ## Saved checkpoint
 
-[PIM-SM_BSR_September_24th.yaml](PIM-SM_BSR_September_24th.yaml) is the supplied seven-node CML export, preserved unchanged. It uses the `iosv-159-3-m3` image definition and includes the R3–R5 link, loopback reachability and both Candidate BSR commands at priority 20.
+[bsr-checkpoint.yaml](bsr-checkpoint.yaml) is the supplied seven-node CML export, originally named `PIM-SM_BSR_September_24th.yaml` and preserved unchanged. It uses the `iosv-159-3-m3` image definition and includes the R3–R5 link, loopback reachability and both Candidate BSR commands at priority 20.
 
 **This is an intermediate checkpoint.** R3 Gi0/0 and Gi0/1 lack `ip pim sparse-mode`, and R2 does not yet have `ip pim rp-candidate Loopback0`. The export therefore preserves the conditions behind the later investigation. Importing it alone does not reproduce the completed BSR state.
 

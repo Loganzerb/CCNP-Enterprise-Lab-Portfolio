@@ -116,7 +116,7 @@
 <text x="44" y="1394" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The external-root and PVST Simulation tests are different stages. No endpoint or throughput tests were retained.</text>
 <text x="32" y="1424" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
 <a href="topology.md"><text x="172" y="1424" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
-<a href="CCNP_MASTERCLASS_MSTP.yaml"><text x="283" y="1424" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CCNP_MASTERCLASS_MSTP.yaml</text></a>
-<a href="verification/README.md"><text x="530" y="1424" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
+<a href="CML-LAB.yaml"><text x="283" y="1424" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CML-LAB.yaml</text></a>
+<a href="verification/README.md"><text x="406" y="1424" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

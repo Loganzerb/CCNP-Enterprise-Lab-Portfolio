@@ -22,7 +22,7 @@ The HSRP, VRRP, and GLBP exercises connect gateway selection to upstream routing
 
 ## Lab design
 
-![FHRP campus topology with redundant distribution gateways and client VLANs](topology-campus.svg)
+![FHRP campus topology with redundant distribution gateways and client VLANs](topology.svg)
 
 [Campus topology PNG (2×)](topology.png)
 

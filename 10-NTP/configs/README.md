@@ -1,6 +1,6 @@
 # NTP configurations and reproduction guide
 
-Start with the supplied [CML export](../CCNP_MASTERCLASS_LAB_September_18th.yaml). It contains the five devices, four physical links and the two-source NTP configuration from the end of the September 18 session.
+Start with the supplied [CML export](../CML-LAB.yaml), originally named `CCNP_MASTERCLASS_LAB_September_18th.yaml`. It contains the five devices, four physical links and the two-source NTP configuration from the end of the September 18 session.
 
 ## Configuration files
 

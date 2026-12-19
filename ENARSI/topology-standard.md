@@ -2,6 +2,10 @@
 
 [RD-01 Redistribution direction](03-REDISTRIBUTION/RD-01/topology.svg) sets the visual reference. Use the navy background, Segoe UI type, dark device cards with colored accent bars, and blue, amber and green palette across the portfolio. Identify nodes by their CML name, give each a short role, and explain the colors and line styles used by that diagram. Keep genuine CML screenshots in their evidence locations and identify them as captures.
 
+## File and directory naming
+
+Use uppercase hyphenated names for top-level portfolio collections and numbered sections. Keep `README.md` as the entry point and use lowercase hyphenated names for supporting Markdown files. Match SVG and 2× PNG basenames (for example, `topology.svg` and `topology.png`). Publish a reusable standalone CML checkpoint as `CML-LAB.yaml`; preserve source names in provenance notes. Use descriptive checkpoint names for distinct configurations and `initial.yaml` / `corrected.yaml` for ENARSI troubleshooting pairs.
+
 ## Select a level of detail
 
 | Complexity | Show in the illustration | Document in Markdown |
@@ -66,4 +70,4 @@ Pass repository-relative SVG paths to limit a run. `--check-svg` compares comple
 | ENCOR flagship and integrated lab overviews | 4 | 4 |
 | **Total** | **77** | **4** |
 
-The four refined ENCOR overviews use the architecture-first layout. The portfolio also includes the differently named campus FHRP pair. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)
+The four refined ENCOR overviews use the architecture-first layout. The campus FHRP illustration uses the standard topology.svg and topology.png filenames. The native AAA workbench screenshot and QoS measurement chart remain in the supporting evidence. [AAA capture](../20-AAA-DEVICE-SECURITY/verification/README.md) · [QoS measurements](../ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/verification/traffic-performance.png)

@@ -41,7 +41,7 @@ The VTI supplied the routed tunnel directly, without GRE. An IPsec profile appli
 
 The recorded validation includes **IKEv2 READY**, **5/5 tunnel-address replies**, **FULL adjacency**, and **10/10 loopback-to-loopback replies from R3 to R1**. R3's final counters were **44 encapsulated/encrypted** and **51 decapsulated/decrypted**, with **zero errors** and both ESP SAs **ACTIVE(ACTIVE)**.
 
-[IKEv2/VTI configuration stages](configs/vti.md) · [VTI routing and validation](verification/07-vti.md) · [Sanitized CML export](configs/IKEv2-VTI-CML-sanitized.yaml)
+[IKEv2/VTI configuration stages](configs/vti.md) · [VTI routing and validation](verification/07-vti.md) · [Sanitized CML export](configs/ikev2-vti-sanitized.yaml)
 
 ## Compare the two lab designs
 

@@ -46,7 +46,7 @@ This is the client-facing port policy discussed in [Case 01](../troubleshooting/
 
 ## Reuse
 
-Use [the CML export](../CCNP_MASTERCLASS_STP.yaml) for its complete node and link map. These separate files make the embedded switch settings easier to inspect. They contain console headers and platform boilerplate and have not been converted into clean paste-ready scripts.
+Use [the CML export](../CML-LAB.yaml), originally supplied as `CCNP_MASTERCLASS_STP.yaml`, for its complete node and link map. These separate files make the embedded switch settings easier to inspect. They contain console headers and platform boilerplate and have not been converted into clean paste-ready scripts.
 
 Check VLAN creation after import: allowed-VLAN lists alone do not create the VLAN database. Establish a fresh baseline before applying a case's temporary changes.
 

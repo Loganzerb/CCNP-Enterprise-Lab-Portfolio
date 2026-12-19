@@ -54,7 +54,7 @@ The main region is **CCNP_MST, revision 1**. Instance 0, the Internal Spanning T
 | [Configurations](configs/README.md) | Five saved device files explained by role, important settings and experiment stage |
 | [Verification](verification/README.md) | An index of every retained capture with a short interpretation |
 | [Troubleshooting](troubleshooting/README.md) | Seven cases with symptoms, reasoning and the available recovery evidence |
-| [CML export](CCNP_MASTERCLASS_MSTP.yaml) | Original saved five-switch lab; read the configuration guide before import |
+| [CML export](CML-LAB.yaml) | Original saved five-switch lab; read the configuration guide before import |
 | [Technical references](references.md) | Cisco explanations supporting the protocol interpretation |
 
 ## Evidence scope

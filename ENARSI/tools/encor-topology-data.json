@@ -139,7 +139,7 @@
       ["Temporary LACP test", "SW5 Po1 stayed in use and Root/Forwarding after losing one member."]
     ],
     "sources": [
-      "04-STP/CCNP_MASTERCLASS_STP.yaml",
+      "04-STP/CML-LAB.yaml",
       "04-STP/verification/README.md"
     ],
     "note": "The topology shows saved wiring. Port roles vary by VLAN and experiment, and standalone endpoint pings were not retained."
@@ -175,7 +175,7 @@
     ],
     "sources": [
       "05-MSTP/topology.md",
-      "05-MSTP/CCNP_MASTERCLASS_MSTP.yaml",
+      "05-MSTP/CML-LAB.yaml",
       "05-MSTP/verification/README.md"
     ],
     "note": "The external-root and PVST Simulation tests are different stages. No endpoint or throughput tests were retained."
@@ -215,7 +215,7 @@
     "note": "Trunks allow VLANs 1, 10, 20, 30 and 99. Native VLAN 99. Captures do not measure member traffic distribution."
   },
   {
-    "svg": "07-FHRP/topology-campus.svg",
+    "svg": "07-FHRP/topology.svg",
     "png": "07-FHRP/topology.png",
     "title": "Campus gateway redundancy",
     "description": "The campus lab splits healthy HSRP roles across VLANs 10 and 20 and later reuses VLAN 20 for VRRP.",
@@ -390,7 +390,7 @@
     ],
     "sources": [
       "10-NTP/topology.md",
-      "10-NTP/CCNP_MASTERCLASS_LAB_September_18th.yaml",
+      "10-NTP/CML-LAB.yaml",
       "10-NTP/verification/README.md"
     ],
     "note": "The export predates the loopback and ACL stages. The later repairs lack a final synchronized-status capture."

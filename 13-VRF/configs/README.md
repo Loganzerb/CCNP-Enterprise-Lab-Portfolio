@@ -2,7 +2,7 @@
 
 ## Original CML checkpoint
 
-[CCNP_VRF_Sept_27th-baseline.yaml](CCNP_VRF_Sept_27th-baseline.yaml) preserves the complete readable contents of the requested `CCNP_VRF_Sept_27th (1).yaml` attachment. The filename is simplified for repository navigation; the source was recovered from the attachment’s numbered text preview with all lines present.
+[vrf-baseline.yaml](vrf-baseline.yaml) preserves the complete readable contents of the requested `CCNP_VRF_Sept_27th (1).yaml` attachment. The filename is simplified for repository navigation; the source was recovered from the attachment’s numbered text preview with all lines present.
 
 The checkpoint has **three IOSv routers and two links**, using image definition `iosv-159-3-m3`. It contains BLUE/RED VRF definitions, overlapping transit addresses and interface bindings. It precedes the CE Loopback0 additions, static-route faults and SHARED-SVC expansion. It is not a final four-node export.
 

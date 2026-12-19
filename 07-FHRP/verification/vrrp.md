@@ -13,9 +13,9 @@ The combined delayed-recovery capture still recorded **70/78 replies and 10% rep
 
 **Read by task:** [Election](#configuration-and-steady-state) · [Interface failure](#gateway-interface-failure) · [Upstream tracking](#upstream-tracking) · [Recovery ordering](#recovery-ordering) · [Packet-loss limits](#recovery-verification)
 
-![Campus topology reused for the VLAN 20 VRRP phase](../topology-campus.svg)
+![Campus topology reused for the VLAN 20 VRRP phase](../topology.svg)
 
-The [campus topology](../topology-campus.svg) was reused for this phase: VLAN 20 used VRRP in place of its earlier HSRP group.
+The [campus topology](../topology.svg) was reused for this phase: VLAN 20 used VRRP in place of its earlier HSRP group.
 
 [Campus topology PNG (2×)](../topology.png)
 

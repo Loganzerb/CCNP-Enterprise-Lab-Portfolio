@@ -22,7 +22,7 @@ The final files do not preserve every temporary fault or priority change. They c
 
 ## Rebuild from the export
 
-The [original CML YAML](../CCNP_MASTERCLASS_MSTP.yaml) contains five IOSvL2 nodes and six links. The device files correspond to its embedded configuration blocks; their original content is retained.
+The [original CML YAML](../CML-LAB.yaml), supplied as `CCNP_MASTERCLASS_MSTP.yaml`, contains five IOSvL2 nodes and six links. The device files correspond to its embedded configuration blocks; their original content is retained.
 
 Before replaying an exercise:
 

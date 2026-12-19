@@ -108,7 +108,7 @@
 <text x="44" y="1163" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The export predates the loopback and ACL stages. The later repairs lack a final synchronized-status capture.</text>
 <text x="32" y="1193" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
 <a href="topology.md"><text x="172" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">topology.md</text></a>
-<a href="CCNP_MASTERCLASS_LAB_September_18th.yaml"><text x="283" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CCNP_MASTERCLASS_LAB_September_18th.yaml</text></a>
-<a href="verification/README.md"><text x="632" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
+<a href="CML-LAB.yaml"><text x="283" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CML-LAB.yaml</text></a>
+<a href="verification/README.md"><text x="406" y="1193" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

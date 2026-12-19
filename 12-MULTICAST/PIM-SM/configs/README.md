@@ -51,7 +51,7 @@ The RP uses Loopback0; R2's unused Gi0/2 is not part of PIM. During setup, PIM w
 
 [BSR configuration guide](bsr.md) covers the added R5 router, candidate roles, election tests, PIM repair and temporary second-RP experiment.
 
-The [September 24 CML export](PIM-SM_BSR_September_24th.yaml) is an **intermediate checkpoint**: it retains missing PIM on R3 Gi0/0 and Gi0/1 and predates R2's Candidate RP configuration. The guide identifies the later changes; the export alone is not the final completed state.
+The [September 24 CML export](bsr-checkpoint.yaml) is an **intermediate checkpoint**: it retains missing PIM on R3 Gi0/0 and Gi0/1 and predates R2's Candidate RP configuration. The guide identifies the later changes; the export alone is not the final completed state.
 
 [Phase overview](../bsr.md) · [BSR evidence](../verification/README.md#bsr)
 

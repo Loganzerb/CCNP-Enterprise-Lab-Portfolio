@@ -20,7 +20,7 @@ These extracts use the classic handoff and captured settings. Area 0, network st
 | [R1-VTI.cfg](R1-VTI.cfg) · [R3-VTI.cfg](R3-VTI.cfg) | Selected actual node configuration from the saved VTI CML export |
 | [R2-VTI-TRANSIT.cfg](R2-VTI-TRANSIT.cfg) | Saved transit interface settings |
 | [IKEv2/VTI configuration stages](vti.md) | Object roles, selected settings, and direct OSPF over Tunnel0 |
-| [Sanitized CML export](IKEv2-VTI-CML-sanitized.yaml) | Complete three-node VTI checkpoint, preserving wiring and saved settings |
+| [Sanitized CML export](ikev2-vti-sanitized.yaml) | Complete three-node VTI checkpoint, preserving wiring and saved settings |
 
 The source export was named `GRE with IPsec_Oct_1st.yaml`, but its saved nodes contain the completed IKEv2 VTI configuration. The published copy uses a clearer filename and replaces the two PSK values with `REPLACE_WITH_SHARED_VTI_LAB_KEY`. Other saved settings and the CML structure are retained. It has not been re-imported or rerun during documentation work.
 

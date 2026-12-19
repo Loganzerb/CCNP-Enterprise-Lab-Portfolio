@@ -49,7 +49,7 @@ The saved design uses Rapid PVST+ and long path costs. The topology shows physic
 | [Configurations](configs/README.md) | Five switch files, root priorities, protection settings, and import notes |
 | [Verification](verification/README.md) | All nine captures, with interpretation guides for each topic |
 | [Troubleshooting](troubleshooting/README.md) | Eleven exercises covering protection, consistency, path selection, and bundles |
-| [CML export](CCNP_MASTERCLASS_STP.yaml) | Saved topology and embedded device configurations |
+| [CML export](CML-LAB.yaml) | Saved topology and embedded device configurations |
 
 For a first technical review, follow the LACP sequence through its baseline, member failure, and negotiation failure. The protection cases explain their documented exercises and identify which event captures are unavailable.
 

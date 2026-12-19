@@ -11,7 +11,7 @@ The campus exercises connect Active/Standby placement to the upstream path that 
 
 **Read by task:** [Healthy placement](#dual-vlan-placement) · [Tracking and recovery case](../troubleshooting/scenario-1-hsrp-upstream-black-hole.md) · [Authentication](#authentication-mismatch) · [Timers](#custom-timers) · [Recovery checks](#recovery-verification)
 
-![Campus topology](../topology-campus.svg)
+![Campus topology](../topology.svg)
 
 [Campus topology PNG (2×)](../topology.png)
 

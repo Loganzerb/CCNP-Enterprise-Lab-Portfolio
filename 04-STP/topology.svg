@@ -149,7 +149,7 @@
 <text x="344" y="1502" font-size="16" font-weight="400" fill="#f3f7fb" text-anchor="start">SW5 Po1 stayed in use and Root/Forwarding after losing one member.</text>
 <text x="44" y="1542" font-size="16" font-weight="400" fill="#aec4d6" text-anchor="start">The topology shows saved wiring. Port roles vary by VLAN and experiment, and standalone endpoint pings were not retained.</text>
 <text x="32" y="1572" font-size="15" font-weight="600" fill="#aec4d6" text-anchor="start">Source documents</text>
-<a href="CCNP_MASTERCLASS_STP.yaml"><text x="172" y="1572" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CCNP_MASTERCLASS_STP.yaml</text></a>
-<a href="verification/README.md"><text x="405" y="1572" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
+<a href="CML-LAB.yaml"><text x="172" y="1572" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">CML-LAB.yaml</text></a>
+<a href="verification/README.md"><text x="295" y="1572" font-size="15" font-weight="400" fill="#9ccbfa" text-anchor="start">verification/README.md</text></a>
 </g>
 </svg>

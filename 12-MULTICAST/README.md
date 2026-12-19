@@ -1,4 +1,4 @@
-# Multicast — receiver interest, shared trees and forwarding decisions
+# 12 — Multicast: Receiver interest, shared trees and forwarding decisions
 
 These labs trace how a network discovers receivers, selects multicast paths and responds when configuration or routing changes. Each subsection connects a plain-English outcome to configuration, device evidence and the decisions used to diagnose it.
 

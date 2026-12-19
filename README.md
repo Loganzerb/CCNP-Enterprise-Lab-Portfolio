@@ -30,13 +30,13 @@ The cumulative lab score combines the first attempts from Sections 01 and 02 (23
 
 [Section 05 — OSPF](ENARSI/05-OSPF/README.md) covers twelve completed tickets in a persistent seven-router lab. The [verification summary](ENARSI/05-OSPF/OSPF-Mega-Lab/verification.md) records the owner-reported completion and configuration evidence.
 
-[Download Section 03](ENARSI/03-REDISTRIBUTION/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](ENARSI/04-EIGRP/ENARSI-Section-04-EIGRP.zip)
+[Download Section 03](ENARSI/03-REDISTRIBUTION/ENARSI-Section-03-Redistribution.zip) · [Download Section 04](ENARSI/04-EIGRP/ENARSI-Section-04-EIGRP.zip) · [Download OSPF initial lab](ENARSI/05-OSPF/OSPF-Mega-Lab/initial.yaml)
 
 The topology illustrations show the documented lab designs. Native CML screenshots are labeled separately in the lab evidence. [Topology visual standard and portfolio audit](ENARSI/topology-standard.md) · [Original AAA workbench screenshot](20-AAA-DEVICE-SECURITY/verification/cml-workbench-capture.png)
 
 ## Integrated Enterprise Networking
 
-The portfolio covers **26 CML projects** across 22 standalone modules and four integrated environments.
+The ENCOR portfolio covers **26 CML projects** across 22 standalone modules and four integrated environments. The separate [ENARSI troubleshooting portfolio](ENARSI/README.md) organizes routing investigations into five sections.
 
 ### [Integrated Enterprise Network — CCNP ENCOR Implementation Portfolio](ENCOR-IMPLEMENTATION-PORTFOLIO/README.md)
 
@@ -71,6 +71,8 @@ Captured CLI shows the default route and CEF selection moving to **ISP-B after t
 [Open the complete 20A project](ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/README.md) · [Captured failover and recovery](ENCOR-INTEGRATED-LABS/20A-DUAL-ISP-WAN/verification/tracked-default.md)
 
 ### [20B — Enterprise WAN QoS](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/README.md)
+
+[![Seven-device WAN topology showing classification, marking, scheduling and the configured floating path](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/topology.svg)](ENCOR-INTEGRATED-LABS/20B-ENTERPRISE-WAN-QOS/README.md#lab-design)
 
 I used ACL classification, DSCP marking, and hierarchical QoS to manage application flows at the WAN edge. In a temporary ingress policing test, captured router and iPerf output matched **932 policer drops to 932 lost datagrams**. After I restored AF21, ingress and egress business classification each increased by **2,391 packets**.
 
@@ -185,14 +187,14 @@ The cases distinguish configured intent, observed device state, and tested servi
 
 | CML export | Saved state | Configuration guide |
 |---|---|---|
-| [STP](04-STP/CCNP_MASTERCLASS_STP.yaml) | Switching checkpoint | [STP settings](04-STP/configs/README.md) |
-| [MSTP](05-MSTP/CCNP_MASTERCLASS_MSTP.yaml) | Region and boundary checkpoint | [MSTP settings](05-MSTP/configs/README.md) |
+| [STP](04-STP/CML-LAB.yaml) | Switching checkpoint | [STP settings](04-STP/configs/README.md) |
+| [MSTP](05-MSTP/CML-LAB.yaml) | Region and boundary checkpoint | [MSTP settings](05-MSTP/configs/README.md) |
 | [EtherChannel](06-ETHERCHANNEL/CML-LAB.yaml) | Link-aggregation checkpoint | [Bundle settings](06-ETHERCHANNEL/configs/README.md) |
-| [NTP](10-NTP/CCNP_MASTERCLASS_LAB_September_18th.yaml) | Earlier hierarchy checkpoint | [Later source changes](10-NTP/configs/README.md) |
+| [NTP](10-NTP/CML-LAB.yaml) | Earlier hierarchy checkpoint | [Later source changes](10-NTP/configs/README.md) |
 | NAT: [Incident 01](08-NAT/configs/incident-01-original.yaml) / [Incident 02](08-NAT/configs/incident-02-original.yaml) | Original fault states | [Repairs and final configurations](08-NAT/configs/README.md) |
-| [Multicast BSR](12-MULTICAST/PIM-SM/configs/PIM-SM_BSR_September_24th.yaml) | Intermediate seven-node checkpoint | [Completion steps](12-MULTICAST/PIM-SM/configs/bsr.md) |
-| [VRF](13-VRF/configs/CCNP_VRF_Sept_27th-baseline.yaml) | Original three-router isolation stage | [Shared-service additions](13-VRF/configs/README.md) |
-| [Section 14 VTI](14-GRE-IPSEC-TUNNELING/configs/IKEv2-VTI-CML-sanitized.yaml) | Saved three-router IKEv2 VTI and OSPF checkpoint; key sanitized | [VTI settings and provenance](14-GRE-IPSEC-TUNNELING/configs/vti.md) |
+| [Multicast BSR](12-MULTICAST/PIM-SM/configs/bsr-checkpoint.yaml) | Intermediate seven-node checkpoint | [Completion steps](12-MULTICAST/PIM-SM/configs/bsr.md) |
+| [VRF](13-VRF/configs/vrf-baseline.yaml) | Original three-router isolation stage | [Shared-service additions](13-VRF/configs/README.md) |
+| [Section 14 VTI](14-GRE-IPSEC-TUNNELING/configs/ikev2-vti-sanitized.yaml) | Saved three-router IKEv2 VTI and OSPF checkpoint; key sanitized | [VTI settings and provenance](14-GRE-IPSEC-TUNNELING/configs/vti.md) |
 | [EEM](15-EEM/CML-LAB.yaml) | Completed two-router lab with two retained applets; device-specific material sanitized | [Retained and temporary applets](15-EEM/configs/README.md) |
 | [Flexible NetFlow](16-NETFLOW/CML-LAB.yaml) | Completed four-node lab; public configuration sanitized, collector IPv4 address applied interactively | [Flow settings and collector setup](16-NETFLOW/configs/README.md) |
 | [ERSPAN](17-SPAN-RSPAN-ERSPAN/CML-LAB.yaml) | Final four-node ERSPAN source lab; public configuration sanitized, collector IPv4 address applied interactively | [Session settings and reproduction](17-SPAN-RSPAN-ERSPAN/configs/README.md) |

@@ -28,6 +28,6 @@ The image shows the **final connected roles**: R5 elected at BSR priority 20, R3
 
 ## Source and checkpoint
 
-Wiring and interface addresses were checked against the [September 24 CML export](configs/PIM-SM_BSR_September_24th.yaml). That file predates the completed repair and Candidate RP setup. The diagram shows the completed intended roles; use the [completion commands](configs/bsr.md#complete-the-saved-checkpoint) when resuming from the export.
+Wiring and interface addresses were checked against the [September 24 CML export](configs/bsr-checkpoint.yaml). That file predates the completed repair and Candidate RP setup. The diagram shows the completed intended roles; use the [completion commands](configs/bsr.md#complete-the-saved-checkpoint) when resuming from the export.
 
 [Original static-RP topology](topology.md) · [BSR overview](bsr.md) · [Back to PIM-SM](README.md)
