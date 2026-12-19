@@ -1,0 +1,272 @@
+lab:
+  description: One persistent seven-router enterprise OSPF troubleshooting environment. All incidents are preloaded.
+    Solve sequential tickets in chat; do not re-import or reset after repairs.
+  notes: 'Student lab: inspect via IOS CLI. All faults are preloaded and coexist. Resolving one ticket may reveal
+    another. Preserve repairs; never reset the lab between tickets. Instructor presents tickets sequentially.'
+  timestamp: 1797630000.0
+  title: ENARSI OSPF - ONE MEGA LAB (All Faults Preloaded)
+  version: 0.0.4
+nodes:
+- id: n0
+  label: R1-CORE
+  node_definition: iosv
+  x: -450
+  y: -150
+  configuration: "hostname R1-CORE\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description TO R2-CORE\n\
+    \ ip ospf priority 0\n ip ospf cost 100\n ip address 10.0.12.1 255.255.255.252\n no shutdown\ninterface GigabitEthernet0/1\n\
+    \ description TO R7-EDGE\n ip address 10.0.17.1 255.255.255.252\n no shutdown\ninterface GigabitEthernet0/2\n\
+    \ description TO R3-STUB-ABR\n ip address 10.0.13.1 255.255.255.252\n no shutdown\ninterface Loopback0\n ip\
+    \ address 172.16.1.1 255.255.255.0\nrouter ospf 1\n router-id 1.1.1.1\n log-adjacency-changes detail\n network\
+    \ 10.0.12.1 0.0.0.0 area 0\n network 10.0.17.1 0.0.0.0 area 0\n network 10.0.13.1 0.0.0.0 area 0\n network 172.16.1.1\
+    \ 0.0.0.0 area 0\nip route 203.0.113.0 255.255.255.0 Null0\nrouter ospf 1\n redistribute static subnets route-map\
+    \ STATIC-ONLY\nexit\nip prefix-list STATIC-ONLY seq 5 permit 203.0.113.0/25\nroute-map STATIC-ONLY permit 10\n\
+    \ match ip address prefix-list STATIC-ONLY\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n1
+  label: R2-CORE
+  node_definition: iosv
+  x: -50
+  y: -150
+  configuration: "hostname R2-CORE\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description TO R1-CORE\n\
+    \ ip ospf priority 0\n ip address 10.0.12.2 255.255.255.252\n no shutdown\n ip ospf hello-interval 30\ninterface\
+    \ GigabitEthernet0/1\n description TO R7-EDGE\n ip address 10.0.27.2 255.255.255.252\n no shutdown\ninterface\
+    \ GigabitEthernet0/2\n description TO R5-NSSA-ABR\n ip address 10.0.25.1 255.255.255.252\n no shutdown\ninterface\
+    \ Loopback0\n ip address 172.16.2.1 255.255.255.0\nrouter ospf 1\n router-id 2.2.2.2\n log-adjacency-changes\
+    \ detail\n network 10.0.12.2 0.0.0.0 area 0\n network 10.0.27.2 0.0.0.0 area 0\n network 10.0.25.1 0.0.0.0 area\
+    \ 0\n network 172.16.2.1 0.0.0.0 area 0\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n2
+  label: R7-EDGE
+  node_definition: iosv
+  x: -250
+  y: -350
+  configuration: "hostname R7-EDGE\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description TO R1-CORE\n\
+    \ ip ospf authentication message-digest\n ip ospf message-digest-key 1 md5 LabKey123\n ip address 10.0.17.2\
+    \ 255.255.255.252\n no shutdown\ninterface GigabitEthernet0/1\n description TO R2-CORE\n ip address 10.0.27.1\
+    \ 255.255.255.252\n no shutdown\ninterface Loopback0\n ip address 172.16.7.1 255.255.255.0\nrouter ospf 1\n\
+    \ router-id 3.3.3.3\n log-adjacency-changes detail\n network 10.0.17.2 0.0.0.0 area 0\n network 10.0.27.1 0.0.0.0\
+    \ area 0\n network 172.16.7.1 0.0.0.0 area 0\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n3
+  label: R3-STUB-ABR
+  node_definition: iosv
+  x: -650
+  y: 80
+  configuration: "hostname R3-STUB-ABR\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description\
+    \ TO R1-CORE\n ip address 10.0.13.2 255.255.255.252\n no shutdown\ninterface GigabitEthernet0/1\n description\
+    \ TO R4-BRANCH\n ip address 10.10.34.1 255.255.255.252\n no shutdown\ninterface Loopback0\n ip address 172.16.3.1\
+    \ 255.255.255.0\nrouter ospf 1\n passive-interface GigabitEthernet0/1\n router-id 4.4.4.4\n log-adjacency-changes\
+    \ detail\n network 10.0.13.2 0.0.0.0 area 0\n network 10.10.34.1 0.0.0.0 area 10\n network 172.16.3.1 0.0.0.0\
+    \ area 0\n area 10 stub no-summary\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n4
+  label: R4-BRANCH
+  node_definition: iosv
+  x: -650
+  y: 300
+  configuration: "hostname R4-BRANCH\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description TO\
+    \ R3-STUB-ABR\n ip address 10.10.34.2 255.255.255.252\n no shutdown\ninterface Loopback0\n ip address 172.16.10.1\
+    \ 255.255.255.0\nrouter ospf 1\n router-id 5.5.5.5\n log-adjacency-changes detail\n network 10.10.34.2 0.0.0.0\
+    \ area 0\n network 172.16.10.1 0.0.0.0 area 10\n area 10 stub\nexit\nip route 172.16.1.1 255.255.255.255 10.10.34.1\n\
+    end"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n5
+  label: R5-NSSA-ABR
+  node_definition: iosv
+  x: 180
+  y: 80
+  configuration: "hostname R5-NSSA-ABR\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description\
+    \ TO R2-CORE\n ip mtu 1400\n ip address 10.0.25.2 255.255.255.252\n no shutdown\ninterface GigabitEthernet0/1\n\
+    \ description TO R6-NSSA-ASBR\n ip address 10.20.56.1 255.255.255.252\n no shutdown\ninterface Loopback0\n ip\
+    \ address 172.16.5.1 255.255.255.0\nrouter ospf 1\n router-id 6.6.6.6\n log-adjacency-changes detail\n network\
+    \ 10.0.25.2 0.0.0.0 area 0\n network 10.20.56.1 0.0.0.0 area 20\n network 172.16.5.1 0.0.0.0 area 0\n area 20\
+    \ nssa\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+- id: n6
+  label: R6-NSSA-ASBR
+  node_definition: iosv
+  x: 180
+  y: 300
+  configuration: "hostname R6-NSSA-ASBR\nno ip domain-lookup\nip cef\ninterface GigabitEthernet0/0\n description\
+    \ TO R5-NSSA-ABR\n ip address 10.20.56.2 255.255.255.252\n no shutdown\ninterface Loopback0\n ip address 172.16.20.1\
+    \ 255.255.255.0\ninterface Loopback10\n ip address 192.0.2.1 255.255.255.0\nrouter ospf 1\n router-id 7.7.7.7\n\
+    \ log-adjacency-changes detail\n network 10.20.56.2 0.0.0.0 area 20\n network 172.16.20.1 0.0.0.0 area 20\n\
+    \ area 20 nssa\nexit\nip prefix-list EXT-ONLY seq 5 permit 192.0.2.0/24\nroute-map EXT-ONLY permit 10\n match\
+    \ ip address prefix-list EXT-ONLY\nend"
+  tags: []
+  interfaces:
+  - id: i0
+    label: Loopback0
+    type: loopback
+  - id: i1
+    slot: 0
+    label: GigabitEthernet0/0
+    type: physical
+  - id: i2
+    slot: 1
+    label: GigabitEthernet0/1
+    type: physical
+  - id: i3
+    slot: 2
+    label: GigabitEthernet0/2
+    type: physical
+  - id: i4
+    slot: 3
+    label: GigabitEthernet0/3
+    type: physical
+links:
+- id: l0
+  n1: n0
+  i1: i1
+  n2: n1
+  i2: i1
+- id: l1
+  n1: n0
+  i1: i2
+  n2: n2
+  i2: i1
+- id: l2
+  n1: n2
+  i1: i2
+  n2: n1
+  i2: i2
+- id: l3
+  n1: n0
+  i1: i3
+  n2: n3
+  i2: i1
+- id: l4
+  n1: n3
+  i1: i2
+  n2: n4
+  i2: i1
+- id: l5
+  n1: n1
+  i1: i3
+  n2: n5
+  i2: i1
+- id: l6
+  n1: n5
+  i1: i2
+  n2: n6
+  i2: i1

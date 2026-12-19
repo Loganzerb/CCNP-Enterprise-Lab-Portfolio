@@ -13,7 +13,7 @@ I built these labs to understand how networks behave when configurations change 
 | Track | Portfolio |
 |---|---|
 | **ENCOR** | [Flagship implementation](encor-implementation-portfolio/README.md) · [Integrated labs](encor-integrated-labs/README.md) · [Standalone modules](#explore-the-modules) |
-| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [EIGRP](enarsi/04-eigrp/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
+| **ENARSI** | [Troubleshooting portfolio](enarsi/README.md) · [Routing Fundamentals results](enarsi/01-routing-fundamentals/performance.md) · [Route Filtering and Route Maps](enarsi/02-route-filtering-and-route-maps/README.md) · [Redistribution](enarsi/03-redistribution/README.md) · [EIGRP](enarsi/04-eigrp/README.md) · [OSPF](enarsi/05-ospf/README.md) · [Coverage matrix](enarsi/README.md#coverage-matrix) |
 
 ### ENARSI performance dashboard
 
